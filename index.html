@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revive Youth Ministry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --paper:#FAFAF7;
+  --paper-2:#F1F0E9;
+  --ink:#22241F;
+  --muted:#5C5A53;
+  --sage:#6E7F5E;
+  --sage-deep:#525E45;
+  --line:rgba(34,36,31,0.09);
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Jost', sans-serif;
+  font-weight:300;
+  line-height:1.65;
+}
+a{color:inherit;}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+}
+
+h1, h2, h3{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  letter-spacing:-0.01em;
+}
+
+/* -------- shared site nav -------- */
+.site-nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 6vw;
+  border-bottom:1px solid var(--line);
+  position:sticky; top:0; background:rgba(250,250,247,0.92);
+  backdrop-filter:blur(8px);
+  z-index:10;
+}
+.site-nav .brand{display:flex; align-items:center; gap:12px; text-decoration:none;}
+.site-nav .brand img{height:44px; width:auto;}
+.tabs{display:flex; gap:6px; background:var(--paper-2); padding:4px; border-radius:100px;}
+.tabs a{
+  text-decoration:none; font-size:0.85rem; padding:9px 18px; border-radius:100px;
+  color:var(--muted); transition:all 0.2s ease;
+}
+.tabs a.active{background:var(--ink); color:var(--paper);}
+.tabs a:not(.active):hover{color:var(--ink);}
+
+/* -------- hero -------- */
+.hero{
+  text-align:center;
+  padding:10vh 6vw 8vh;
+  max-width:660px;
+  margin:0 auto;
+}
+.hero .eyebrow{
+  font-size:0.75rem; letter-spacing:0.28em; text-transform:uppercase;
+  color:var(--sage-deep); margin-bottom:22px;
+}
+.hero h1{font-size:clamp(2.3rem, 7vw, 3.4rem); line-height:1.15;}
+.hero p.lede{
+  margin-top:22px; color:var(--muted); font-size:1.05rem;
+  max-width:520px; margin-left:auto; margin-right:auto;
+}
+.hero .established{margin-top:18px; font-size:0.8rem; letter-spacing:0.08em; color:var(--muted);}
+.hero-cta{margin-top:34px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+.btn{
+  display:inline-block; padding:13px 26px; border-radius:8px; font-size:0.9rem;
+  text-decoration:none; border:1.5px solid var(--ink);
+  transition:transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn.solid{background:var(--ink); border-color:var(--ink); color:var(--paper);}
+.btn.solid:hover{background:var(--sage-deep); border-color:var(--sage-deep);}
+.btn.outline:hover{background:var(--ink); color:var(--paper);}
+
+/* -------- sections -------- */
+section{padding:7vh 6vw; max-width:760px; margin:0 auto;}
+section .kicker{
+  font-size:0.75rem; letter-spacing:0.25em; text-transform:uppercase;
+  color:var(--sage-deep); margin-bottom:12px;
+}
+section h2{font-size:clamp(1.7rem, 5vw, 2.2rem); margin-bottom:26px;}
+.who p{color:var(--muted); font-size:1.02rem; max-width:600px;}
+
+.what-list{list-style:none; display:flex; flex-direction:column; gap:16px;}
+.what-list li{
+  display:flex; gap:20px; padding:24px;
+  background:var(--paper-2); border-radius:12px; align-items:flex-start;
+  border:1px solid transparent;
+}
+.what-list .num{
+  font-family:'Fraunces', serif; font-weight:600; color:var(--sage-deep);
+  font-size:1.15rem; min-width:26px;
+}
+.what-list .content h3{font-size:1.05rem; font-weight:500; margin-bottom:6px; font-family:'Jost', sans-serif;}
+.what-list .content p{color:var(--muted); font-size:0.92rem;}
+.what-list .content a{color:var(--sage-deep); font-weight:500; text-decoration:underline; text-underline-offset:3px;}
+
+.live-tag{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--sage-deep); font-weight:500; margin-top:8px;
+}
+.live-tag .dot{width:7px; height:7px; border-radius:50%; background:var(--sage-deep); animation:pulse 1.6s infinite;}
+@keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
+
+/* -------- anonymous question box -------- */
+.question-box{margin-top:16px; background:var(--paper); border:1px dashed rgba(94,110,69,0.4); border-radius:10px; padding:20px;}
+.question-box.closed{border-style:solid; border-color:var(--line); background:var(--paper-2);}
+.question-box h4{font-size:0.95rem; font-weight:500; margin-bottom:6px;}
+.question-box p.note{font-size:0.85rem; color:var(--muted); margin-bottom:14px;}
+.question-box textarea{
+  width:100%; min-height:80px; resize:vertical; border:1px solid var(--line); border-radius:8px;
+  padding:12px; font-family:inherit; font-size:0.92rem; background:var(--paper);
+}
+.question-box textarea:focus-visible{outline:2px solid var(--sage-deep);}
+.question-box .row{display:flex; align-items:center; gap:12px; margin-top:12px;}
+.question-box button{
+  background:var(--ink); color:var(--paper); border:none;
+  padding:10px 20px; border-radius:8px; font-size:0.85rem; cursor:pointer; font-family:inherit;
+}
+.question-box button:disabled{opacity:0.5; cursor:not-allowed;}
+.question-box .status{font-size:0.82rem; color:var(--sage-deep);}
+
+/* -------- socials -------- */
+.socials{display:flex; gap:16px; flex-wrap:wrap;}
+.social-card{flex:1; min-width:200px; background:var(--paper-2); border-radius:12px; padding:22px; text-decoration:none;}
+.social-card h3{font-size:1rem; margin-bottom:6px; font-family:'Jost', sans-serif; font-weight:500;}
+.social-card p{font-size:0.85rem; color:var(--muted);}
+.social-card .arrow{color:var(--sage-deep); font-size:0.85rem; margin-top:10px; display:block;}
+
+footer{text-align:center; padding:6vh 6vw 5vh; font-size:0.75rem; color:var(--muted);}
+footer a{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="Revive Youth Ministry logo">
+  </a>
+  <div class="tabs">
+    <a href="index.html" class="active">Home</a>
+    <a href="womens-day.html">Women's Day</a>
+  </div>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">Christian Youth · Community · Growth</div>
+    <h1>Revive Youth Ministry</h1>
+    <p class="lede">A vibrant youth group bringing Christian youth together in a space where everyone belongs — built for connection, growth, and purpose.</p>
+    <p class="established">Established October 2025</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#" id="hero-whatsapp">Join the WhatsApp group</a>
+      <a class="btn outline" href="#" id="hero-tiktok">Follow on TikTok</a>
+    </div>
+  </section>
+
+  <section class="who">
+    <div class="kicker">Who We Are</div>
+    <h2>A space where everyone belongs</h2>
+    <p>We are a vibrant youth group bringing together Christian youth in a welcoming space where everyone belongs. We create a platform that inspires connection, growth, and purpose — cultivating young people who will be effective, faithful, and impactful in their own local churches, while encouraging a culture of reading, learning, and evangelising.</p>
+  </section>
+
+  <section class="what">
+    <div class="kicker">What We Do</div>
+    <h2>Four ways we gather</h2>
+    <ul class="what-list">
+      <li>
+        <div class="num">1</div>
+        <div class="content">
+          <h3>Online Sabbath School Lesson discussions</h3>
+          <p>Every Friday @ 8 PM, on Google Meet.</p>
+          <a href="https://meet.google.com/mye-wivb-kzo" target="_blank" rel="noopener">meet.google.com/mye-wivb-kzo</a>
+          <div class="live-tag"><span class="dot"></span> Live Fridays, 8 PM</div>
+        </div>
+      </li>
+      <li>
+        <div class="num">2</div>
+        <div class="content">
+          <h3>WhatsApp community group</h3>
+          <p>Open discussion on any Bible-related topic, any day of the week.</p>
+          <a href="#" id="whatsapp-link">Scan or tap to join →</a>
+        </div>
+      </li>
+      <li>
+        <div class="num">3</div>
+        <div class="content">
+          <h3>Professional Help Wednesdays</h3>
+          <p>Guided conversations on real struggles young people face. Most recent: <em>"Breaking Free From Trauma"</em></p>
+
+          <div class="question-box" id="question-box">
+            <h4>Have a question for this Wednesday's talk?</h4>
+            <p class="note">Loading…</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="num">4</div>
+        <div class="content">
+          <h3>Charity drives</h3>
+          <p>Giving back locally as a group, throughout the year.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="connect">
+    <div class="kicker">Stay Connected</div>
+    <h2>Find us elsewhere</h2>
+    <div class="socials">
+      <a class="social-card" href="#" id="tiktok-link">
+        <h3>TikTok</h3>
+        <p>Faith-based short-form content from Revive.</p>
+        <span class="arrow">Watch →</span>
+      </a>
+      <a class="social-card" href="#" id="whatsapp-link-2">
+        <h3>WhatsApp Group</h3>
+        <p>Join the community conversation.</p>
+        <span class="arrow">Join →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>Revive Youth Ministry</footer>
+
+<script type="module">
+import { submitMessage, isFeatureOpen, backendMode } from './backend.js';
+
+/* TODO: replace with your real links */
+const WHATSAPP_LINK = "https://chat.whatsapp.com/HOAamKVK3pXKzHMQJjcxU9?mode=gi_t";
+const TIKTOK_LINK = "https://www.tiktok.com/@reviveyouthministries?_r=1&_t=ZS-98kI7okfWQm";
+
+document.querySelectorAll('#whatsapp-link, #whatsapp-link-2, #hero-whatsapp').forEach(el => el.href = WHATSAPP_LINK);
+document.querySelectorAll('#tiktok-link, #hero-tiktok').forEach(el => el.href = TIKTOK_LINK);
+
+/* -------- Wednesday anonymous question box -------- */
+const box = document.getElementById('question-box');
+
+async function renderQuestionBox(){
+  const open = await isFeatureOpen('wednesday_questions');
+
+  if(!open){
+    box.classList.add('closed');
+    box.innerHTML = `
+      <h4>Have a question for this Wednesday's talk?</h4>
+      <p class="note">The question box isn't open right now — check back closer to Wednesday.</p>
+    `;
+    return;
+  }
+
+  box.innerHTML = `
+    <h4>Have a question for this Wednesday's talk?</h4>
+    <p class="note">Completely anonymous. Only the ministry team reads these.</p>
+    <textarea id="q-text" placeholder="Type your question…" maxlength="600"></textarea>
+    <div class="row">
+      <button id="q-submit">Send anonymously</button>
+      <span class="status" id="q-status"></span>
+    </div>
+  `;
+
+  document.getElementById('q-submit').addEventListener('click', async () => {
+    const textEl = document.getElementById('q-text');
+    const status = document.getElementById('q-status');
+    const value = textEl.value.trim();
+    if(!value) return;
+
+    const btn = document.getElementById('q-submit');
+    btn.disabled = true;
+    status.textContent = "Sending…";
+
+    const res = await submitMessage('wednesday_questions', { text: value });
+
+    if(res.ok){
+      textEl.value = "";
+      status.textContent = "Sent — thank you.";
+    } else {
+      status.textContent = "Something went wrong, try again.";
+    }
+    btn.disabled = false;
+  });
+}
+
+renderQuestionBox();
+
+if(backendMode === 'local-demo'){
+  console.info('Revive site running in local demo mode — connect Firebase in backend.js to share data across visitors.');
+}
+</script>
+
+</body>
+</html>
