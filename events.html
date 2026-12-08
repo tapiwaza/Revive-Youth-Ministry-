@@ -180,9 +180,13 @@ function renderMonth(start, end) {
 
 function renderList() {
   const mStart = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
-  const from = mStart < today && today.getMonth() === cursor.getMonth() && today.getFullYear() === cursor.getFullYear() ? today : mStart;
-  const items = shown.map((e, i) => [e, i]).filter(([e]) => e.on.getMonth() === cursor.getMonth() && e.on >= from);
-  $('list-view').innerHTML = items.length ? items.map(([e, i]) => `<button class="item" data-i="${i}"><span class="date"><b>${e.on.getDate()}</b><small>${e.on.toLocaleDateString('en-ZA', { weekday: 'short' })}</small></span><i style="background:${K(e.kind).dot}"></i><span class="t"><b style="font-weight:600">${esc(e.title)}</b><br><small class="m">${niceTime(e.time)} · ${esc(e.where || '')}</small></span></button>`).join('') : '<div class="empty">No more events this month.</div>';
+  const isNow = today.getMonth() === cursor.getMonth() && today.getFullYear() === cursor.getFullYear();
+  const from = isNow ? today : mStart;
+  const to = new Date(from); to.setDate(to.getDate() + (isNow ? 45 : 0));
+  const mEnd = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 0);
+  shown = occurrences(from, to > mEnd ? to : mEnd, live);
+  const items = shown.map((e, i) => [e, i]);
+  $('list-view').innerHTML = items.length ? items.map(([e, i]) => `<button class="item" data-i="${i}"><span class="date"><b>${e.on.getDate()}</b><small>${e.on.toLocaleDateString('en-ZA', { weekday: 'short' })} ${e.on.toLocaleDateString('en-ZA', { month: 'short' })}</small></span><i style="background:${K(e.kind).dot}"></i><span class="t"><b style="font-weight:600">${esc(e.title)}</b><br><small class="m">${niceTime(e.time)} · ${esc(e.where || '')}</small></span></button>`).join('') : '<div class="empty">No events this month.</div>';
   bind($('list-view'));
 }
 

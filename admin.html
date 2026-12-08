@@ -56,6 +56,35 @@ label.f textarea{min-height:90px;resize:vertical}
 .or{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:13px;margin:16px 0}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 label.c{display:flex;gap:8px;align-items:center;font-size:14px}
+.cal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.cal-top h3{font-size:22px;letter-spacing:-.02em}
+.cal-ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg2{display:inline-flex;background:var(--bg-3);border-radius:999px;padding:3px}
+.seg2 button{box-shadow:none;background:transparent;min-height:30px}
+.seg2 button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#cal-month{background:#fff;border-radius:18px;padding:12px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow{text-align:center;font-size:12px;font-weight:600;color:var(--faint);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.day{min-height:88px;padding:4px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px;font-size:12px;cursor:pointer;border-radius:8px}
+.day:hover{background:var(--bg-2)}
+.day .n{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500}
+.day.out .n{color:#C7C7CC}
+.day.today .n{background:#E3342F;color:#fff;font-weight:700}
+.day .ev{display:flex;align-items:center;gap:4px;width:100%;min-height:0;border:0;box-shadow:none;background:transparent;border-radius:6px;padding:2px 3px;font-size:11.5px;font-weight:400;text-align:left;white-space:nowrap;overflow:hidden}
+.day .ev span{overflow:hidden;text-overflow:ellipsis}
+.day .ev:hover{background:#fff}
+.day .ev i{width:7px;height:7px;border-radius:50%;flex:none}
+.day .add{opacity:0;font-size:11px;color:var(--muted);margin-top:auto}
+.day:hover .add{opacity:1}
+@media (max-width:640px){.day{min-height:64px}.day .ev span{display:none}.day .ev{width:auto;padding:2px}.day .evs{display:flex;flex-wrap:wrap;gap:2px}}
+.year{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.mini{display:block;background:#fff;box-shadow:none;border-radius:16px;padding:12px;text-align:left;min-height:0;font-weight:400}
+.mini h4{font-size:15px;margin-bottom:6px;color:#E3342F}
+.mini .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;font-size:11px;text-align:center}
+.mini .g span{height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;position:relative}
+.mini .g .h{color:var(--faint);font-weight:600;height:16px}
+.mini .g .t{background:#E3342F;color:#fff;font-weight:700}
+.mini .g .d::after{content:"";position:absolute;bottom:1px;width:4px;height:4px;border-radius:50%;background:var(--dc)}
 [hidden]{display:none!important}
 @media (max-width:640px){.row{grid-template-columns:1fr}.actions{justify-content:flex-start}#evf .two{grid-template-columns:1fr}}
 </style>
@@ -93,7 +122,18 @@ label.c{display:flex;gap:8px;align-items:center;font-size:14px}
 
   <section id="events" hidden>
     <div class="ev-head"><h2>Events</h2><button class="solid" id="ev-add">Add event</button></div>
-    <p class="note">Events you add here show on the website calendar straight away. Meetings default to 8 PM (CAT). The weekly Friday SSQ and the #AdoptAStar dates are built in.</p>
+    <p class="note">This is the same calendar visitors see. Tap a day to add an event on it, or tap an event to change or delete it. Meetings default to 8 PM (CAT). The weekly Friday SSQ and the #AdoptAStar dates are built in.</p>
+    <div class="cal-top">
+      <h3 id="cal-label"></h3>
+      <div class="cal-ctrls">
+        <span class="seg2" role="group" aria-label="View"><button data-cv="month" aria-pressed="true">Month</button><button data-cv="year" aria-pressed="false">Year</button></span>
+        <button id="cal-today">Today</button><button id="cal-prev" aria-label="Previous">‹</button><button id="cal-next" aria-label="Next">›</button>
+      </div>
+    </div>
+    <div id="cal-month"><div class="dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="days" id="cal-days"></div></div>
+    <div id="cal-year" class="year" hidden></div>
+    <p class="note" id="cal-msg" hidden style="margin-top:10px"></p>
+    <h3 style="font-size:17px;margin:28px 0 10px">Events added by admins</h3>
     <div class="tabs"><button data-w="up" aria-pressed="true">Upcoming</button><button data-w="past" aria-pressed="false">Past</button></div>
     <div id="ev-list"></div>
   </section>
@@ -159,7 +199,7 @@ label.c{display:flex;gap:8px;align-items:center;font-size:14px}
 <script type="module">
 import { db } from './backend.js';
 import { STARS, CAMPAIGN, effectiveStatus, holdEndsAt } from './stars.js';
-import { KIND_STYLE, niceTime } from './assets/events-data.js';
+import { KIND_STYLE, niceTime, occurrences, ymd } from './assets/events-data.js';
 import { getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { collection, doc, getDoc, getDocs, onSnapshot, writeBatch, updateDoc, serverTimestamp, query, orderBy, addDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -379,7 +419,7 @@ const lastOf = e => e.date || e.repeat?.until || '9999-12-31';
 function startEvents() {
   stop.push(onSnapshot(collection(db, 'events'), snap => {
     events = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderEvents();
+    renderEvents(); renderCal();
   }, err => { $('ev-list').innerHTML = `<p class="note err">Couldn't load events: ${esc(err.message)}</p>`; }));
 }
 
@@ -403,7 +443,7 @@ function renderEvents() {
         <div class="head"><span class="dot" style="background:${k.dot}"></span><b>${esc(e.title)}</b><span class="tag">${esc(k.label)}</span></div>
         <div class="ev-when">${esc(whenTxt)} · ${esc(time)}${e.where ? ' · ' + esc(e.where) : ''}</div>
       </div><div class="actions"><button data-e="${esc(e.id)}">Edit</button></div></div>`;
-  }).join('') : `<p class="note">${when === 'up' ? 'No upcoming events yet. Tap “Add event” to add a Professional Help talk or prayer meeting.' : 'No past events.'}</p>`;
+  }).join('') : `<p class="note">${when === 'up' ? 'None yet. The calendar above already shows the built-in Friday SSQ and #AdoptAStar dates. Tap a day or “Add event” to add a Professional Help talk or prayer meeting.' : 'No past events.'}</p>`;
   $('ev-list').querySelectorAll('button[data-e]').forEach(b => b.addEventListener('click', () => openEvent(events.find(x => x.id === b.dataset.e))));
 }
 
@@ -417,7 +457,7 @@ function syncForm() {
 f.repeat.addEventListener('change', syncForm);
 f.allDay.addEventListener('change', syncForm);
 
-function openEvent(e) {
+function openEvent(e, presetDate) {
   editing = e || null;
   f.reset();
   $('ev-err').textContent = '';
@@ -426,7 +466,7 @@ function openEvent(e) {
   f.title.value = e?.title || '';
   f.kind.value = e?.kind || 'help';
   f.repeat.value = e?.repeat ? String(e.repeat.every || 1) : '';
-  f.date.value = e ? startOf(e) : '';
+  f.date.value = e ? startOf(e) : (presetDate || '');
   f.until.value = e?.repeat?.until || '';
   f.time.value = e?.time || '20:00';
   f.allDay.checked = !!e?.allDay;
@@ -438,6 +478,66 @@ function openEvent(e) {
   $('evd').showModal();
 }
 $('ev-add').addEventListener('click', () => openEvent(null));
+
+/* ---------- Admin calendar (same data as the public calendar) ---------- */
+const calToday = new Date(); calToday.setHours(0, 0, 0, 0);
+let calView = 'month', calCursor = new Date(calToday.getFullYear(), calToday.getMonth(), 1), calShown = [];
+const liveForCal = () => events.filter(e => e.title && (e.date || e.repeat)).map(e => ({ ...e, id: 'e-' + e.id }));
+function calMsg(t) { $('cal-msg').hidden = !t; $('cal-msg').textContent = t || ''; }
+function renderCal() {
+  $('cal-month').hidden = calView !== 'month';
+  $('cal-year').hidden = calView !== 'year';
+  if (calView === 'year') return renderCalYear();
+  $('cal-label').textContent = calCursor.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' });
+  const first = new Date(calCursor);
+  const start = new Date(first); start.setDate(1 - first.getDay());
+  const last = new Date(first.getFullYear(), first.getMonth() + 1, 0);
+  const end = new Date(last); end.setDate(last.getDate() + (6 - last.getDay()));
+  calShown = occurrences(start, end, liveForCal());
+  const byDay = {};
+  calShown.forEach((e, i) => (byDay[ymd(e.on)] ||= []).push([e, i]));
+  let html = '';
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+    const key = ymd(d), evs = byDay[key] || [];
+    html += `<div class="day ${d.getMonth() !== first.getMonth() ? 'out' : ''} ${key === ymd(calToday) ? 'today' : ''}" data-day="${key}"><span class="n">${d.getDate()}</span><div class="evs">${evs.map(([e, i]) => `<button class="ev" data-ci="${i}" title="${esc(e.title)}"><i style="background:${(KIND_STYLE[e.kind] || KIND_STYLE.special).dot}"></i><span>${esc(e.title)}</span></button>`).join('')}</div><span class="add">+ Add</span></div>`;
+  }
+  $('cal-days').innerHTML = html;
+  $('cal-days').querySelectorAll('[data-day]').forEach(el => el.addEventListener('click', () => { calMsg(''); openEvent(null, el.dataset.day); }));
+  $('cal-days').querySelectorAll('[data-ci]').forEach(b => b.addEventListener('click', ev => {
+    ev.stopPropagation();
+    const e = calShown[+b.dataset.ci];
+    if (String(e.id).startsWith('e-')) { calMsg(''); openEvent(events.find(x => 'e-' + x.id === e.id)); }
+    else calMsg(`“${e.title}” is built into the website, so it can't be changed here. Ask your developer to change it in assets/events-data.js.`);
+  }));
+}
+function renderCalYear() {
+  const y = calCursor.getFullYear();
+  $('cal-label').textContent = String(y);
+  const all = occurrences(new Date(y, 0, 1), new Date(y, 11, 31), liveForCal());
+  const dots = {};
+  all.forEach(e => { const k = ymd(e.on); if (!dots[k] || e.kind !== 'ssq') dots[k] = (KIND_STYLE[e.kind] || KIND_STYLE.special).dot; });
+  let html = '';
+  for (let m = 0; m < 12; m++) {
+    const f = new Date(y, m, 1), n = new Date(y, m + 1, 0).getDate();
+    let g = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(h => `<span class="h">${h}</span>`).join('') + '<span></span>'.repeat(f.getDay());
+    for (let d = 1; d <= n; d++) {
+      const k = ymd(new Date(y, m, d));
+      g += `<span class="${k === ymd(calToday) ? 't' : ''} ${dots[k] ? 'd' : ''}" ${dots[k] ? `style="--dc:${dots[k]}"` : ''}>${d}</span>`;
+    }
+    html += `<button class="mini" data-m="${m}"><h4>${f.toLocaleDateString('en-ZA', { month: 'long' })}</h4><div class="g">${g}</div></button>`;
+  }
+  $('cal-year').innerHTML = html;
+  $('cal-year').querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { calCursor = new Date(y, +b.dataset.m, 1); setCalView('month'); }));
+}
+function setCalView(v) {
+  calView = v;
+  document.querySelectorAll('[data-cv]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cv === v)));
+  renderCal();
+}
+document.querySelectorAll('[data-cv]').forEach(b => b.addEventListener('click', () => setCalView(b.dataset.cv)));
+$('cal-prev').addEventListener('click', () => { calView === 'year' ? calCursor.setFullYear(calCursor.getFullYear() - 1) : calCursor.setMonth(calCursor.getMonth() - 1); renderCal(); });
+$('cal-next').addEventListener('click', () => { calView === 'year' ? calCursor.setFullYear(calCursor.getFullYear() + 1) : calCursor.setMonth(calCursor.getMonth() + 1); renderCal(); });
+$('cal-today').addEventListener('click', () => { calCursor = new Date(calToday.getFullYear(), calToday.getMonth(), 1); setCalView('month'); });
 $('ev-cancel').addEventListener('click', () => $('evd').close());
 
 f.addEventListener('submit', async ev => {
