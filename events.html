@@ -65,17 +65,27 @@
 .facts small{color:var(--muted);font-size:15px}
 .facts b{font-weight:500;text-align:right}
 .sheet-body{padding:0 24px 24px;display:flex;flex-direction:column;gap:16px}
+.ev-hero{padding:72px 0 80px}
+.sheet-top.art{color:#fff;padding-top:36px}
+.sheet-top.art .kind i{background:#fff!important}
+.sheet-top.art .sheet-close{background:rgba(255,255,255,.2);color:#fff}
+.ev-hero .ev-card{background:var(--forest-2)}
 </style>
 </head>
 <body>
 <header id="site-header"></header>
 <main>
-  <section class="page-hero wrap">
-    <span class="eyebrow rv">What's on</span>
-    <h1 class="rv">Events</h1>
-    <p class="rv">All meetings start at 8 PM (CAT). Tap an event for details and a link to join.</p>
+  <section class="band ev-hero" aria-labelledby="ev-h1">
+    <div class="wrap">
+      <span class="kicker rv">What's on · all meetings 8 PM CAT</span>
+      <h1 id="ev-h1" class="big-title rv" style="margin-top:12px;font-size:clamp(48px,10vw,104px)">Events.</h1>
+      <p class="rv" style="font-size:19px;max-width:520px;margin-top:14px">Sabbath School every Friday, Professional Help talks when our speakers are free, prayer and charity in between. Tap any event to join.</p>
+      <h2 class="rv" style="font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:44px 0 14px;color:#E9CF8F">Next up</h2>
+      <div class="ev-cards" id="next-cards"></div>
+    </div>
   </section>
-  <div class="wrap section" style="padding-top:48px">
+  <div class="wrap section" style="padding-top:64px">
+    <span class="kicker">Calendar</span>
     <div class="cal-top">
       <h2 id="label">Month</h2>
       <div class="ctrls">
@@ -121,6 +131,19 @@ let cursor = new Date(today.getFullYear(), today.getMonth(), 1);
 let live = [];
 let shown = [];
 const K = k => KIND_STYLE[k] || KIND_STYLE.special;
+let nextList = [];
+function renderNext() {
+  const horizon = new Date(today); horizon.setDate(horizon.getDate() + 75);
+  const seen = new Set();
+  nextList = occurrences(today, horizon, live).filter(e => {
+    if (e.kind === 'ssq' && seen.has('ssq')) return false;
+    seen.add(e.kind === 'ssq' ? 'ssq' : e.id + ymd(e.on)); return true;
+  }).slice(0, 4);
+  $('next-cards').innerHTML = nextList.map((e, i) => `<button class="ev-card" data-n="${i}">
+    <span class="art k-${esc(e.kind || 'special')}"><span class="tag">${esc(K(e.kind).label)}</span><span class="dnum"><small>${e.on.toLocaleDateString('en-ZA', { weekday: 'short' })} · ${e.on.toLocaleDateString('en-ZA', { month: 'short' })}</small>${e.on.getDate()}</span></span>
+    <span class="body"><b>${esc(e.title)}</b><span>${niceTime(e.time)}${e.where ? ' · ' + esc(e.where) : ''}</span></span></button>`).join('');
+  $('next-cards').querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => open(nextList[+b.dataset.n])));
+}
 
 $('legend').innerHTML = Object.values(KIND_STYLE).map(v => `<span><i style="background:${v.dot}"></i>${v.label}</span>`).join('');
 
@@ -189,6 +212,7 @@ const sheet = $('sheet');
 function open(e) {
   if (!e) return;
   const k = K(e.kind);
+  document.querySelector('.sheet-top').className = 'sheet-top art k-' + (e.kind || 'special');
   $('ev-kind').innerHTML = `<i style="background:${k.dot}"></i>${k.label}${e.repeat ? ' · Weekly' : ''}`;
   $('ev-title').textContent = e.title;
   $('ev-when').textContent = e.on.toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -239,10 +263,10 @@ function openFromHash() {
 }
 
 if (matchMedia('(max-width:700px)').matches) view = 'list', document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === 'list')));
-render();
+render(); renderNext();
 let hashDone = openFromHash();
 import('./assets/events-live.js').then(({ watchEvents }) => watchEvents(list => {
-  live = list; render();
+  live = list; render(); renderNext();
   if (!hashDone) hashDone = openFromHash();
 })).catch(err => console.error(err));
 </script>

@@ -62,7 +62,7 @@ export const KIND_STYLE = {
   help:    { dot: '#4F6E9B', soft: '#EDF1F7', label: 'Professional Help' },
   prayer:  { dot: '#7C6AA6', soft: '#F1EEF7', label: 'Prayer' },
   charity: { dot: '#C9A24D', soft: '#F6EEDC', label: 'Charity' },
-  special: { dot: '#8E8E93', soft: '#F2F2F4', label: 'Special' }
+  special: { dot: '#B4652F', soft: '#F6E6D8', label: 'Special' }
 };
 
 const pad = n => String(n).padStart(2, '0');
