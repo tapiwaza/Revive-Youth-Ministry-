@@ -337,7 +337,7 @@ function render() {
     return `<div class="row">
       <div>
         <div class="head"><span class="ref">${esc(r.reference)}</span>
-          ${r.status === 'paid' ? '<span class="tag paid">PAID</span>' : ''}
+          ${r.status === 'paid' ? `<span class="tag paid">${r.deliveredAt ? 'DELIVERED' : r.boughtAt ? 'UNIFORM BOUGHT' : 'PAID'}</span>` : ''}
           ${r.claimedPaidAt && r.status !== 'paid' ? '<span class="tag claim">SAYS PAID ' + esc(fmt(r.claimedPaidAt.toDate())) + '</span>' : ''}
           ${tab === 'waiting' && left !== null && left <= 2 ? `<span class="tag late">${left <= 0 ? 'ENDS TODAY' : left + ' DAY' + (left > 1 ? 'S' : '') + ' LEFT'}</span>` : ''}
           ${r.anonymous ? '<span class="tag">PRIVATE NAME</span>' : ''}</div>
@@ -347,8 +347,11 @@ function render() {
       <div class="actions">
         ${tab === 'waiting' ? `<button class="solid" data-a="paid" data-id="${r.id}">Mark paid</button><button data-a="extend" data-id="${r.id}">+5 days</button><button class="warn" data-a="release" data-id="${r.id}">Release</button>` : ''}
         ${tab === 'ended' && r.status !== 'released' && effectiveStatus(s) === 'available' ? `<button class="solid" data-a="paid" data-id="${r.id}">Mark paid anyway</button>` : ''}
-        ${tab === 'paid' ? `<button class="warn" data-a="unpay" data-id="${r.id}">Undo paid</button>` : ''}
-        ${wa && tab !== 'paid' ? `<a class="b" href="${wa}?text=${msg}" target="_blank" rel="noopener">WhatsApp reminder</a>` : ''}
+        ${tab === 'paid' && !r.boughtAt ? `<button class="solid" data-a="bought" data-id="${r.id}">Uniform bought</button>` : ''}
+        ${tab === 'paid' && r.boughtAt && !r.deliveredAt ? `<button class="solid" data-a="delivered" data-id="${r.id}">Delivered</button>` : ''}
+        ${tab === 'paid' && (r.boughtAt || r.deliveredAt) ? `<button data-a="stageback" data-id="${r.id}">Undo last step</button>` : ''}
+        ${tab === 'paid' && !r.boughtAt ? `<button class="warn" data-a="unpay" data-id="${r.id}">Undo paid</button>` : ''}
+        ${wa && tab !== 'paid' ? `<a class="b" href="${wa}?text=${msg}" target="_blank" rel="noopener">Remind on WhatsApp</a>` : ''}
         ${wa && tab === 'paid' ? `<a class="b" href="${wa}?text=${encodeURIComponent(`Thank you ${r.firstName}! Payment for ${r.starName} received ⭐ Your Star card is ready: https://reviveyouthministry.com/adopt-a-star.html?r=${r.id}`)}" target="_blank" rel="noopener">Send card link</a>` : ''}
       </div></div>`;
   }).join('') : '<p class="note">Nothing here.</p>';
@@ -367,7 +370,7 @@ function renderStars(q, now) {
     .sort((a, b) => order[a.st] - order[b.st] || a.s.name.localeCompare(b.s.name));
   $('list').innerHTML = `<p class="note" style="margin-bottom:10px">${rows.length} Stars. Tap <b>Waiting for payment</b> to confirm payments.</p>` + rows.map(({ s, st, r, c }) => `<div class="row"><div>
       <div class="head"><b>${esc(s.name)}</b>
-        <span class="tag ${st === 'paid' ? 'paid' : st === 'reserved' ? 'claim' : ''}">${st === 'paid' ? 'ADOPTED' : st === 'reserved' ? 'RESERVED' : 'AVAILABLE'}</span></div>
+        <span class="tag ${st === 'paid' ? 'paid' : st === 'reserved' ? 'claim' : ''}">${st === 'paid' ? (r?.deliveredAt ? 'DELIVERED' : r?.boughtAt ? 'UNIFORM BOUGHT' : 'ADOPTED') : st === 'reserved' ? 'RESERVED' : 'AVAILABLE'}</span></div>
       <div class="meta">${s.gender === 'girl' ? 'Girl' : 'Boy'} · ${s.phase === 'high' ? 'High school' : 'Primary'}${r ? ' · ' + esc(r.firstName) + ' ' + esc(c.surname || '') + ' · ' + esc(r.reference) : ''}</div>
     </div></div>`).join('');
 }
@@ -392,6 +395,12 @@ async function act(action, id, btn) {
     } else if (action === 'release') {
       batch.update(resRef, { status: 'released' });
       batch.update(starRef, { status: 'available' });
+    } else if (action === 'bought') {
+      batch.update(resRef, { boughtAt: serverTimestamp() });
+    } else if (action === 'delivered') {
+      batch.update(resRef, { deliveredAt: serverTimestamp() });
+    } else if (action === 'stageback') {
+      batch.update(resRef, r.deliveredAt ? { deliveredAt: null } : { boughtAt: null });
     } else if (action === 'unpay') {
       batch.update(resRef, { status: 'reserved' });
       batch.update(starRef, { status: 'reserved', reservedAt: serverTimestamp() });

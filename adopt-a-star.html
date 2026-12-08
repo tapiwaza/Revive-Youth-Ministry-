@@ -108,6 +108,19 @@ label.c input{width:20px;height:20px;flex:none;accent-color:var(--ink);margin-to
 .locked{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--bg-2);font-size:14px;color:var(--muted)}
 .locked b{color:var(--ink)}
 .locked .mini{width:48px;height:60px;border-radius:10px;background:#1D1D1F;filter:blur(1.5px);flex:none}
+.tl{list-style:none;border-radius:20px;background:#fff;border:1px solid var(--line);padding:18px 20px;display:grid;gap:0}
+.tl h3{font-size:15px;margin-bottom:10px}
+.tl li{display:grid;grid-template-columns:22px 1fr;gap:12px;position:relative;padding-bottom:16px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li.done::before{background:var(--gold)}
+.tl .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;z-index:1}
+.tl li.done .dot{background:var(--gold);border-color:var(--gold)}
+.tl li.now .dot{border-color:var(--gold)}
+.tl b{display:block;font-size:15px;font-weight:600}
+.tl small{font-size:13px;color:var(--muted)}
+.tl li:not(.done) b{color:var(--muted);font-weight:500}
 .paidpill{align-self:center;padding:6px 14px;border-radius:999px;background:var(--gold-soft);color:#7A5F1F;font-size:14px;font-weight:600}
 canvas#card{width:100%;height:auto;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.18);background:#1D1D1F}
 .row2{display:flex;gap:10px}
@@ -238,7 +251,8 @@ canvas#card{width:100%;height:auto;border-radius:22px;box-shadow:0 20px 50px rgb
     <div class="chips"><span>Shirt</span><span id="chip-bottom">Trouser/skirt</span><span>Socks</span><span>School shoes</span><span class="price">R500</span></div>
     <label class="f">First name<input name="firstName" required maxlength="40" autocomplete="given-name"></label>
     <label class="f">Surname<input name="surname" required maxlength="60" autocomplete="family-name"></label>
-    <label class="f">WhatsApp number or email<input name="contact" required maxlength="120" autocomplete="tel"></label>
+    <label class="f">WhatsApp number<input name="contact" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="e.g. 082 123 4567" pattern="[+0-9 ()-]{9,20}"></label>
+    <p class="small" style="text-align:left;margin-top:-6px">Only the Revive team sees this, to confirm your payment and send your Star card.</p>
     <label class="c"><input type="checkbox" name="anonymous"> Keep my name private (shown as "a friend")</label>
     <label class="c"><input type="checkbox" name="agree" required> I'll pay R500 within 5 days, or my Star goes back on the wall</label>
     <div class="err" id="sheet-err" role="alert"></div>
@@ -249,6 +263,7 @@ canvas#card{width:100%;height:auto;border-radius:22px;box-shadow:0 20px 50px rgb
 <script type="module">
 import { CAMPAIGN, watchStars, watchStar, effectiveStatus, reserveStar, watchReservation, claimPaid, holdEndsAt } from './stars.js';
 import { STARS } from './stars-data.js';
+import { WA_ICON } from './assets/site.js';
 
 const STAR_PATH = 'M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -410,6 +425,18 @@ function showReservation(id) {
   });
 }
 
+function timeline(r) {
+  const d = ts => ts?.toDate ? ts.toDate().toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' }) : '';
+  const steps = [
+    ['Reserved', r.createdAt, `${r.starName} is held for you`],
+    ['Payment confirmed', r.status === 'paid' ? (r.paidAt || true) : null, 'Your Star card unlocks'],
+    ['Uniform bought', r.boughtAt, 'Shirt, ' + (STARS.find(s => s.id === r.starId)?.gender === 'girl' ? 'skirt' : 'trousers') + ', socks and school shoes'],
+    ['Delivered', r.deliveredAt, `Handed over at ${CAMPAIGN.home} on ${CAMPAIGN.driveDate}`]
+  ];
+  const next = steps.findIndex(x => !x[1]);
+  return `<ol class="tl" aria-label="Your Star's journey"><h3>${esc(r.starName)}'s journey</h3>${steps.map(([t, at, sub], i) => `<li class="${at ? 'done' : ''} ${i === next ? 'now' : ''}"><span class="dot">${at ? '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</span><span><b>${t}${at && at !== true && d(at) ? ' · ' + d(at) : ''}</b><small>${esc(sub)}</small></span></li>`).join('')}</ol>`;
+}
+
 function renderPending(body, r, star) {
   const until = star.reservedAt ? holdEndsAt(star.reservedAt).toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
   const b = CAMPAIGN.bank;
@@ -417,7 +444,8 @@ function renderPending(body, r, star) {
   body.innerHTML = `
     <div class="hello">
       <div class="circle"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="#C9A24D"/></svg></div>
-      <span class="script">${esc(r.starName)} is reserved for you.</span>
+      <span class="eyebrow" style="color:var(--muted)">My Star</span>
+      <span class="script" style="margin-top:2px">${esc(r.starName)} is reserved for you.</span>
       <span class="muted">Held until <b>${esc(until)}</b>. Pay with this reference:</span>
     </div>
     <div class="refbox">
@@ -436,17 +464,21 @@ function renderPending(body, r, star) {
       <span><b>Your Star card is waiting</b><br>It unlocks here as soon as we confirm your payment, usually within 1 to 2 days.</span>
       <svg style="flex:none" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="#6E6E73"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#6E6E73" stroke-width="2"/></svg>
     </div>
-    <p class="small"><b>Save this page.</b> It's your private link to ${esc(r.starName)}'s card.</p>
-    <button class="btn soft block" id="savelink">Copy my private link</button>
+    ${CAMPAIGN.proofWhatsApp ? `<a class="btn wa block" id="proof" target="_blank" rel="noopener" href="https://wa.me/${CAMPAIGN.proofWhatsApp}?text=${encodeURIComponent(`Hi Revive team, here is my proof of payment for #AdoptAStar ⭐\nStar: ${r.starName}\nReference: ${r.reference}\nAmount: R${CAMPAIGN.price}\n(Proof of payment attached)`)}">${WA_ICON(18, '#fff')}Send proof of payment</a><p class="small" style="margin-top:-6px">Opens WhatsApp with your reference filled in. Attach your bank's proof of payment and send.</p>` : ''}
     ${r.claimedPaidAt
       ? '<p class="small" style="color:var(--accent);font-weight:600">Thanks! We\'ve been told you paid and will confirm soon.</p>'
       : '<button class="textlink" id="claim">I\'ve paid: let the team know</button>'}
+    ${timeline(r)}
+    <p class="small"><b>Save this page.</b> It's your private My Star link: come back any time to see ${esc(r.starName)}'s journey.</p>
+    <button class="btn soft block" id="savelink">Copy my private link</button>
     <a class="btn wa block" href="${CAMPAIGN.whatsappGroup}" target="_blank" rel="noopener">Join our WhatsApp community</a>`;
   const copy = (txt, el, done) => navigator.clipboard?.writeText(txt).then(() => { el.textContent = done; setTimeout(() => el.textContent = el.dataset.t, 1800); });
   const c = document.getElementById('copy'); c.dataset.t = 'Copy';
   c.addEventListener('click', () => copy(r.reference, c, 'Copied'));
   const s = document.getElementById('savelink'); s.dataset.t = s.textContent;
   s.addEventListener('click', () => copy(link, s, 'Link copied'));
+  const pf = document.getElementById('proof');
+  if (pf && !r.claimedPaidAt) pf.addEventListener('click', () => { claimPaid(r.id).catch(() => {}); });
   const cl = document.getElementById('claim');
   if (cl) cl.addEventListener('click', async () => { cl.disabled = true; try { await claimPaid(r.id); } catch (e) { cl.disabled = false; } });
 }
@@ -457,7 +489,9 @@ async function renderPaid(body, r) {
     <canvas id="card" width="1080" height="1350" aria-label="Star card: I'm a proud Parent to ${esc(r.starName)}, #AdoptAStar"></canvas>
     <button class="btn primary block" id="dl">Download my Star card</button>
     <div class="row2"><button class="btn soft" id="share">Share</button><a class="btn soft" href="${CAMPAIGN.whatsappGroup}" target="_blank" rel="noopener">WhatsApp group</a></div>
-    <p class="small">Post it to your WhatsApp status or Instagram story with #AdoptAStar to invite others to adopt a Star.</p>`;
+    <p class="small">Post it to your WhatsApp status or Instagram story with #AdoptAStar to invite others to adopt a Star.</p>
+    ${timeline(r)}
+    <p class="small"><b>Bookmark this page.</b> It's your private My Star link, and it updates as ${esc(r.starName)}'s uniform is bought and delivered.</p>`;
   const canvas = document.getElementById('card');
   await drawCard(canvas, r.starName);
   const fileName = `star-card-${r.starName.toLowerCase()}.png`;
