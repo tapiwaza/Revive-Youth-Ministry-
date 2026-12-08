@@ -69,7 +69,9 @@ main{position:relative; z-index:2;}
 }
 .site-nav .brand{display:flex; align-items:center; gap:12px; text-decoration:none;}
 .site-nav .brand img{height:44px; width:auto;}
-.tabs{display:flex; gap:6px; background:#fff; padding:4px; border-radius:100px;}
+.tabs{display:flex; gap:6px; background:#fff; padding:4px; border-radius:100px; overflow-x:auto; max-width:calc(100vw - 110px); scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{white-space:nowrap}
 .tabs a{
   text-decoration:none; font-size:0.85rem; padding:9px 18px; border-radius:100px;
   color:var(--ink); opacity:0.6; transition:all 0.2s ease;
@@ -185,7 +187,10 @@ footer{text-align:center; padding:30px 6vw 40px; font-size:0.72rem; opacity:0.5;
     </a>
     <div class="tabs">
       <a href="index.html">Home</a>
-      <a href="womens-day.html" class="active">Women's Day</a>
+      <a href="events.html">Events</a>
+      <a href="adopt-a-star.html">Charity</a>
+      <a href="womens-day.html" class="active">Women's page</a>
+      <a href="connect.html">Connect</a>
     </div>
   </nav>
 
@@ -245,7 +250,7 @@ footer{text-align:center; padding:30px 6vw 40px; font-size:0.72rem; opacity:0.5;
     </blockquote>
   </section>
 
-  <footer>Revive Youth Ministry · made with love</footer>
+  <footer>Revive Youth Ministry · made with love · <a href="index.html" style="color:inherit">Home</a> · <a href="https://chat.whatsapp.com/GvnzoMci7d8Gda2K4IwF6z" target="_blank" rel="noopener" style="color:inherit">WhatsApp</a></footer>
 </main>
 
 <script type="module">

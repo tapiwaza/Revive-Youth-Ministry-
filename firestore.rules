@@ -1,0 +1,106 @@
+rules_version = '2';
+
+// Revive Youth Ministry: Firestore security rules.
+// Paste this whole file into Firebase console > Firestore Database > Rules, then Publish.
+// It REPLACES the old rules, so it also covers the existing question box and Women's Day notes.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Admins: create a document at admins/{their Google email} in the console (no fields needed).
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+    }
+
+    // ---------- existing features ----------
+    match /settings/{flag} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /wednesday_questions/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['text', 'createdAt'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 600
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /womens_day_notes/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['text', 'from', 'createdAt'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 240
+        && request.resource.data.from is string
+        && request.resource.data.from.size() <= 40
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+
+    match /admins/{email} {
+      allow read: if request.auth != null && request.auth.token.email == email;
+      allow write: if false;
+    }
+
+    // ---------- #AdoptAStar ----------
+    // stars/{id}: public wall. Visitors may only move a Star from available
+    // (or an expired 5-day hold) to reserved, in the same write as their reservation.
+    match /stars/{starId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reservedAt', 'reservationId'])
+        && request.resource.data.status == 'reserved'
+        && request.resource.data.reservedAt == request.time
+        && (
+          resource.data.status == 'available'
+          || (resource.data.status == 'reserved'
+              && resource.data.reservedAt < request.time - duration.value(5, 'd'))
+        )
+        && getAfter(/databases/$(database)/documents/reservations/$(request.resource.data.reservationId)).data.starId == starId
+      );
+    }
+
+    // reservations/{id}: the id is a long random token only the Parent gets,
+    // so a single reservation can be fetched by id but never listed.
+    match /reservations/{rid} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['starId', 'starName', 'firstName', 'reference', 'anonymous', 'status', 'createdAt'])
+        && request.resource.data.status == 'reserved'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.firstName is string
+        && request.resource.data.firstName.size() > 0
+        && request.resource.data.firstName.size() <= 40
+        && request.resource.data.reference is string
+        && request.resource.data.reference.size() <= 60
+        && request.resource.data.anonymous is bool
+        && getAfter(/databases/$(database)/documents/stars/$(request.resource.data.starId)).data.reservationId == rid;
+      // A Parent may only say "I've paid" (sets claimedPaidAt). Everything else is admin-only.
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimedPaidAt'])
+        && request.resource.data.claimedPaidAt == request.time
+        && resource.data.status == 'reserved'
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Private contact details: written once with the reservation, readable by admins only.
+    match /reservation_contacts/{rid} {
+      allow create: if request.resource.data.keys().hasOnly(['surname', 'contact', 'createdAt'])
+        && request.resource.data.surname is string
+        && request.resource.data.surname.size() > 0
+        && request.resource.data.surname.size() <= 60
+        && request.resource.data.contact is string
+        && request.resource.data.contact.size() > 0
+        && request.resource.data.contact.size() <= 120
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/reservations/$(rid)).data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

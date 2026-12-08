@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · #AdoptAStar</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1F3B2E;--cream:#FBF6EA;--sand:#F1E7CF;--gold:#E2B04A;--ink:#1E1E1C;--muted:#5A5A54;--red:#9B2C1F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+header img{width:44px;height:44px;border-radius:50%}
+h1{font-size:24px}
+button,.btn{font:inherit;cursor:pointer;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--green);background:transparent;color:var(--green);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.solid{background:var(--green);color:var(--cream)}
+button.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+button.warn{border-color:var(--red);color:var(--red)}
+button:disabled{opacity:.5;cursor:wait}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:#fff;border-radius:16px;padding:12px 16px;min-width:120px;box-shadow:0 4px 14px rgba(31,59,46,.08)}
+.stat b{font-size:24px;display:block}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tabs button[aria-pressed="true"]{background:var(--green);color:var(--cream)}
+input[type=search]{min-height:40px;border:1.5px solid #DDD3BC;border-radius:999px;padding:0 14px;font:inherit;min-width:220px;background:#fff}
+.card{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(31,59,46,.08);display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-bottom:10px}
+.card .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.card .ref{font-weight:800;letter-spacing:.3px}
+.card .meta{color:var(--muted);font-size:13px}
+.tag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--sand)}
+.tag.paid{background:var(--green);color:var(--cream)}
+.tag.claim{background:var(--gold)}
+.tag.late{background:#F6D5CF;color:var(--red)}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.note{background:var(--sand);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+.err{color:var(--red);font-weight:700}
+[hidden]{display:none!important}
+@media (max-width:640px){.card{grid-template-columns:1fr}.actions{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div style="display:flex;gap:10px;align-items:center"><img src="logo.png" alt=""><h1>#AdoptAStar admin</h1></div>
+    <div id="who"></div>
+  </header>
+
+  <section id="signed-out">
+    <p class="note">Sign in with the Google account that has been added as an admin.</p>
+    <button class="solid" id="signin">Sign in with Google</button>
+    <p class="err" id="auth-err" style="margin-top:10px"></p>
+  </section>
+
+  <section id="not-admin" hidden>
+    <p class="note">This account isn't an admin yet. In the Firebase console, open Firestore, create a collection called <b>admins</b> and add a document whose ID is exactly <b id="me-email"></b> (no fields needed). Then refresh this page.</p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="note" id="seed-note" hidden>
+      <b id="seed-count"></b> Stars aren't set up yet, so they can't be reserved.
+      <button class="gold" id="seed" style="margin-left:8px">Set up the Stars</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="s-paid">0</b>paid</div>
+      <div class="stat"><b id="s-held">0</b>waiting for payment</div>
+      <div class="stat"><b id="s-claim">0</b>say they've paid</div>
+      <div class="stat"><b id="s-free">0</b>available</div>
+      <div class="stat"><b id="s-money">R0</b>confirmed</div>
+    </div>
+    <div class="tabs" role="group" aria-label="Show">
+      <button data-t="waiting" aria-pressed="true">Waiting for payment</button>
+      <button data-t="paid" aria-pressed="false">Paid</button>
+      <button data-t="ended" aria-pressed="false">Released / expired</button>
+      <input type="search" id="q" placeholder="Search reference, name or Star" aria-label="Search">
+    </div>
+    <div id="list"></div>
+  </section>
+</div>
+
+<script type="module">
+import { db } from './backend.js';
+import { STARS, CAMPAIGN, effectiveStatus, holdEndsAt } from './stars.js';
+import { getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { collection, doc, getDoc, getDocs, onSnapshot, writeBatch, updateDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const auth = getAuth(getApp());
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => d ? d.toLocaleString('en-ZA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+const ms = ts => ts?.toMillis ? ts.toMillis() : 0;
+
+$('signin').addEventListener('click', async () => {
+  $('auth-err').textContent = '';
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { $('auth-err').textContent = 'Sign-in failed: ' + e.message; }
+});
+
+let stop = [];
+onAuthStateChanged(auth, async user => {
+  stop.forEach(f => f()); stop = [];
+  $('who').innerHTML = user ? `<span style="margin-right:8px">${esc(user.email)}</span><button id="signout">Sign out</button>` : '';
+  if (user) $('signout').addEventListener('click', () => signOut(auth));
+  $('signed-out').hidden = !!user;
+  $('not-admin').hidden = true; $('app').hidden = true;
+  if (!user) return;
+  const ok = (await getDoc(doc(db, 'admins', user.email)).catch(() => null))?.exists();
+  if (!ok) { $('me-email').textContent = user.email; $('not-admin').hidden = false; return; }
+  $('app').hidden = false;
+  start();
+});
+
+let stars = {}, reservations = [], contacts = {}, tab = 'waiting';
+
+function start() {
+  stop.push(onSnapshot(collection(db, 'stars'), snap => {
+    stars = {}; snap.forEach(d => stars[d.id] = d.data());
+    const missing = STARS.filter(s => !stars[s.id]);
+    $('seed-note').hidden = !missing.length;
+    $('seed-count').textContent = missing.length;
+    render();
+  }));
+  stop.push(onSnapshot(query(collection(db, 'reservations'), orderBy('createdAt', 'desc')), async snap => {
+    reservations = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const need = reservations.filter(r => !contacts[r.id]);
+    await Promise.all(need.map(async r => {
+      const c = await getDoc(doc(db, 'reservation_contacts', r.id)).catch(() => null);
+      contacts[r.id] = c?.exists() ? c.data() : {};
+    }));
+    render();
+  }));
+}
+
+$('seed').addEventListener('click', async () => {
+  const btn = $('seed'); btn.disabled = true;
+  const batch = writeBatch(db);
+  STARS.filter(s => !stars[s.id]).forEach(s => batch.set(doc(db, 'stars', s.id), { status: 'available' }));
+  try { await batch.commit(); } catch (e) { alert('Setup failed: ' + e.message); }
+  btn.disabled = false;
+});
+
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  tab = b.dataset.t;
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  render();
+}));
+$('q').addEventListener('input', render);
+
+function stateOf(r) {
+  if (r.status === 'paid') return 'paid';
+  if (r.status === 'released') return 'ended';
+  const s = stars[r.starId];
+  if (!s || s.reservationId !== r.id || effectiveStatus(s) !== 'reserved') return 'ended';
+  return 'waiting';
+}
+
+function render() {
+  const now = Date.now();
+  const all = STARS.map(s => effectiveStatus(stars[s.id] || { status: 'available' }, now));
+  const paid = all.filter(x => x === 'paid').length;
+  $('s-paid').textContent = paid;
+  $('s-held').textContent = all.filter(x => x === 'reserved').length;
+  $('s-free').textContent = all.filter(x => x === 'available').length;
+  $('s-money').textContent = 'R' + (paid * CAMPAIGN.price).toLocaleString('en-ZA');
+  $('s-claim').textContent = reservations.filter(r => stateOf(r) === 'waiting' && r.claimedPaidAt).length;
+
+  const q = $('q').value.trim().toLowerCase();
+  const list = reservations.filter(r => stateOf(r) === tab).filter(r => {
+    if (!q) return true;
+    const c = contacts[r.id] || {};
+    return [r.reference, r.firstName, c.surname, r.starName, c.contact].join(' ').toLowerCase().includes(q);
+  });
+  if (tab === 'waiting') list.sort((a, b) => (b.claimedPaidAt ? 1 : 0) - (a.claimedPaidAt ? 1 : 0));
+
+  $('list').innerHTML = list.length ? list.map(r => {
+    const c = contacts[r.id] || {};
+    const s = stars[r.starId] || {};
+    const until = s.reservedAt && s.reservationId === r.id ? holdEndsAt(s.reservedAt) : null;
+    const left = until ? Math.ceil((until - now) / 86400000) : null;
+    const digits = (c.contact || '').replace(/[^\d+]/g, '');
+    const wa = digits.length >= 9 ? 'https://wa.me/' + digits.replace(/^\+/, '').replace(/^0/, '27') : null;
+    const msg = encodeURIComponent(`Hi ${r.firstName}, thank you for adopting ${r.starName} ⭐ #AdoptAStar. A reminder to pay R${CAMPAIGN.price} with reference ${r.reference}. Your link: https://reviveyouthministry.com/adopt-a-star.html?r=${r.id}`);
+    return `<div class="card">
+      <div>
+        <div class="top"><span class="ref">${esc(r.reference)}</span>
+          ${r.status === 'paid' ? '<span class="tag paid">PAID</span>' : ''}
+          ${r.claimedPaidAt && r.status !== 'paid' ? '<span class="tag claim">SAYS PAID ' + esc(fmt(r.claimedPaidAt.toDate())) + '</span>' : ''}
+          ${tab === 'waiting' && left !== null && left <= 2 ? `<span class="tag late">${left <= 0 ? 'ENDS TODAY' : left + ' DAY' + (left > 1 ? 'S' : '') + ' LEFT'}</span>` : ''}
+          ${r.anonymous ? '<span class="tag">PRIVATE NAME</span>' : ''}</div>
+        <div><b>${esc(r.starName)}</b> · ${esc(r.firstName)} ${esc(c.surname)} · ${esc(c.contact)}</div>
+        <div class="meta">Reserved ${esc(fmt(r.createdAt?.toDate?.()))}${until && tab === 'waiting' ? ' · held until ' + esc(fmt(until)) : ''}${r.paidAt ? ' · paid ' + esc(fmt(r.paidAt.toDate())) : ''}</div>
+      </div>
+      <div class="actions">
+        ${tab === 'waiting' ? `<button class="solid" data-a="paid" data-id="${r.id}">Mark paid</button><button data-a="extend" data-id="${r.id}">+5 days</button><button class="warn" data-a="release" data-id="${r.id}">Release</button>` : ''}
+        ${tab === 'ended' && r.status !== 'released' && effectiveStatus(s) === 'available' ? `<button class="solid" data-a="paid" data-id="${r.id}">Mark paid anyway</button>` : ''}
+        ${tab === 'paid' ? `<button class="warn" data-a="unpay" data-id="${r.id}">Undo paid</button>` : ''}
+        ${wa && tab !== 'paid' ? `<a class="btn" href="${wa}?text=${msg}" target="_blank" rel="noopener">WhatsApp reminder</a>` : ''}
+        ${wa && tab === 'paid' ? `<a class="btn" href="${wa}?text=${encodeURIComponent(`Thank you ${r.firstName}! Payment for ${r.starName} received ⭐ Your Star card is ready: https://reviveyouthministry.com/adopt-a-star.html?r=${r.id}`)}" target="_blank" rel="noopener">Send card link</a>` : ''}
+      </div></div>`;
+  }).join('') : '<p class="note">Nothing here.</p>';
+
+  $('list').querySelectorAll('button[data-a]').forEach(b => b.addEventListener('click', () => act(b.dataset.a, b.dataset.id, b)));
+}
+
+async function act(action, id, btn) {
+  const r = reservations.find(x => x.id === id); if (!r) return;
+  const starRef = doc(db, 'stars', r.starId), resRef = doc(db, 'reservations', id);
+  const s = stars[r.starId] || {};
+  if (action === 'release' && !confirm(`Release ${r.starName} back to the wall?`)) return;
+  if (action === 'unpay' && !confirm(`Undo the payment for ${r.reference}?`)) return;
+  if (action === 'paid' && s.reservationId !== r.id && effectiveStatus(s) !== 'available') {
+    alert(`${r.starName} has already been reserved by someone else. Sort this out with both Parents before marking paid.`); return;
+  }
+  btn.disabled = true;
+  try {
+    const batch = writeBatch(db);
+    if (action === 'paid') {
+      batch.update(resRef, { status: 'paid', paidAt: serverTimestamp() });
+      batch.set(starRef, { status: 'paid', reservationId: id, reservedAt: s.reservedAt || serverTimestamp() }, { merge: true });
+    } else if (action === 'extend') {
+      batch.update(starRef, { reservedAt: serverTimestamp() });
+    } else if (action === 'release') {
+      batch.update(resRef, { status: 'released' });
+      batch.update(starRef, { status: 'available' });
+    } else if (action === 'unpay') {
+      batch.update(resRef, { status: 'reserved' });
+      batch.update(starRef, { status: 'reserved', reservedAt: serverTimestamp() });
+    }
+    await batch.commit();
+  } catch (e) { alert('That didn\'t work: ' + e.message); btn.disabled = false; }
+}
+</script>
+</body>
+</html>

@@ -118,3 +118,6 @@ export async function isFeatureOpen(flagName) {
 }
 
 export const backendMode = isConfigured ? "firebase" : "local-demo";
+
+/* Shared handles for other modules (e.g. stars.js for #AdoptAStar). */
+export { db, firebaseConfig };

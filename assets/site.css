@@ -1,0 +1,127 @@
+/* ============================================================
+   Revive Youth Ministry: shared look for every page.
+   Colours come from the charity posters and the logo.
+   ============================================================ */
+:root{
+  --green:#1F3B2E; --green-2:#25432F; --olive:#6B7F4E; --cream:#FBF6EA; --sand:#F1E7CF;
+  --gold:#E2B04A; --gold-soft:#EFD9A0; --orange:#B4531F; --orange-text:#A9521F;
+  --ink:#1E1E1C; --muted:#5A5A54; --mint:#D9E2D6;
+  --shadow:0 8px 24px rgba(31,59,46,.10);
+  --radius:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.script{font-family:'Kaushan Script',cursive;font-weight:400;letter-spacing:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange-text)}
+h1,h2,h3{line-height:1.1}
+h2.title{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.6px}
+.section{padding-top:44px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.section-head a{font-size:14px;font-weight:800;color:var(--orange-text)}
+.lead{color:#4A4A45;max-width:640px}
+.muted{color:var(--muted)}
+
+/* ---------- motion ---------- */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rv{opacity:0}
+.rv.in{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.78)}}
+.tw{animation:tw 2.6s ease-in-out infinite}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.fl{animation:fl 5s ease-in-out infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(226,176,74,.7)}100%{box-shadow:0 0 0 16px rgba(226,176,74,0)}}
+.ring{animation:ring 1.8s ease-out infinite}
+.lift{transition:transform .25s ease,box-shadow .25s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(31,59,46,.18)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:0;text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap}
+.btn svg{flex:none}
+.btn.green{background:var(--green);color:var(--cream)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.cream{background:var(--cream);color:var(--ink)}
+.btn.line{background:transparent;border:1.5px solid var(--green);color:var(--green)}
+.btn.line-light{background:transparent;border:1.5px solid var(--cream);color:var(--cream)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(251,246,234,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.site-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.site-header .logo img{width:48px;height:48px;border-radius:50%}
+.site-nav{display:flex;gap:2px;align-items:center}
+.site-nav a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px;color:#3B3B36}
+.site-nav a:hover{background:var(--sand)}
+.site-nav a[aria-current="page"]{background:var(--green);color:var(--cream)}
+.site-header .actions{display:flex;gap:8px;align-items:center}
+.site-header .give{padding:0 16px;min-height:44px;font-size:14px}
+.menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--green);background:transparent;align-items:center;justify-content:center}
+@media (max-width:900px){
+  .site-nav{display:none;position:absolute;top:100%;left:10px;right:10px;flex-direction:column;align-items:stretch;background:#fff;border-radius:22px;padding:10px;box-shadow:0 20px 40px rgba(31,59,46,.18)}
+  .site-nav.open{display:flex;animation:up .25s ease both}
+  .site-nav a{padding:14px 16px;font-size:16px}
+  .menu-btn{display:inline-flex}
+}
+
+/* ---------- floating WhatsApp ---------- */
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--green-2);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:ring 2.4s ease-out infinite}
+.wa-float:hover{transform:scale(1.06)}
+
+/* ---------- footer ---------- */
+.site-footer{margin-top:56px;background:var(--green);color:var(--mint);padding:34px 0 90px;font-size:14px}
+.site-footer .wrap{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.site-footer b{color:var(--cream)}
+.site-footer a{color:var(--cream);text-decoration:none;font-weight:700}
+.site-footer a:hover{text-decoration:underline}
+.site-footer ul{list-style:none;display:grid;gap:6px;margin-top:8px}
+.site-footer .brand{display:flex;gap:10px;align-items:center}
+.site-footer .brand img{width:44px;height:44px;border-radius:50%;background:#fff}
+
+/* ---------- shared blocks ---------- */
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel-green{background:var(--green);color:var(--cream);border-radius:28px}
+.page-hero{margin:0 10px;border-radius:28px;background:var(--green);color:var(--cream);padding:40px 22px;position:relative;overflow:hidden}
+.page-hero .wrap{padding:0}
+.page-hero h1{font-size:clamp(36px,8vw,60px);font-weight:800;letter-spacing:-1.5px;margin-top:8px}
+.page-hero h1 .script{color:var(--gold)}
+.page-hero p{color:var(--mint);margin-top:10px;max-width:560px}
+.page-hero .eyebrow{color:var(--gold)}
+.spark{position:absolute;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--sand);font-size:12px;font-weight:700}
+.empty{padding:20px;border-radius:16px;background:#fff;color:var(--muted)}
+
+/* WhatsApp hub card (home + connect) */
+.wa-hub{border-radius:24px;background:var(--green-2);color:var(--cream);padding:22px;display:flex;flex-direction:column;gap:12px}
+.wa-hub .icon{width:56px;height:56px;border-radius:16px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
+.wa-hub p{color:var(--mint)}
+
+/* social tiles */
+.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.social-tile{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:22px;text-decoration:none}
+.social-tile.ig{background:#fff;box-shadow:var(--shadow)}
+.social-tile.tt{background:var(--ink);color:var(--cream)}
+.social-tile .preview{aspect-ratio:1;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.social-tile.ig .preview{background:linear-gradient(135deg,#F1E7CF,#E9BFB6 60%,#E2B04A)}
+.social-tile.tt .preview{background:#33332F}
+.social-tile b{font-size:17px}
+.social-tile small{font-size:13px;opacity:.8;margin-top:-6px}
+.social-tile .follow{text-align:center;padding:11px;border-radius:999px;font-size:14px;font-weight:800}
+.social-tile.ig .follow{background:var(--green);color:var(--cream)}
+.social-tile.tt .follow{background:var(--gold);color:var(--ink)}
+@media (max-width:420px){.social-grid{gap:8px}.social-tile{padding:10px}}
+
+/* modal sheet (events + adopt) */
+dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:540px;max-height:92vh;border-radius:28px 28px 0 0;background:var(--cream);color:var(--ink);overflow:auto}
+@media (min-width:640px){dialog.sheet{margin:auto;border-radius:28px}}
+dialog.sheet::backdrop{background:rgba(10,20,15,.5);backdrop-filter:blur(3px)}
+dialog.sheet[open]{animation:up .35s cubic-bezier(.2,.8,.2,1)}
+.sheet-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,246,234,.18);color:inherit;font-size:18px;z-index:2}

@@ -4,304 +4,208 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Revive Youth Ministry</title>
+<meta name="description" content="Revive Youth Ministry: a space where everyone belongs. Friday Sabbath School, Professional Help Wednesdays, prayer meetings and charity drives.">
+<meta property="og:title" content="Revive Youth Ministry">
+<meta property="og:description" content="Come as you are. Faith, friends and the Word, every week.">
+<meta property="og:image" content="https://reviveyouthministry.com/logo.png">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-
-:root{
-  --paper:#FAFAF7;
-  --paper-2:#F1F0E9;
-  --ink:#22241F;
-  --muted:#5C5A53;
-  --sage:#6E7F5E;
-  --sage-deep:#525E45;
-  --line:rgba(34,36,31,0.09);
-}
-
-*{box-sizing:border-box; margin:0; padding:0;}
-html{scroll-behavior:smooth;}
-body{
-  background:var(--paper);
-  color:var(--ink);
-  font-family:'Jost', sans-serif;
-  font-weight:300;
-  line-height:1.65;
-}
-a{color:inherit;}
-@media (prefers-reduced-motion: reduce){
-  *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
-}
-
-h1, h2, h3{
-  font-family:'Fraunces', serif;
-  font-weight:600;
-  letter-spacing:-0.01em;
-}
-
-/* -------- shared site nav -------- */
-.site-nav{
-  display:flex; align-items:center; justify-content:space-between;
-  padding:18px 6vw;
-  border-bottom:1px solid var(--line);
-  position:sticky; top:0; background:rgba(250,250,247,0.92);
-  backdrop-filter:blur(8px);
-  z-index:10;
-}
-.site-nav .brand{display:flex; align-items:center; gap:12px; text-decoration:none;}
-.site-nav .brand img{height:44px; width:auto;}
-.tabs{display:flex; gap:6px; background:var(--paper-2); padding:4px; border-radius:100px;}
-.tabs a{
-  text-decoration:none; font-size:0.85rem; padding:9px 18px; border-radius:100px;
-  color:var(--muted); transition:all 0.2s ease;
-}
-.tabs a.active{background:var(--ink); color:var(--paper);}
-.tabs a:not(.active):hover{color:var(--ink);}
-
-/* -------- hero -------- */
-.hero{
-  text-align:center;
-  padding:10vh 6vw 8vh;
-  max-width:660px;
-  margin:0 auto;
-}
-.hero .eyebrow{
-  font-size:0.75rem; letter-spacing:0.28em; text-transform:uppercase;
-  color:var(--sage-deep); margin-bottom:22px;
-}
-.hero h1{font-size:clamp(2.3rem, 7vw, 3.4rem); line-height:1.15;}
-.hero p.lede{
-  margin-top:22px; color:var(--muted); font-size:1.05rem;
-  max-width:520px; margin-left:auto; margin-right:auto;
-}
-.hero .established{margin-top:18px; font-size:0.8rem; letter-spacing:0.08em; color:var(--muted);}
-.hero-cta{margin-top:34px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
-
-.btn{
-  display:inline-block; padding:13px 26px; border-radius:8px; font-size:0.9rem;
-  text-decoration:none; border:1.5px solid var(--ink);
-  transition:transform 0.15s ease, background 0.15s ease, color 0.15s ease;
-}
-.btn:hover{transform:translateY(-2px);}
-.btn.solid{background:var(--ink); border-color:var(--ink); color:var(--paper);}
-.btn.solid:hover{background:var(--sage-deep); border-color:var(--sage-deep);}
-.btn.outline:hover{background:var(--ink); color:var(--paper);}
-
-/* -------- sections -------- */
-section{padding:7vh 6vw; max-width:760px; margin:0 auto;}
-section .kicker{
-  font-size:0.75rem; letter-spacing:0.25em; text-transform:uppercase;
-  color:var(--sage-deep); margin-bottom:12px;
-}
-section h2{font-size:clamp(1.7rem, 5vw, 2.2rem); margin-bottom:26px;}
-.who p{color:var(--muted); font-size:1.02rem; max-width:600px;}
-
-.what-list{list-style:none; display:flex; flex-direction:column; gap:16px;}
-.what-list li{
-  display:flex; gap:20px; padding:24px;
-  background:var(--paper-2); border-radius:12px; align-items:flex-start;
-  border:1px solid transparent;
-}
-.what-list .num{
-  font-family:'Fraunces', serif; font-weight:600; color:var(--sage-deep);
-  font-size:1.15rem; min-width:26px;
-}
-.what-list .content h3{font-size:1.05rem; font-weight:500; margin-bottom:6px; font-family:'Jost', sans-serif;}
-.what-list .content p{color:var(--muted); font-size:0.92rem;}
-.what-list .content a{color:var(--sage-deep); font-weight:500; text-decoration:underline; text-underline-offset:3px;}
-
-.live-tag{
-  display:inline-flex; align-items:center; gap:6px;
-  font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;
-  color:var(--sage-deep); font-weight:500; margin-top:8px;
-}
-.live-tag .dot{width:7px; height:7px; border-radius:50%; background:var(--sage-deep); animation:pulse 1.6s infinite;}
-@keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
-
-/* -------- anonymous question box -------- */
-.question-box{margin-top:16px; background:var(--paper); border:1px dashed rgba(94,110,69,0.4); border-radius:10px; padding:20px;}
-.question-box.closed{border-style:solid; border-color:var(--line); background:var(--paper-2);}
-.question-box h4{font-size:0.95rem; font-weight:500; margin-bottom:6px;}
-.question-box p.note{font-size:0.85rem; color:var(--muted); margin-bottom:14px;}
-.question-box textarea{
-  width:100%; min-height:80px; resize:vertical; border:1px solid var(--line); border-radius:8px;
-  padding:12px; font-family:inherit; font-size:0.92rem; background:var(--paper);
-}
-.question-box textarea:focus-visible{outline:2px solid var(--sage-deep);}
-.question-box .row{display:flex; align-items:center; gap:12px; margin-top:12px;}
-.question-box button{
-  background:var(--ink); color:var(--paper); border:none;
-  padding:10px 20px; border-radius:8px; font-size:0.85rem; cursor:pointer; font-family:inherit;
-}
-.question-box button:disabled{opacity:0.5; cursor:not-allowed;}
-.question-box .status{font-size:0.82rem; color:var(--sage-deep);}
-
-/* -------- socials -------- */
-.socials{display:flex; gap:16px; flex-wrap:wrap;}
-.social-card{flex:1; min-width:200px; background:var(--paper-2); border-radius:12px; padding:22px; text-decoration:none;}
-.social-card h3{font-size:1rem; margin-bottom:6px; font-family:'Jost', sans-serif; font-weight:500;}
-.social-card p{font-size:0.85rem; color:var(--muted);}
-.social-card .arrow{color:var(--sage-deep); font-size:0.85rem; margin-top:10px; display:block;}
-
-footer{text-align:center; padding:6vh 6vw 5vh; font-size:0.75rem; color:var(--muted);}
-footer a{text-decoration:underline;}
+.hero{margin:0 10px;border-radius:32px;background:var(--green);color:var(--cream);overflow:hidden;position:relative}
+.hero .wrap{display:grid;gap:28px;grid-template-columns:1fr;padding-top:30px;padding-bottom:34px;align-items:center}
+@media (min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr;padding-top:56px;padding-bottom:60px}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(251,246,234,.12);font-size:13px;font-weight:500}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.hero h1{margin-top:18px;font-size:clamp(46px,10vw,86px);line-height:.98;font-weight:800;letter-spacing:-2px}
+.hero h1 .script{color:var(--gold);font-size:1.18em}
+.hero p.sub{margin-top:14px;color:var(--mint);max-width:420px;font-size:17px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.collage{position:relative;height:250px}
+@media (min-width:860px){.collage{height:360px}}
+.collage .ph{position:absolute;border-radius:20px;overflow:hidden;box-shadow:0 18px 36px rgba(0,0,0,.3);display:flex;align-items:flex-end;padding:14px;font-size:13px;color:var(--cream)}
+.collage .a{left:0;top:16px;width:55%;height:85%;background:#3A5A48;rotate:-5deg}
+.collage .b{right:0;top:0;width:52%;height:62%;background:#56705F;rotate:4deg;animation-delay:1.2s}
+.collage .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:16%}
+.collage .ph span{position:relative}
+.collage .tagline{position:absolute;right:8px;bottom:6px;font-size:26px;color:var(--gold);rotate:-6deg}
+.ticker{margin:0;background:var(--gold);rotate:-1.6deg;overflow:hidden;padding:11px 0;width:110%;margin-left:-5%}
+.ticker .track{display:flex;gap:30px;width:max-content;font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;animation:mq 26s linear infinite}
+.two{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:860px){.two{grid-template-columns:1fr 1fr}}
+.aas{padding:22px;display:flex;flex-direction:column;gap:10px}
+.aas .field{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+.aas .field svg{width:100%;height:auto;display:block}
+.aas .count b{font-size:36px;letter-spacing:-1px;color:var(--green)}
+.bar{height:10px;border-radius:5px;background:var(--sand);overflow:hidden}
+.bar div{height:100%;width:0;border-radius:5px;background:var(--gold);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.week{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 10px;margin:0 -16px}
+.week a{flex:0 0 240px;scroll-snap-align:start;border-radius:22px;padding:18px;text-decoration:none;display:flex;flex-direction:column;gap:30px;min-height:150px}
+.week .when{font-size:12px;font-weight:800;letter-spacing:.5px}
+.week b{font-size:20px;line-height:1.15}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:860px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bento a{border-radius:22px;padding:18px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;gap:12px}
+.bento .wide{grid-column:span 2}
+.video{position:relative;aspect-ratio:16/9;border-radius:24px;background:var(--green-2);overflow:hidden;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--cream)}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.video .play{position:relative;width:72px;height:72px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+.video .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.belong{margin:56px 10px 0;border-radius:32px;background:var(--orange);color:#fff;padding:40px 22px;text-align:center}
+.belong .script{font-size:clamp(38px,8vw,60px);line-height:1.05}
+.belong .ctas{display:flex;flex-direction:column;gap:10px;max-width:380px;margin:20px auto 0}
 </style>
 </head>
 <body>
-
-<nav class="site-nav">
-  <a class="brand" href="index.html">
-    <img src="logo.png" alt="Revive Youth Ministry logo">
-  </a>
-  <div class="tabs">
-    <a href="index.html" class="active">Home</a>
-    <a href="womens-day.html">Women's Day</a>
-  </div>
-</nav>
+<header id="site-header"></header>
 
 <main>
   <section class="hero">
-    <div class="eyebrow">Christian Youth · Community · Growth</div>
-    <h1>Revive Youth Ministry</h1>
-    <p class="lede">A vibrant youth group bringing Christian youth together in a space where everyone belongs — built for connection, growth, and purpose.</p>
-    <p class="established">Established October 2025</p>
-    <div class="hero-cta">
-      <a class="btn solid" href="#" id="hero-whatsapp">Join the WhatsApp group</a>
-      <a class="btn outline" href="#" id="hero-tiktok">Follow on TikTok</a>
+    <span class="spark tw" style="top:26px;right:40px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#E2B04A"/></svg></span>
+    <span class="spark tw" style="top:150px;right:18px;animation-delay:1.1s"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#FBF6EA"/></svg></span>
+    <span class="spark tw" style="bottom:40px;left:20px;animation-delay:.7s"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#E2B04A"/></svg></span>
+    <div class="wrap">
+      <div>
+        <span class="pill rv"><span class="dot ring"></span><span id="next-up">Every Friday · 8 PM · Google Meet</span></span>
+        <h1 class="rv">Come<br>as you <span class="script">are.</span></h1>
+        <p class="sub rv">Revive Youth Ministry: a space where everyone belongs. Faith, friends and the Word, every week.</p>
+        <div class="ctas rv">
+          <a class="btn gold lift" data-link="whatsapp" href="#" id="hero-wa"></a>
+          <a class="btn line-light lift" href="adopt-a-star.html">Adopt a Star</a>
+        </div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <div class="ph a fl"><span>Youth photo</span></div>
+        <div class="ph b fl"><img src="logo.png" alt=""></div>
+        <span class="script tagline">#ReviveFam</span>
+      </div>
     </div>
   </section>
 
-  <section class="who">
-    <div class="kicker">Who We Are</div>
-    <h2>A space where everyone belongs</h2>
-    <p>We are a vibrant youth group bringing together Christian youth in a welcoming space where everyone belongs. We create a platform that inspires connection, growth, and purpose — cultivating young people who will be effective, faithful, and impactful in their own local churches, while encouraging a culture of reading, learning, and evangelising.</p>
-  </section>
+  <div style="overflow:hidden;padding:14px 0 6px"><div class="ticker" aria-hidden="true">
+    <div class="track" id="ticker"></div>
+  </div></div>
 
-  <section class="what">
-    <div class="kicker">What We Do</div>
-    <h2>Four ways we gather</h2>
-    <ul class="what-list">
-      <li>
-        <div class="num">1</div>
-        <div class="content">
-          <h3>Online Sabbath School Lesson discussions</h3>
-          <p>Every Friday @ 8 PM, on Google Meet.</p>
-          <a href="https://meet.google.com/mye-wivb-kzo" target="_blank" rel="noopener">meet.google.com/mye-wivb-kzo</a>
-          <div class="live-tag"><span class="dot"></span> Live Fridays, 8 PM</div>
+  <div class="wrap">
+    <div class="two section">
+      <section class="wa-hub rv" aria-labelledby="wa-title">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="icon ring" id="wa-icon"></div>
+          <div><span class="eyebrow" style="color:var(--gold)">Where it all happens</span><h2 id="wa-title" style="font-size:22px;margin-top:2px">The Revive WhatsApp community</h2></div>
         </div>
-      </li>
-      <li>
-        <div class="num">2</div>
-        <div class="content">
-          <h3>WhatsApp community group</h3>
-          <p>Open discussion on any Bible-related topic, any day of the week.</p>
-          <a href="#" id="whatsapp-link">Scan or tap to join →</a>
-        </div>
-      </li>
-      <li>
-        <div class="num">3</div>
-        <div class="content">
-          <h3>Professional Help Wednesdays</h3>
-          <p>Guided conversations on real struggles young people face. Most recent: <em>"Breaking Free From Trauma"</em></p>
+        <p>Chats, prayer requests and every meeting link, posted first in the group. Come say hi.</p>
+        <a class="btn cream lift" data-link="whatsapp" href="#">Join the group</a>
+      </section>
 
-          <div class="question-box" id="question-box">
-            <h4>Have a question for this Wednesday's talk?</h4>
-            <p class="note">Loading…</p>
-          </div>
-        </div>
-      </li>
-      <li>
-        <div class="num">4</div>
-        <div class="content">
-          <h3>Charity drives</h3>
-          <p>Giving back locally as a group, throughout the year.</p>
-        </div>
-      </li>
-    </ul>
-  </section>
-
-  <section class="connect">
-    <div class="kicker">Stay Connected</div>
-    <h2>Find us elsewhere</h2>
-    <div class="socials">
-      <a class="social-card" href="#" id="tiktok-link">
-        <h3>TikTok</h3>
-        <p>Faith-based short-form content from Revive.</p>
-        <span class="arrow">Watch →</span>
+      <a class="card aas rv lift" href="adopt-a-star.html" style="text-decoration:none" aria-labelledby="aas-title">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span id="aas-title" class="script" style="font-size:32px;color:var(--green)">#AdoptAStar</span><span class="eyebrow">Ends 31 Jan</span></div>
+        <p class="muted" style="font-size:15px">R500 gives one child at Orange Farm Children's Home a full school uniform. Be a Parent to a Star.</p>
+        <div class="field" id="aas-field" aria-hidden="true"></div>
+        <div class="count"><b id="aas-n">0</b> <span class="muted">of 47 Stars adopted</span></div>
+        <div class="bar"><div id="aas-bar"></div></div>
+        <span class="btn green" style="margin-top:6px">Pick your Star</span>
       </a>
-      <a class="social-card" href="#" id="whatsapp-link-2">
-        <h3>WhatsApp Group</h3>
-        <p>Join the community conversation.</p>
-        <span class="arrow">Join →</span>
-      </a>
+    </div>
+
+    <section class="section" aria-labelledby="week-title">
+      <div class="section-head"><h2 class="title" id="week-title">Coming up</h2><a href="events.html">Full calendar</a></div>
+      <div class="week" id="week"></div>
+    </section>
+
+    <section class="section" aria-labelledby="inv-title">
+      <h2 class="title" id="inv-title" style="margin-bottom:14px">Ways to get <span class="script" style="color:var(--orange-text)">involved</span></h2>
+      <div class="bento">
+        <a class="wide lift rv" href="initiatives.html#ssq" style="background:var(--olive);color:#fff"><span class="eyebrow" style="color:#fff;opacity:.85">Every Friday · 8 PM</span><b style="font-size:21px">Sabbath School devotionals + Kahoot</b></a>
+        <a class="lift rv card" href="initiatives.html#help"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#1F3B2E" stroke-width="2" stroke-linejoin="round"/></svg><b>Professional Help Wednesdays</b></a>
+        <a class="lift rv card" href="initiatives.html#prayer"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" fill="none" stroke="#1F3B2E" stroke-width="2"/></svg><b>Prayer meetings</b></a>
+        <a class="lift rv" href="adopt-a-star.html" style="background:var(--green);color:var(--cream)"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#E2B04A"/></svg><b>Charity drives</b></a>
+        <a class="lift rv" href="initiatives.html#campus" style="background:var(--sand)"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z" fill="none" stroke="#1F3B2E" stroke-width="2" stroke-linejoin="round"/></svg><b>On-campus ministries</b></a>
+        <a class="wide lift rv card" href="womens-day.html" style="background:#FBF3EF"><span class="eyebrow" style="color:#7A3B45">Women's page</span><b style="font-size:19px">Words of strength and blessings for the women among us</b></a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="watch-title">
+      <div class="section-head"><h2 class="title" id="watch-title">Latest service</h2><a href="watch.html">All recordings</a></div>
+      <div id="latest"></div>
+    </section>
+
+    <section class="section" aria-labelledby="follow-title">
+      <h2 class="title" id="follow-title" style="margin-bottom:14px">Follow <span class="script" style="color:var(--orange-text)">along</span></h2>
+      <div class="social-grid" style="max-width:640px">
+        <a class="social-tile ig lift" data-link="instagram" href="#">
+          <div class="preview"><svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#1F3B2E" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#1F3B2E" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#1F3B2E"/></svg></div>
+          <b>Instagram</b><small>@reviveyouthministry_za</small><span class="follow">Follow</span>
+        </a>
+        <a class="social-tile tt lift" data-link="tiktok" href="#">
+          <div class="preview"><svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="#FBF6EA" stroke-width="2.2" stroke-linecap="round"/><path d="M14 3c.5 2.6 2.4 4.4 5 4.6" fill="none" stroke="#E2B04A" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+          <b>TikTok</b><small>@reviveyouthministries</small><span class="follow">Follow</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <section class="belong rv">
+    <span class="script">You belong here.</span>
+    <p style="margin-top:10px">Join the WhatsApp community or hop on the Friday Meet at 8 PM.</p>
+    <div class="ctas">
+      <a class="btn cream lift" data-link="whatsapp" href="#">Join the WhatsApp community</a>
+      <a class="btn line-light lift" data-link="meet" href="#">Friday Google Meet</a>
     </div>
   </section>
 </main>
 
-<footer>Revive Youth Ministry</footer>
+<footer id="site-footer"></footer>
 
 <script type="module">
-import { submitMessage, isFeatureOpen, backendMode } from './backend.js';
+import { WA_ICON, STAR_PATH, esc, reveal } from './assets/site.js';
+import { occurrences, KIND_STYLE, niceTime } from './assets/events-data.js';
+import { VIDEOS } from './assets/watch-data.js';
 
-/* TODO: replace with your real links */
-const WHATSAPP_LINK = "https://chat.whatsapp.com/HOAamKVK3pXKzHMQJjcxU9?mode=gi_t";
-const TIKTOK_LINK = "https://www.tiktok.com/@reviveyouthministries?_r=1&_t=ZS-98kI7okfWQm";
+document.getElementById('hero-wa').innerHTML = WA_ICON(18, '#1E1E1C') + 'Join our WhatsApp';
+document.getElementById('wa-icon').innerHTML = WA_ICON(30, '#1E1E1C');
 
-document.querySelectorAll('#whatsapp-link, #whatsapp-link-2, #hero-whatsapp').forEach(el => el.href = WHATSAPP_LINK);
-document.querySelectorAll('#tiktok-link, #hero-tiktok').forEach(el => el.href = TIKTOK_LINK);
+const tick = ['Friday SSQ + Kahoot', 'Professional Help Wednesdays', 'Prayer meetings', '#AdoptAStar', 'Join the WhatsApp'];
+document.getElementById('ticker').innerHTML = [...tick, ...tick].map(t => `<span>${t}</span><span>✦</span>`).join('');
 
-/* -------- Wednesday anonymous question box -------- */
-const box = document.getElementById('question-box');
+/* coming up */
+const now = new Date();
+const later = new Date(now); later.setDate(later.getDate() + 45);
+const upcoming = occurrences(now, later).slice(0, 6);
+const fmtDay = d => d.toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
+document.getElementById('week').innerHTML = upcoming.map(e => {
+  const k = KIND_STYLE[e.kind] || KIND_STYLE.special;
+  return `<a class="lift" href="events.html#${e.id}" style="background:${k.bg};color:${k.fg}"><span class="when">${fmtDay(e.on)}${e.time ? ' · ' + niceTime(e.time) : ''}</span><b>${esc(e.title)}</b></a>`;
+}).join('') || '<div class="empty">See the calendar for upcoming events.</div>';
+const nextFri = upcoming.find(e => e.id === 'ssq');
+if (nextFri) document.getElementById('next-up').textContent = `Next: SSQ + Kahoot · ${nextFri.on.toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short' })} · 8 PM`;
 
-async function renderQuestionBox(){
-  const open = await isFeatureOpen('wednesday_questions');
+/* latest service */
+const v = VIDEOS[0];
+document.getElementById('latest').innerHTML = v
+  ? `<a class="video lift" href="watch.html"><img src="https://i.ytimg.com/vi/${esc(v.youtube)}/hqdefault.jpg" alt=""><span class="play ring"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="#1E1E1C"/></svg></span><span class="cap"><b>${esc(v.title)}</b><br><small>${esc(v.speaker || '')}${v.date ? ' · ' + esc(v.date) : ''}</small></span></a>`
+  : `<a class="video lift" href="watch.html" style="max-width:640px"><span class="play ring"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="#1E1E1C"/></svg></span><span class="cap"><b>Recorded services are coming soon</b><br><small>Meanwhile, catch our clips on TikTok</small></span></a>`;
 
-  if(!open){
-    box.classList.add('closed');
-    box.innerHTML = `
-      <h4>Have a question for this Wednesday's talk?</h4>
-      <p class="note">The question box isn't open right now — check back closer to Wednesday.</p>
-    `;
-    return;
-  }
-
-  box.innerHTML = `
-    <h4>Have a question for this Wednesday's talk?</h4>
-    <p class="note">Completely anonymous. Only the ministry team reads these.</p>
-    <textarea id="q-text" placeholder="Type your question…" maxlength="600"></textarea>
-    <div class="row">
-      <button id="q-submit">Send anonymously</button>
-      <span class="status" id="q-status"></span>
-    </div>
-  `;
-
-  document.getElementById('q-submit').addEventListener('click', async () => {
-    const textEl = document.getElementById('q-text');
-    const status = document.getElementById('q-status');
-    const value = textEl.value.trim();
-    if(!value) return;
-
-    const btn = document.getElementById('q-submit');
-    btn.disabled = true;
-    status.textContent = "Sending…";
-
-    const res = await submitMessage('wednesday_questions', { text: value });
-
-    if(res.ok){
-      textEl.value = "";
-      status.textContent = "Sent — thank you.";
-    } else {
-      status.textContent = "Something went wrong, try again.";
-    }
-    btn.disabled = false;
+/* AdoptAStar progress */
+const field = document.getElementById('aas-field');
+const drawField = st => {
+  field.innerHTML = st.map((x, i) => `<svg viewBox="0 0 24 24" class="${x === 'paid' ? 'tw' : ''}" style="animation-delay:${(i * .37 % 2.6).toFixed(2)}s"><path d="${STAR_PATH}" fill="${x === 'paid' ? '#E2B04A' : x === 'reserved' ? '#F3E2B5' : 'none'}" stroke="#C9A042" stroke-width="1.3"/></svg>`).join('');
+};
+drawField(Array(47).fill('available'));
+import('./stars.js').then(({ watchStars, effectiveStatus }) => {
+  watchStars(list => {
+    const t = Date.now();
+    const st = list.map(s => effectiveStatus(s, t));
+    const paid = st.filter(x => x === 'paid').length;
+    drawField(st);
+    document.getElementById('aas-n').textContent = paid;
+    document.getElementById('aas-bar').style.width = (paid / list.length * 100) + '%';
   });
-}
+}).catch(err => console.error(err));
 
-renderQuestionBox();
-
-if(backendMode === 'local-demo'){
-  console.info('Revive site running in local demo mode — connect Firebase in backend.js to share data across visitors.');
-}
+reveal();
 </script>
-
+<script type="module" src="assets/site.js"></script>
 </body>
 </html>
