@@ -25,7 +25,7 @@ export const CAMPAIGN = {
   whatsappGroup: 'https://chat.whatsapp.com/GvnzoMci7d8Gda2K4IwF6z',
   // WhatsApp number that receives proof of payment, international format without + (e.g. '27821234567').
   // Shown only to Parents who reserved a Star. Leave empty to hide the "Send proof" button.
-  proofWhatsApp: ''
+  proofWhatsApp: '27815257914'
 };
 
 export { STARS };
