@@ -146,6 +146,7 @@ label.c{display:flex;gap:8px;align-items:center;font-size:14px}
       <div class="stat"><b id="s-money">R0</b>confirmed</div>
     </div>
     <div class="tabs" role="group" aria-label="Show">
+      <button data-t="stars" aria-pressed="false">All Stars</button>
       <button data-t="waiting" aria-pressed="true">Waiting for payment</button>
       <button data-t="paid" aria-pressed="false">Paid</button>
       <button data-t="ended" aria-pressed="false">Released / expired</button>
@@ -277,6 +278,7 @@ function render() {
   $('s-claim').textContent = reservations.filter(r => stateOf(r) === 'waiting' && r.claimedPaidAt).length;
 
   const q = $('q').value.trim().toLowerCase();
+  if (tab === 'stars') return renderStars(q, now);
   const list = reservations.filter(r => stateOf(r) === tab).filter(r => {
     if (!q) return true;
     const c = contacts[r.id] || {};
@@ -312,6 +314,22 @@ function render() {
   }).join('') : '<p class="note">Nothing here.</p>';
 
   $('list').querySelectorAll('button[data-a]').forEach(b => b.addEventListener('click', () => act(b.dataset.a, b.dataset.id, b)));
+}
+
+function renderStars(q, now) {
+  const order = { reserved: 0, paid: 1, available: 2 };
+  const rows = STARS.map(s => {
+    const live = stars[s.id] || { status: 'available' };
+    const st = effectiveStatus(live, now);
+    const r = st !== 'available' ? reservations.find(x => x.id === live.reservationId) : null;
+    return { s, st, r, c: r ? (contacts[r.id] || {}) : {} };
+  }).filter(({ s, r, c }) => !q || [s.name, s.gender, s.phase === 'high' ? 'high school' : 'primary', r?.firstName, c.surname, r?.reference].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => order[a.st] - order[b.st] || a.s.name.localeCompare(b.s.name));
+  $('list').innerHTML = `<p class="note" style="margin-bottom:10px">${rows.length} Stars. Tap <b>Waiting for payment</b> to confirm payments.</p>` + rows.map(({ s, st, r, c }) => `<div class="row"><div>
+      <div class="head"><b>${esc(s.name)}</b>
+        <span class="tag ${st === 'paid' ? 'paid' : st === 'reserved' ? 'claim' : ''}">${st === 'paid' ? 'ADOPTED' : st === 'reserved' ? 'RESERVED' : 'AVAILABLE'}</span></div>
+      <div class="meta">${s.gender === 'girl' ? 'Girl' : 'Boy'} · ${s.phase === 'high' ? 'High school' : 'Primary'}${r ? ' · ' + esc(r.firstName) + ' ' + esc(c.surname || '') + ' · ' + esc(r.reference) : ''}</div>
+    </div></div>`).join('');
 }
 
 async function act(action, id, btn) {
