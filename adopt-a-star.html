@@ -464,10 +464,10 @@ function renderPending(body, r, star) {
       <span><b>Your Star card is waiting</b><br>It unlocks here as soon as we confirm your payment, usually within 1 to 2 days.</span>
       <svg style="flex:none" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="#6E6E73"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#6E6E73" stroke-width="2"/></svg>
     </div>
-    ${CAMPAIGN.proofWhatsApp ? `<a class="btn wa block" id="proof" target="_blank" rel="noopener" href="https://wa.me/${CAMPAIGN.proofWhatsApp}?text=${encodeURIComponent(`Hi Revive team, here is my proof of payment for #AdoptAStar ⭐\nStar: ${r.starName}\nReference: ${r.reference}\nAmount: R${CAMPAIGN.price}\n(Proof of payment attached)`)}">${WA_ICON(18, '#fff')}Send proof of payment</a><p class="small" style="margin-top:-6px">Opens WhatsApp with your reference filled in. Attach your bank's proof of payment and send.</p>` : ''}
+    ${CAMPAIGN.proofWhatsApp ? `<a class="btn wa block" id="proof" target="_blank" rel="noopener" href="https://wa.me/${CAMPAIGN.proofWhatsApp}?text=${encodeURIComponent(`Hi Revive team, here is my proof of payment for #AdoptAStar ⭐\nStar: ${r.starName}\nReference: ${r.reference}\nAmount: R${CAMPAIGN.price}\n(Proof of payment attached)`)}">${WA_ICON(18, '#fff')}I've paid: send proof</a><p class="small" style="margin-top:-6px">Lets the team know you've paid and opens WhatsApp with your reference filled in. Attach your bank's proof of payment and send.</p>` : ''}
     ${r.claimedPaidAt
       ? '<p class="small" style="color:var(--accent);font-weight:600">Thanks! We\'ve been told you paid and will confirm soon.</p>'
-      : '<button class="textlink" id="claim">I\'ve paid: let the team know</button>'}
+      : (CAMPAIGN.proofWhatsApp ? '' : '<button class="textlink" id="claim">I\'ve paid: let the team know</button>')}
     ${timeline(r)}
     <p class="small"><b>Save this page.</b> It's your private My Star link: come back any time to see ${esc(r.starName)}'s journey.</p>
     <button class="btn soft block" id="savelink">Copy my private link</button>
