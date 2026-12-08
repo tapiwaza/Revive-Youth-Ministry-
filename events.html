@@ -4,87 +4,107 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Events · Revive Youth Ministry</title>
-<meta name="description" content="Upcoming Revive Youth Ministry events: Friday Sabbath School, Professional Help Wednesdays, prayer meetings and charity drives.">
+<meta name="description" content="Revive Youth Ministry events calendar. All meetings at 8 PM CAT.">
 <meta property="og:title" content="Events · Revive Youth Ministry">
-<meta property="og:description" content="Upcoming Revive Youth Ministry events: Friday Sabbath School, Professional Help Wednesdays, prayer meetings and charity drives.">
+<meta property="og:description" content="Revive Youth Ministry events calendar. All meetings at 8 PM CAT.">
 <meta property="og:image" content="https://reviveyouthministry.com/logo.png">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.cal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.cal-top h2{font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:-1px}
+.cal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.cal-top h2{font-size:clamp(26px,5vw,34px)}
+.ctrls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .navbtns{display:flex;gap:6px}
-.navbtns button{width:46px;height:46px;border-radius:50%;border:1.5px solid #CFC4AA;background:transparent;display:flex;align-items:center;justify-content:center}
-.navbtns button.next{background:var(--green);border-color:var(--green)}
-.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--sand)}
-.seg button{min-height:40px;padding:0 18px;border-radius:999px;border:0;background:transparent;font-size:14px}
-.seg button[aria-pressed="true"]{background:#fff;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.08)}
-.grid-wrap{border-radius:24px;background:#fff;padding:12px;box-shadow:var(--shadow)}
-.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.dow{text-align:center;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px}
-.day{min-height:64px;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:4px;border:0;background:transparent;text-align:left;font-size:13px;font-weight:700}
-.day.out{opacity:.35}
-.day.today{box-shadow:inset 0 0 0 2px var(--green)}
-.day .evs{display:flex;flex-direction:column;gap:3px}
-.day .ev{display:block;width:100%;border:0;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:700px){.day{min-height:52px;align-items:center;padding:4px 2px}.day .ev{width:8px;height:8px;padding:0;border-radius:50%;font-size:0}.day .evs{flex-direction:row;gap:3px;justify-content:center}}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:12px 0 0}
+.navbtns button{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg-2);display:flex;align-items:center;justify-content:center}
+.navbtns button:hover{background:var(--bg-3)}
+.today-btn{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--bg-2);font-size:14px}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--bg-2)}
+.seg button{min-height:34px;padding:0 16px;border-radius:999px;border:0;background:transparent;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow{text-align:center;font-size:12px;font-weight:600;color:var(--faint);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.day{min-height:96px;padding:6px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:13px}
+.day .n{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500}
+.day.out .n{color:#C7C7CC}
+.day.today .n{background:#E3342F;color:#fff;font-weight:700}
+.day .ev{display:flex;align-items:center;gap:5px;width:100%;border:0;background:transparent;border-radius:6px;padding:2px 4px;font-size:12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.day .ev:hover{background:var(--bg-2)}
+.day .ev i{width:7px;height:7px;border-radius:50%;flex:none}
+@media (max-width:700px){.day{min-height:56px;align-items:center;padding:4px 0}.day .ev span{display:none}.day .ev{width:auto;padding:0}.day .evs{display:flex;gap:3px}}
+.list{display:flex;flex-direction:column}
+.lgroup{font-size:13px;font-weight:600;color:var(--faint);padding:22px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.item{display:flex;gap:16px;align-items:center;padding:14px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;width:100%}
+.item:hover{background:var(--bg-2)}
+.item .date{width:48px;flex:none;text-align:center}
+.item .date b{display:block;font-size:24px;font-weight:600;line-height:1}
+.item .date small{font-size:12px;color:var(--muted);text-transform:uppercase}
+.item i{width:8px;height:8px;border-radius:50%;flex:none}
+.item .t{flex:1}
+.item small.m{color:var(--muted);font-size:14px}
+.year{display:grid;gap:28px 24px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.mini{border:0;background:transparent;text-align:left;padding:8px;border-radius:16px}
+.mini:hover{background:var(--bg-2)}
+.mini h3{font-size:17px;margin-bottom:8px;color:#E3342F}
+.mini .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;font-size:11px;text-align:center}
+.mini .g span{height:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;position:relative}
+.mini .g .h{color:var(--faint);font-weight:600;height:18px}
+.mini .g .t{background:#E3342F;color:#fff;font-weight:700}
+.mini .g .d::after{content:"";position:absolute;bottom:1px;width:4px;height:4px;border-radius:50%;background:var(--dc)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:16px}
 .legend span{display:flex;align-items:center;gap:6px}
-.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.list{display:flex;flex-direction:column;gap:10px}
-.item{display:flex;gap:14px;align-items:center;border-radius:20px;padding:12px;border:0;text-align:left;width:100%;background:#fff;box-shadow:var(--shadow)}
-.item .date{width:56px;flex:none;text-align:center;border-radius:14px;padding:6px 0;font-size:11px;font-weight:800}
-.item .date b{display:block;font-size:20px;line-height:1.1}
-.item small{color:var(--muted)}
-.sheet-top{position:relative;padding:22px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
-.sheet-top h3{font-size:26px;letter-spacing:-.5px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.facts div{border-radius:14px;background:#fff;padding:10px 12px;font-size:14px}
-.facts small{color:var(--muted);display:block;font-size:12px}
-.sheet-body{padding:18px 22px 24px;display:flex;flex-direction:column;gap:14px}
-.tbc{margin-top:22px}
+.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.sheet-top{padding:28px 24px 18px;display:flex;flex-direction:column;gap:8px}
+.sheet-top h3{font-size:26px;padding-right:40px}
+.kind{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.kind i{width:8px;height:8px;border-radius:50%}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts small{color:var(--muted);font-size:15px}
+.facts b{font-weight:500;text-align:right}
+.sheet-body{padding:0 24px 24px;display:flex;flex-direction:column;gap:16px}
 </style>
 </head>
 <body>
 <header id="site-header"></header>
 <main>
-  <section class="page-hero">
-    <span class="spark tw" style="top:24px;right:36px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#E2B04A"/></svg></span>
-    <span class="spark tw" style="bottom:30px;right:90px;animation-delay:1.2s"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#FBF6EA"/></svg></span>
-    <div class="wrap"><span class="eyebrow rv">What's on</span><h1 class="rv">Events &amp; <span class="script">gatherings</span></h1><p class="rv">Tap any event for details and a link to join.</p></div>
+  <section class="page-hero wrap">
+    <span class="eyebrow rv">What's on</span>
+    <h1 class="rv">Events</h1>
+    <p class="rv">All meetings start at 8 PM (CAT). Tap an event for details and a link to join.</p>
   </section>
-  <div class="wrap section">
+  <div class="wrap section" style="padding-top:48px">
     <div class="cal-top">
-      <h2 id="month-label">Month</h2>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <div class="seg" role="group" aria-label="View"><button data-v="month" aria-pressed="true">Month</button><button data-v="list" aria-pressed="false">List</button></div>
-        <div class="navbtns"><button id="prev" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="#1F3B2E" stroke-width="2.4"/></svg></button><button id="next" class="next" aria-label="Next month"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="#FBF6EA" stroke-width="2.4"/></svg></button></div>
+      <h2 id="label">Month</h2>
+      <div class="ctrls">
+        <div class="seg" role="group" aria-label="View"><button data-v="month" aria-pressed="true">Month</button><button data-v="list" aria-pressed="false">List</button><button data-v="year" aria-pressed="false">Year</button></div>
+        <button class="today-btn" id="today">Today</button>
+        <div class="navbtns"><button id="prev" aria-label="Previous"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1D1D1F" stroke-width="2.4" stroke-linecap="round"/></svg></button><button id="next" aria-label="Next"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#1D1D1F" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
       </div>
     </div>
-    <div id="month-view" class="grid-wrap rv">
-      <div class="dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div id="month-view">
+      <div class="dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
       <div class="days" id="days"></div>
     </div>
     <div id="list-view" class="list" hidden></div>
+    <div id="year-view" class="year" hidden></div>
     <div class="legend" id="legend"></div>
-    <div class="tbc" id="tbc"></div>
   </div>
 </main>
 
 <dialog class="sheet" id="sheet" aria-labelledby="ev-title">
-  <div class="sheet-top" id="ev-top">
+  <div class="sheet-top">
     <button class="sheet-close" id="ev-close" aria-label="Close">✕</button>
-    <span class="eyebrow" id="ev-kind" style="color:inherit;opacity:.85"></span>
+    <span class="kind" id="ev-kind"></span>
     <h3 id="ev-title"></h3>
   </div>
   <div class="sheet-body">
-    <div class="facts"><div><small>When</small><b id="ev-when"></b></div><div><small>Time</small><b id="ev-time"></b></div><div><small>Where</small><b id="ev-where"></b></div></div>
-    <p id="ev-desc" style="color:#4A4A45"></p>
-    <a class="btn gold block" id="ev-join" href="#"></a>
-    <div style="display:flex;gap:10px"><a class="btn line" id="ev-cal" style="flex:1" target="_blank" rel="noopener">Add to Google Calendar</a><button class="btn line" id="ev-share" style="flex:1">Share</button></div>
+    <div class="facts"><div><small>Date</small><b id="ev-when"></b></div><div><small>Time</small><b id="ev-time"></b></div><div><small>Where</small><b id="ev-where"></b></div></div>
+    <p id="ev-desc" class="muted"></p>
+    <a class="btn primary block" id="ev-join" href="#"></a>
+    <div style="display:flex;gap:10px"><a class="btn soft" id="ev-cal" style="flex:1" target="_blank" rel="noopener">Add to calendar</a><button class="btn soft" id="ev-share" style="flex:1">Share</button></div>
   </div>
 </dialog>
 
@@ -94,96 +114,137 @@
 import { EVENTS, occurrences, KIND_STYLE, niceTime, ymd } from './assets/events-data.js';
 import { esc } from './assets/site.js';
 
-let view = 'month';
-const today = new Date();
-let cursor = new Date(today.getFullYear(), today.getMonth(), 1);
-let shown = [];
-
 const $ = id => document.getElementById(id);
-$('legend').innerHTML = Object.entries(KIND_STYLE).filter(([k]) => EVENTS.some(e => e.kind === k)).map(([, v]) => `<span><i style="background:${v.dot}"></i>${v.label}</span>`).join('');
-const tbc = EVENTS.filter(e => !e.date && !(e.repeat && typeof e.repeat.weekday === 'number'));
-$('tbc').innerHTML = tbc.length ? `<h3 style="font-size:18px;margin-bottom:10px">Dates shared in the WhatsApp group</h3><div class="list">${tbc.map(e => itemHTML(e, null)).join('')}</div>` : '';
+const today = new Date(); today.setHours(0, 0, 0, 0);
+let view = 'month';
+let cursor = new Date(today.getFullYear(), today.getMonth(), 1);
+let live = [];
+let shown = [];
+const K = k => KIND_STYLE[k] || KIND_STYLE.special;
 
-function itemHTML(e, on, idx) {
-  const k = KIND_STYLE[e.kind] || KIND_STYLE.special;
-  const dateBox = on ? `<span class="date" style="background:${k.bg};color:${k.fg}"><b>${on.getDate()}</b>${on.toLocaleDateString('en-ZA', { weekday: 'short' }).toUpperCase()}</span>` : `<span class="date" style="background:${k.bg};color:${k.fg}"><b>·</b>TBC</span>`;
-  return `<button class="item lift" data-i="${idx ?? ''}" data-id="${e.id}">${dateBox}<span><b>${esc(e.title)}</b><br><small>${on ? niceTime(e.time) + ' · ' : ''}${esc(e.where)}</small></span></button>`;
+$('legend').innerHTML = Object.values(KIND_STYLE).map(v => `<span><i style="background:${v.dot}"></i>${v.label}</span>`).join('');
+
+function monthRange(c) {
+  const first = new Date(c.getFullYear(), c.getMonth(), 1);
+  const start = new Date(first); start.setDate(1 - first.getDay());
+  const last = new Date(c.getFullYear(), c.getMonth() + 1, 0);
+  const end = new Date(last); end.setDate(last.getDate() + (6 - last.getDay()));
+  return [start, end];
 }
 
 function render() {
-  $('month-label').textContent = cursor.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' });
-  const first = new Date(cursor);
-  const start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
-  const last = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 0);
-  const end = new Date(last); end.setDate(last.getDate() + (7 - ((last.getDay() + 6) % 7) - 1));
-  shown = occurrences(start, end);
+  $('month-view').hidden = view !== 'month';
+  $('list-view').hidden = view !== 'list';
+  $('year-view').hidden = view !== 'year';
+  if (view === 'year') return renderYear();
+  $('label').textContent = cursor.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' });
+  const [start, end] = monthRange(cursor);
+  shown = occurrences(start, end, live);
+  if (view === 'month') renderMonth(start, end); else renderList();
+}
+
+function renderMonth(start, end) {
   const byDay = {};
-  shown.forEach((e, i) => { (byDay[ymd(e.on)] ||= []).push([e, i]); });
+  shown.forEach((e, i) => (byDay[ymd(e.on)] ||= []).push([e, i]));
   let html = '';
   for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
     const key = ymd(d), evs = byDay[key] || [];
-    const cls = ['day', d.getMonth() !== cursor.getMonth() ? 'out' : '', key === ymd(today) ? 'today' : ''].join(' ');
-    html += `<div class="${cls}"><span>${d.getDate()}</span><div class="evs">${evs.map(([e, i]) => { const k = KIND_STYLE[e.kind] || KIND_STYLE.special; return `<button class="ev" data-i="${i}" style="background:${k.bg};color:${k.fg}" aria-label="${esc(e.title)}, ${d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long' })}">${esc(e.title)}</button>`; }).join('')}</div></div>`;
+    html += `<div class="day ${d.getMonth() !== cursor.getMonth() ? 'out' : ''} ${key === ymd(today) ? 'today' : ''}"><span class="n">${d.getDate()}</span><div class="evs">${evs.map(([e, i]) => `<button class="ev" data-i="${i}" aria-label="${esc(e.title)}, ${d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long' })}"><i style="background:${K(e.kind).dot}"></i><span>${esc(e.title)}</span></button>`).join('')}</div></div>`;
   }
   $('days').innerHTML = html;
-  const inMonth = shown.map((e, i) => [e, i]).filter(([e]) => e.on.getMonth() === cursor.getMonth() && e.on >= new Date(today.getFullYear(), today.getMonth(), today.getDate()) || (e.on.getMonth() === cursor.getMonth() && cursor > today));
-  $('list-view').innerHTML = inMonth.length ? inMonth.map(([e, i]) => itemHTML(e, e.on, i)).join('') : '<div class="empty">No more events this month.</div>';
-  document.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => b.dataset.i !== '' ? open(shown[+b.dataset.i]) : open(EVENTS.find(e => e.id === b.dataset.id))));
+  bind($('days'));
 }
+
+function renderList() {
+  const mStart = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
+  const from = mStart < today && today.getMonth() === cursor.getMonth() && today.getFullYear() === cursor.getFullYear() ? today : mStart;
+  const items = shown.map((e, i) => [e, i]).filter(([e]) => e.on.getMonth() === cursor.getMonth() && e.on >= from);
+  $('list-view').innerHTML = items.length ? items.map(([e, i]) => `<button class="item" data-i="${i}"><span class="date"><b>${e.on.getDate()}</b><small>${e.on.toLocaleDateString('en-ZA', { weekday: 'short' })}</small></span><i style="background:${K(e.kind).dot}"></i><span class="t"><b style="font-weight:600">${esc(e.title)}</b><br><small class="m">${niceTime(e.time)} · ${esc(e.where || '')}</small></span></button>`).join('') : '<div class="empty">No more events this month.</div>';
+  bind($('list-view'));
+}
+
+function renderYear() {
+  const y = cursor.getFullYear();
+  $('label').textContent = String(y);
+  const all = occurrences(new Date(y, 0, 1), new Date(y, 11, 31), live);
+  const dots = {};
+  all.forEach(e => { const k = ymd(e.on); if (!dots[k] || e.kind !== 'ssq') dots[k] = K(e.kind).dot; });
+  let html = '';
+  for (let m = 0; m < 12; m++) {
+    const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate();
+    let g = ['S','M','T','W','T','F','S'].map(x => `<span class="h">${x}</span>`).join('') + '<span></span>'.repeat(first.getDay());
+    for (let d = 1; d <= days; d++) {
+      const k = ymd(new Date(y, m, d));
+      g += `<span class="${k === ymd(today) ? 't' : ''} ${dots[k] ? 'd' : ''}" ${dots[k] ? `style="--dc:${dots[k]}"` : ''}>${d}</span>`;
+    }
+    html += `<button class="mini" data-m="${m}" aria-label="Open ${first.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' })}"><h3>${first.toLocaleDateString('en-ZA', { month: 'long' })}</h3><div class="g">${g}</div></button>`;
+  }
+  $('year-view').innerHTML = html;
+  $('year-view').querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { cursor = new Date(y, +b.dataset.m, 1); setView('month'); }));
+}
+
+function bind(root) { root.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => open(shown[+b.dataset.i]))); }
 
 const sheet = $('sheet');
 function open(e) {
   if (!e) return;
-  const k = KIND_STYLE[e.kind] || KIND_STYLE.special;
-  $('ev-top').style.background = k.bg; $('ev-top').style.color = k.fg;
-  $('ev-kind').textContent = (e.repeat ? (e.repeat.every === 2 ? 'Every 2 weeks · ' : 'Weekly · ') : '') + k.label;
+  const k = K(e.kind);
+  $('ev-kind').innerHTML = `<i style="background:${k.dot}"></i>${k.label}${e.repeat ? ' · Weekly' : ''}`;
   $('ev-title').textContent = e.title;
-  $('ev-when').textContent = e.on ? e.on.toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short' }) : 'TBC';
+  $('ev-when').textContent = e.on.toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long' });
   $('ev-time').textContent = niceTime(e.time);
-  $('ev-where').textContent = e.where;
+  $('ev-where').textContent = e.where || 'Online';
   $('ev-desc').textContent = e.description || '';
   const join = $('ev-join');
   join.hidden = !e.link; join.href = e.link || '#'; join.textContent = e.linkLabel || 'Join';
-  if (/^https?:/.test(e.link || '')) { join.target = '_blank'; join.rel = 'noopener'; } else { join.removeAttribute('target'); }
-  const cal = $('ev-cal');
-  if (e.on) {
-    const d = ymd(e.on).replace(/-/g, '');
-    let dates;
-    if (e.time) { const [h, m] = e.time.split(':'); const end = new Date(e.on); end.setHours(+h + 1, +m); dates = `${d}T${h}${m}00/${ymd(end).replace(/-/g, '')}T${String(end.getHours()).padStart(2, '0')}${String(end.getMinutes()).padStart(2, '0')}00`; }
-    else { const n = new Date(e.on); n.setDate(n.getDate() + 1); dates = `${d}/${ymd(n).replace(/-/g, '')}`; }
-    const p = new URLSearchParams({ action: 'TEMPLATE', text: e.title, dates, details: (e.description || '') + (e.link ? '\n' + new URL(e.link, location.href).href : ''), location: e.where, ctz: 'Africa/Johannesburg' });
-    if (e.repeat && !e.date) p.set('recur', 'RRULE:FREQ=WEEKLY' + (e.repeat.every ? ';INTERVAL=' + e.repeat.every : ''));
-    cal.href = 'https://calendar.google.com/calendar/render?' + p; cal.hidden = false;
-  } else cal.hidden = true;
+  if (/^https?:/.test(e.link || '')) { join.target = '_blank'; join.rel = 'noopener'; } else join.removeAttribute('target');
+  const d = ymd(e.on).replace(/-/g, '');
+  let dates;
+  if (e.time) {
+    const [h, m] = e.time.split(':').map(Number);
+    const pad = n => String(n).padStart(2, '0');
+    dates = `${d}T${pad(h)}${pad(m)}00/${d}T${pad(Math.min(h + 1, 23))}${pad(m)}00`;
+  } else { const n = new Date(e.on); n.setDate(n.getDate() + 1); dates = `${d}/${ymd(n).replace(/-/g, '')}`; }
+  const p = new URLSearchParams({ action: 'TEMPLATE', text: e.title, dates, details: (e.description || '') + (e.link ? '\n' + new URL(e.link, location.href).href : ''), location: e.where || '', ctz: 'Africa/Johannesburg' });
+  if (e.repeat) p.set('recur', 'RRULE:FREQ=WEEKLY');
+  $('ev-cal').href = 'https://calendar.google.com/calendar/render?' + p;
   $('ev-share').onclick = () => {
-    const url = location.origin + location.pathname + '#' + e.id;
-    const text = `${e.title}${e.on ? ' · ' + e.on.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' }) : ''} · Revive Youth Ministry`;
-    navigator.share ? navigator.share({ title: e.title, text, url }).catch(() => {}) : navigator.clipboard?.writeText(url + ' ' + text);
+    const url = location.origin + location.pathname + '#' + e.id + '@' + ymd(e.on);
+    const text = `${e.title} · ${e.on.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' })} · ${niceTime(e.time)}`;
+    navigator.share ? navigator.share({ title: e.title, text, url }).catch(() => {}) : navigator.clipboard?.writeText(text + ' ' + url);
   };
   sheet.showModal();
 }
 $('ev-close').addEventListener('click', () => sheet.close());
 sheet.addEventListener('click', ev => { if (ev.target === sheet) sheet.close(); });
 
-$('prev').addEventListener('click', () => { cursor.setMonth(cursor.getMonth() - 1); render(); });
-$('next').addEventListener('click', () => { cursor.setMonth(cursor.getMonth() + 1); render(); });
-document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
-  view = b.dataset.v;
-  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  $('month-view').hidden = view !== 'month'; $('list-view').hidden = view !== 'list';
-}));
-if (matchMedia('(max-width:700px)').matches) document.querySelector('.seg button[data-v="list"]').click();
-render();
-
-/* deep link: events.html#drive opens that event */
-if (location.hash) {
-  const id = location.hash.slice(1);
-  const ev = EVENTS.find(e => e.id === id);
-  if (ev) {
-    const occ = occurrences(today, new Date(today.getFullYear() + 1, today.getMonth(), 1)).find(o => o.id === id);
-    if (occ) { cursor = new Date(occ.on.getFullYear(), occ.on.getMonth(), 1); render(); open(occ); } else open(ev);
-  }
+function setView(v) {
+  view = v;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === v)));
+  render();
 }
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+$('prev').addEventListener('click', () => { view === 'year' ? cursor.setFullYear(cursor.getFullYear() - 1) : cursor.setMonth(cursor.getMonth() - 1); render(); });
+$('next').addEventListener('click', () => { view === 'year' ? cursor.setFullYear(cursor.getFullYear() + 1) : cursor.setMonth(cursor.getMonth() + 1); render(); });
+$('today').addEventListener('click', () => { cursor = new Date(today.getFullYear(), today.getMonth(), 1); render(); });
+
+/* deep link: events.html#id or #id@YYYY-MM-DD */
+function openFromHash() {
+  if (!location.hash) return;
+  const [id, date] = decodeURIComponent(location.hash.slice(1)).split('@');
+  const horizon = new Date(today.getFullYear() + 1, today.getMonth(), 1);
+  const occ = occurrences(today, horizon, live).find(o => o.id === id && (!date || ymd(o.on) === date))
+    || occurrences(new Date(today.getFullYear() - 1, 0, 1), horizon, live).find(o => o.id === id && (!date || ymd(o.on) === date));
+  if (occ) { cursor = new Date(occ.on.getFullYear(), occ.on.getMonth(), 1); render(); open(occ); return true; }
+}
+
+if (matchMedia('(max-width:700px)').matches) view = 'list', document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === 'list')));
+render();
+let hashDone = openFromHash();
+import('./assets/events-live.js').then(({ watchEvents }) => watchEvents(list => {
+  live = list; render();
+  if (!hashDone) hashDone = openFromHash();
+})).catch(err => console.error(err));
 </script>
 </body>
 </html>

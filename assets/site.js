@@ -46,9 +46,9 @@ function header() {
       ${PAGES.map(([href, label]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
     </nav>
     <div class="actions">
-      <a class="btn green give" href="adopt-a-star.html">Adopt a Star</a>
+      <a class="btn primary give" href="adopt-a-star.html">Adopt a Star</a>
       <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h10" stroke="#1F3B2E" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h10" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>`;
@@ -71,6 +71,7 @@ function footer() {
     <div>
       <div class="brand"><img src="logo.png" alt=""><b>Revive Youth Ministry</b></div>
       <p style="margin-top:10px">A space where everyone belongs.</p>
+      <p style="margin-top:6px">Meetings at 8 PM (CAT).</p>
     </div>
     <div><b>Join in</b><ul>
       <li><a href="${LINKS.whatsapp}" target="_blank" rel="noopener">WhatsApp community</a></li>
@@ -93,7 +94,7 @@ function floatingWhatsApp() {
   a.className = 'wa-float';
   a.href = LINKS.whatsapp; a.target = '_blank'; a.rel = 'noopener';
   a.setAttribute('aria-label', 'Join our WhatsApp community');
-  a.innerHTML = WA_ICON(30, '#E2B04A');
+  a.innerHTML = WA_ICON(28, '#FFFFFF');
   document.body.appendChild(a);
 }
 

@@ -4,72 +4,71 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Initiatives · Revive Youth Ministry</title>
-<meta name="description" content="What Revive Youth Ministry does: Sabbath School devotionals, Professional Help Wednesdays, prayer meetings, charity drives and on-campus ministries.">
+<meta name="description" content="What Revive Youth Ministry does: Sabbath School, Professional Help talks, prayer meetings, charity drives and on-campus ministries.">
 <meta property="og:title" content="Initiatives · Revive Youth Ministry">
-<meta property="og:description" content="What Revive Youth Ministry does: Sabbath School devotionals, Professional Help Wednesdays, prayer meetings, charity drives and on-campus ministries.">
+<meta property="og:description" content="What Revive Youth Ministry does: Sabbath School, Professional Help talks, prayer meetings, charity drives and on-campus ministries.">
 <meta property="og:image" content="https://reviveyouthministry.com/logo.png">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.inits{display:grid;gap:14px;grid-template-columns:1fr}
+.inits{display:grid;gap:16px;grid-template-columns:1fr}
 @media (min-width:860px){.inits{grid-template-columns:1fr 1fr}}
-.init{padding:24px;border-radius:24px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:90px}
-.init h2{font-size:24px;letter-spacing:-.4px}
-.init p{opacity:.9}
-.init .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
-.qbox{margin-top:6px;border-radius:18px;background:var(--cream);padding:16px;border:1.5px dashed #CFC4AA}
-.qbox textarea{width:100%;min-height:90px;border:1.5px solid #DDD3BC;border-radius:14px;padding:12px;font:inherit;background:#fff;resize:vertical}
+.init{padding:30px;border-radius:var(--radius);background:var(--bg-2);display:flex;flex-direction:column;gap:10px;scroll-margin-top:80px}
+.init h2{font-size:28px}
+.init .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.qbox{margin-top:8px;border-radius:16px;background:#fff;padding:18px}
 .qbox .row{align-items:center}
-.qbox .status{font-size:14px;color:var(--green);font-weight:700}
+.qbox .status{font-size:14px;color:var(--accent);font-weight:600}
 </style>
 </head>
 <body>
 <header id="site-header"></header>
 <main>
-  <section class="page-hero">
-    <span class="spark tw" style="top:24px;right:36px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#E2B04A"/></svg></span>
-    <div class="wrap"><span class="eyebrow rv">What we do</span><h1 class="rv">Our <span class="script">initiatives</span></h1><p class="rv">Five ways Revive gathers, grows and gives back.</p></div>
+  <section class="page-hero wrap">
+    <span class="eyebrow rv">What we do</span>
+    <h1 class="rv">Initiatives</h1>
+    <p class="rv">Five ways Revive gathers, grows and gives back. Every meeting starts at 8 PM (CAT).</p>
   </section>
-  <div class="wrap section">
+  <div class="wrap section" style="padding-top:56px">
     <div class="inits">
-      <article id="ssq" class="panel-green init init rv" >
-      <span class="eyebrow" style="color:inherit;opacity:.85">Every Friday · 8 PM · Google Meet</span>
-      <h2>Sabbath School devotionals + Kahoot</h2>
-      <p>We go through the week's Sabbath School Quarterly (SSQ) lesson together, then close with a Kahoot quiz. Come with questions and bring a friend.</p>
-      <div class="row"><a class="btn gold lift" data-link="meet" href="#">Join on Google Meet</a><a class="btn line-light" href="events.html#ssq">Add to calendar</a></div>
+      <article id="ssq" class="init rv">
+      <span class="eyebrow">Every Friday · 8 PM CAT · Google Meet</span>
+      <h2>Sabbath School + Kahoot</h2>
+      <p class="muted">We go through the week's Sabbath School Quarterly (SSQ) lesson together, then close with a Kahoot quiz. Come with questions and bring a friend.</p>
+      <div class="row"><a class="btn primary" data-link="meet" href="#">Join on Google Meet</a><a class="btn soft" href="events.html#ssq">See dates</a></div>
     </article>
-      <article id="help" class="card init rv" >
-      <span class="eyebrow">Wednesdays · Online</span>
-      <h2>Professional Help Wednesdays</h2>
-      <p>Guided conversations with professionals on the real struggles young people face. Most recent: <em>"Breaking Free From Trauma"</em>.</p>
-      <div class="qbox" id="question-box"><b>Have a question for this Wednesday's talk?</b><p class="muted" style="font-size:14px">Loading…</p></div>
+      <article id="help" class="init rv">
+      <span class="eyebrow">When speakers are available · 8 PM CAT</span>
+      <h2>Professional Help talks</h2>
+      <p class="muted">Guided conversations with professionals on the real struggles young people face. Talks happen when our speakers are available, so watch the calendar and the WhatsApp group. Most recent: <em>"Breaking Free From Trauma"</em>.</p>
+      <div class="qbox" id="question-box"><b>Have a question for the next talk?</b><p class="muted" style="font-size:14px">Loading…</p></div>
     </article>
-      <article id="prayer" class="card init rv" >
-      <span class="eyebrow">Every 2 weeks</span>
+      <article id="prayer" class="init rv">
+      <span class="eyebrow">Every two weeks · 8 PM CAT</span>
       <h2>Quick prayer meetings</h2>
-      <p>Short, focused prayer together. Dates and links go out in the WhatsApp group.</p>
-      <div class="row"><a class="btn green lift" data-link="whatsapp" href="#">Get the dates on WhatsApp</a></div>
+      <p class="muted">Short, focused prayer together. Dates are on the calendar and shared in the WhatsApp group.</p>
+      <div class="row"><a class="btn soft" href="events.html">Calendar</a><a class="btn wa" data-link="whatsapp" href="#">WhatsApp group</a></div>
     </article>
-      <article id="charity" class="init init rv" style="background:var(--sand)">
-      <span class="eyebrow" style="color:inherit;opacity:.85">Revive Charity</span>
+      <article id="charity" class="init rv">
+      <span class="eyebrow">Revive Charity</span>
       <h2>Charity drives</h2>
-      <p>Giving back as a group throughout the year. Right now: <b>#AdoptAStar</b> for Orange Farm Children's Home, then the drive on 14 February 2027.</p>
-      <div class="row"><a class="btn gold lift" href="adopt-a-star.html">Adopt a Star</a></div>
+      <p class="muted">Giving back as a group throughout the year. Right now: <b>#AdoptAStar</b> for Orange Farm Children's Home, then the drive on 14 February 2027.</p>
+      <div class="row"><a class="btn primary" href="adopt-a-star.html">Adopt a Star</a></div>
     </article>
-      <article id="campus" class="card init rv" >
+      <article id="campus" class="init rv">
       <span class="eyebrow">On campus</span>
       <h2>On-campus church ministries</h2>
-      <p>Revive members serving in church ministries on their campuses. Ask in the WhatsApp group to get involved where you study.</p>
-      <div class="row"><a class="btn line lift" data-link="whatsapp" href="#">Ask about your campus</a></div>
+      <p class="muted">Revive members serving in church ministries on their campuses. Ask in the WhatsApp group to get involved where you study.</p>
+      <div class="row"><a class="btn soft" data-link="whatsapp" href="#">Ask on WhatsApp</a></div>
     </article>
-      <article id="online" class="card init rv" >
+      <article id="online" class="init rv">
       <span class="eyebrow">Revive Online Ministry</span>
       <h2>Online ministry</h2>
-      <p>Faith-based content on TikTok and Instagram, made by Revive Media.</p>
-      <div class="row"><a class="btn green lift" data-link="tiktok" href="#">TikTok</a><a class="btn line lift" data-link="instagram" href="#">Instagram</a></div>
+      <p class="muted">Faith-based content on TikTok and Instagram, made by Revive Media.</p>
+      <div class="row"><a class="btn primary" data-link="tiktok" href="#">TikTok</a><a class="btn soft" data-link="instagram" href="#">Instagram</a></div>
     </article>
     </div>
   </div>
@@ -82,14 +81,13 @@ const box = document.getElementById('question-box');
 async function renderQuestionBox() {
   const open = await isFeatureOpen('wednesday_questions');
   if (!open) {
-    box.innerHTML = `<b>Have a question for this Wednesday's talk?</b><p class="muted" style="font-size:14px;margin-top:4px">The question box isn't open right now. Check back closer to Wednesday.</p>`;
+    box.innerHTML = `<b>Have a question for the next talk?</b><p class="muted" style="font-size:14px;margin-top:4px">The question box opens before each talk. Check back then.</p>`;
     return;
   }
-  box.innerHTML = `<b>Have a question for this Wednesday's talk?</b>
-    <p class="muted" style="font-size:14px;margin:4px 0 10px">Completely anonymous. Only the ministry team reads these.</p>
-    <label for="q-text" class="muted" style="font-size:13px">Your question</label>
-    <textarea id="q-text" maxlength="600" placeholder="Type your question…"></textarea>
-    <div class="row" style="margin-top:10px"><button class="btn green" id="q-submit">Send anonymously</button><span class="status" id="q-status" role="status"></span></div>`;
+  box.innerHTML = `<b>Have a question for the next talk?</b>
+    <p class="muted" style="font-size:14px;margin:4px 0 6px">Completely anonymous. Only the ministry team reads these.</p>
+    <label class="f">Your question<textarea id="q-text" maxlength="600" placeholder="Type your question…"></textarea></label>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="q-submit">Send anonymously</button><span class="status" id="q-status" role="status"></span></div>`;
   document.getElementById('q-submit').addEventListener('click', async () => {
     const t = document.getElementById('q-text'), s = document.getElementById('q-status'), b = document.getElementById('q-submit');
     const value = t.value.trim(); if (!value) return;

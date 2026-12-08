@@ -11,29 +11,29 @@
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .vids{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-.vid{border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
-.vid .frame{position:relative;aspect-ratio:16/9;background:var(--green-2)}
+.vid{border-radius:20px;overflow:hidden;background:var(--bg-2)}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#1D1D1F}
 .vid .frame button,.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid .frame button{background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
-.vid .frame .play{width:64px;height:64px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+.vid .frame .play{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
 .vid .info{padding:14px 16px}
 .vid small{color:var(--muted)}
 .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
-.filters button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #CFC4AA;background:transparent;font-size:14px}
-.filters button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--cream);font-weight:700}
+.filters button{flex:none;min-height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--bg-2);font-size:14px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
 </style>
 </head>
 <body>
 <header id="site-header"></header>
 <main>
-  <section class="page-hero">
-    <span class="spark tw" style="top:24px;right:36px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#E2B04A"/></svg></span>
-    <span class="spark tw" style="bottom:30px;right:90px;animation-delay:1.2s"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#FBF6EA"/></svg></span>
-    <div class="wrap"><span class="eyebrow rv">Recorded services</span><h1 class="rv">Watch &amp; <span class="script">rewatch</span></h1><p class="rv">Missed a Friday or a Wednesday talk? Catch up here.</p></div>
+  <section class="page-hero wrap">
+    <span class="eyebrow rv">Recorded services</span>
+    <h1 class="rv">Watch</h1>
+    <p class="rv">Missed a Friday or a talk? Catch up here.</p>
   </section>
   <div class="wrap section">
     <div class="filters" id="filters" role="group" aria-label="Series"></div>
@@ -51,7 +51,7 @@ const all = ['All', ...new Set(VIDEOS.map(v => v.series).filter(Boolean))];
 function render() {
   const list = VIDEOS.filter(v => series === 'All' || v.series === series);
   if (!VIDEOS.length) {
-    vids.innerHTML = `<div class="card" style="padding:26px;grid-column:1/-1;max-width:640px"><h2 style="font-size:22px">Recordings are on the way</h2><p class="muted" style="margin:8px 0 16px">We're getting our services ready to watch here. In the meantime, catch our clips on TikTok and Instagram.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="${LINKS.tiktok}" target="_blank" rel="noopener">TikTok</a><a class="btn line" href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram</a></div></div>`;
+    vids.innerHTML = `<div class="tile" style="padding:32px;grid-column:1/-1;max-width:640px;margin:0 auto;text-align:center"><h2 style="font-size:26px">Recordings are on the way</h2><p class="muted" style="margin:8px 0 16px">We're getting our services ready to watch here. In the meantime, catch our clips on TikTok and Instagram.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn primary" href="${LINKS.tiktok}" target="_blank" rel="noopener">TikTok</a><a class="btn soft" href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram</a></div></div>`;
     return;
   }
   vids.innerHTML = list.map(v => `<article class="vid rv lift"><div class="frame"><button data-y="${esc(v.youtube)}" aria-label="Play ${esc(v.title)}" style="background-image:url('https://i.ytimg.com/vi/${esc(v.youtube)}/hqdefault.jpg')"><span class="play"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="#1E1E1C"/></svg></span></button></div><div class="info"><b>${esc(v.title)}</b><br><small>${esc(v.speaker || '')}${v.date ? ' · ' + esc(v.date) : ''}${v.series ? ' · ' + esc(v.series) : ''}</small></div></article>`).join('');

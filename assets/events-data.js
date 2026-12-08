@@ -1,17 +1,17 @@
 /* ============================================================
-   EVENTS: edit this list to change the calendar on the site.
+   FIXED EVENTS. Most events are added by admins on admin.html
+   (they're stored in Firebase and appear here automatically).
+   This file only holds the ones that never change.
 
-   Weekly event:   repeat: { weekday: 5 }            (0=Sun ... 5=Fri, 6=Sat)
-   Every 2 weeks:  repeat: { weekday: 3, every: 2, from: '2026-12-02' }
-   One-off event:  date: '2027-02-14'  (optional endDate for multi-day)
-   time: '20:00' (24h) or '' if not set yet.
-   kind: 'ssq' | 'help' | 'prayer' | 'charity' | 'special' (sets the colour)
-   link: a join link (Google Meet, form...), or '' for none.
+   All meetings are at 8 PM (CAT) unless a time is given.
+   Weekly event:   repeat: { weekday: 5 }   (0=Sun ... 5=Fri, 6=Sat)
+   One-off event:  date: '2027-02-14'
+   kind: 'ssq' | 'help' | 'prayer' | 'charity' | 'special'
    ============================================================ */
 export const EVENTS = [
   {
     id: 'ssq',
-    title: 'Friday Sabbath School devotional + Kahoot',
+    title: 'Friday Sabbath School + Kahoot',
     kind: 'ssq',
     repeat: { weekday: 5 },
     time: '20:00',
@@ -21,44 +21,22 @@ export const EVENTS = [
     description: "We go through this week's Sabbath School Quarterly (SSQ) lesson together, then close with a Kahoot quiz."
   },
   {
-    id: 'help-wed',
-    title: 'Professional Help Wednesday',
-    kind: 'help',
-    repeat: { weekday: 3 },
-    time: '',            // TODO: add the time
-    where: 'Online',
-    link: '',
-    linkLabel: '',
-    description: 'Guided conversations with professionals on real struggles young people face. You can send an anonymous question beforehand on the Initiatives page.'
-  },
-  {
-    id: 'prayer',
-    title: 'Quick prayer meeting',
-    kind: 'prayer',
-    repeat: null,        // TODO: set e.g. { weekday: 2, every: 2, from: '2026-12-08' } once the day is fixed
-    time: '',
-    where: 'Online',
-    link: '',
-    linkLabel: '',
-    description: 'A short, bi-weekly prayer meeting. Dates are shared in the WhatsApp group.'
-  },
-  {
     id: 'aas-start',
-    title: '#AdoptAStar campaign opens',
+    title: '#AdoptAStar opens',
     kind: 'charity',
     date: '2026-12-07',
-    time: '',
+    allDay: true,
     where: 'Online',
     link: 'adopt-a-star.html',
     linkLabel: 'Adopt a Star',
-    description: 'Pick a Star at Orange Farm Children\'s Home and give them a full school uniform for R500.'
+    description: "Pick a Star at Orange Farm Children's Home and give them a full school uniform for R500."
   },
   {
     id: 'aas-end',
     title: '#AdoptAStar: last day to adopt',
     kind: 'charity',
     date: '2027-01-31',
-    time: '',
+    allDay: true,
     where: 'Online',
     link: 'adopt-a-star.html',
     linkLabel: 'Adopt a Star',
@@ -69,7 +47,7 @@ export const EVENTS = [
     title: "Charity drive: Orange Farm Children's Home",
     kind: 'charity',
     date: '2027-02-14',
-    time: '',
+    allDay: true,
     where: "Orange Farm Children's Home, Stand 2038/40 Lakeside Extension 1, Orange Farm",
     link: 'adopt-a-star.html',
     linkLabel: 'See the drive',
@@ -77,12 +55,14 @@ export const EVENTS = [
   }
 ];
 
+export const DEFAULT_TIME = '20:00';
+
 export const KIND_STYLE = {
-  ssq: { bg: '#1F3B2E', fg: '#FBF6EA', dot: '#1F3B2E', label: 'Sabbath School' },
-  help: { bg: '#B4531F', fg: '#FFFFFF', dot: '#B4531F', label: 'Professional Help' },
-  prayer: { bg: '#6B7F4E', fg: '#FFFFFF', dot: '#6B7F4E', label: 'Prayer' },
-  charity: { bg: '#E2B04A', fg: '#1E1E1C', dot: '#E2B04A', label: 'Charity' },
-  special: { bg: '#25432F', fg: '#FBF6EA', dot: '#25432F', label: 'Special' }
+  ssq:     { dot: '#4E6B4A', soft: '#EEF2EC', label: 'Sabbath School' },
+  help:    { dot: '#4F6E9B', soft: '#EDF1F7', label: 'Professional Help' },
+  prayer:  { dot: '#7C6AA6', soft: '#F1EEF7', label: 'Prayer' },
+  charity: { dot: '#C9A24D', soft: '#F6EEDC', label: 'Charity' },
+  special: { dot: '#8E8E93', soft: '#F2F2F4', label: 'Special' }
 };
 
 const pad = n => String(n).padStart(2, '0');
@@ -90,14 +70,14 @@ export const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.get
 const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 
 /** All occurrences between two dates (inclusive), sorted. */
-export function occurrences(from, to) {
+export function occurrences(from, to, extra = []) {
   const out = [];
   const start = new Date(from.getFullYear(), from.getMonth(), from.getDate());
   const end = new Date(to.getFullYear(), to.getMonth(), to.getDate());
-  for (const ev of EVENTS) {
-    if (ev.date) {
+  for (const ev of [...EVENTS, ...extra]) {
+    if (ev.date && !ev.repeat) {
       const d = parse(ev.date);
-      if (d >= start && d <= end) out.push({ ...ev, on: d });
+      if (d >= start && d <= end) out.push({ ...ev, time: ev.allDay ? '' : (ev.time || DEFAULT_TIME), on: d });
     } else if (ev.repeat && typeof ev.repeat.weekday === 'number') {
       const every = ev.repeat.every || 1;
       const anchor = ev.repeat.from ? parse(ev.repeat.from) : null;
@@ -105,10 +85,11 @@ export function occurrences(from, to) {
         if (d.getDay() !== ev.repeat.weekday) continue;
         if (anchor) {
           if (d < anchor) continue;
+          if (ev.repeat.until && d > parse(ev.repeat.until)) continue;
           const weeks = Math.round((d - anchor) / (7 * 86400000));
           if (weeks % every !== 0) continue;
         }
-        out.push({ ...ev, on: new Date(d) });
+        out.push({ ...ev, time: ev.time || DEFAULT_TIME, on: new Date(d) });
       }
     }
   }
@@ -116,8 +97,8 @@ export function occurrences(from, to) {
 }
 
 export function niceTime(t) {
-  if (!t) return 'Time TBC';
+  if (!t) return 'All day';
   const [h, m] = t.split(':').map(Number);
   const ap = h >= 12 ? 'PM' : 'AM';
-  return `${((h + 11) % 12) + 1}${m ? ':' + pad(m) : ''} ${ap}`;
+  return `${((h + 11) % 12) + 1}${m ? ':' + pad(m) : ''} ${ap} CAT`;
 }

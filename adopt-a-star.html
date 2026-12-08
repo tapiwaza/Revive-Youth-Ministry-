@@ -10,142 +10,100 @@
 <meta property="og:image" content="https://reviveyouthministry.com/assets/orange-farm-sign.jpg">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-:root{
-  --green:#1F3B2E; --green-2:#25432F; --cream:#FBF6EA; --sand:#F1E7CF; --gold:#E2B04A;
-  --gold-soft:#EFD9A0; --orange:#B4531F; --orange-text:#A9521F; --ink:#1E1E1C; --muted:#5A5A54;
-  --mint:#D9E2D6; --shadow:0 8px 24px rgba(31,59,46,.10);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--cream);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.5}
-a{color:inherit}
-img{max-width:100%;display:block}
-.script{font-family:'Kaushan Script',cursive;font-weight:400}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-
-/* motion */
-@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.rv{opacity:0}
-.rv.in{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
-.tw{animation:tw 2.6s ease-in-out infinite}
-@keyframes grow{from{width:0}}
-.grow{animation:grow 1.6s cubic-bezier(.2,.8,.2,1) .3s both}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(226,176,74,.7)}100%{box-shadow:0 0 0 16px rgba(226,176,74,0)}}
-.lift{transition:transform .25s ease,box-shadow .25s ease}
-.lift:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(31,59,46,.18)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1}}
-
-/* hero */
-.hero{position:relative;margin:0 10px;border-radius:28px;overflow:hidden;min-height:380px;color:var(--cream);display:flex;align-items:flex-end}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,59,46,.1) 15%,rgba(31,59,46,.96) 82%)}
-.hero .inner{position:relative;z-index:1;padding:26px 24px;max-width:640px}
-.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.6px;color:var(--gold);text-transform:uppercase}
-.hero h1{font-size:clamp(38px,8vw,64px);line-height:1;font-weight:800;letter-spacing:-1.5px;margin-top:8px}
-.hero h1 .script{color:var(--gold);letter-spacing:0}
-.hero p{color:var(--mint);margin-top:10px}
-
-/* campaign */
-.campaign{padding:30px 0 0}
-.campaign .title{font-size:40px;color:var(--green)}
-.campaign p.lead{color:#4A4A45;max-width:640px;margin-top:4px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;max-width:560px}
-.stat{border-radius:18px;padding:14px 12px}
-.stat b{display:block;font-size:30px;line-height:1}
-.stat span{font-size:13px}
-.stat.paid{background:var(--green);color:var(--cream)}
-.stat.held{background:var(--sand)}
-.stat.wait{background:#fff;box-shadow:var(--shadow)}
-.bar{height:12px;border-radius:6px;background:var(--sand);overflow:hidden;display:flex;margin-top:14px;max-width:560px}
-.bar .p{background:var(--gold)}
-.bar .h{background:var(--gold-soft)}
-.raised{font-size:14px;color:#4A4A45;margin-top:6px}
-
-/* wall */
-.wall-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:34px}
-h2{font-size:clamp(24px,5vw,32px);font-weight:800;letter-spacing:-.5px}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}
-.filters button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid #CFC4AA;background:transparent;font-size:14px}
-.filters button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--cream);font-weight:700}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:12px}
-.star{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 4px 12px;border-radius:20px;text-align:center;border:0;background:#fff;color:var(--ink);box-shadow:var(--shadow)}
-.star svg{width:36px;height:36px}
-.star b{font-size:15px}
-.star .meta{font-size:12px;opacity:.8}
-.star .pill{margin-top:4px;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--green);color:var(--cream)}
-.star.reserved{background:#F4EEDF;color:var(--muted);box-shadow:none;border:1.5px dashed #CFC4AA;cursor:default}
-.star.reserved .pill{background:#E8DFC9;color:#4A4A45}
-.star.paid{background:var(--green);color:var(--cream);box-shadow:none;cursor:default}
-.star.paid .pill{background:var(--gold);color:var(--ink)}
-.empty{padding:20px;border-radius:16px;background:#fff;color:var(--muted)}
-.why{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:14px;border-radius:16px;background:var(--sand);font-size:14px;max-width:640px}
-
-/* how + give */
-.how{margin:34px 10px 0;border-radius:28px;background:var(--green);color:var(--cream);padding:28px 22px}
-.how ol{list-style:none;display:grid;gap:14px;margin-top:16px;max-width:640px}
-.how li{display:flex;gap:14px;align-items:flex-start}
-.how li b.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center}
-.give{display:grid;gap:10px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.give details{border-radius:18px;background:#fff;padding:16px;box-shadow:var(--shadow)}
-.give summary{font-weight:800;cursor:pointer}
-.give ul{margin:10px 0 0 18px;color:#4A4A45;font-size:14px}
-.verse{text-align:center;padding:36px 24px 20px}
-.verse p{font-size:24px;line-height:1.35;color:var(--green);max-width:560px;margin:0 auto}
-.verse span{font-size:14px;font-weight:700;color:var(--orange-text)}
-
-/* buttons */
-.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;border:0;text-decoration:none;font-weight:800;font-size:16px}
-.btn.green{background:var(--green);color:var(--cream)}
-.btn.gold{background:var(--gold);color:var(--ink)}
-.btn.line{background:transparent;border:1.5px solid var(--green);color:var(--green)}
-.btn:disabled{opacity:.6;cursor:wait}
-.btn.block{width:100%}
-
-/* sheet */
-dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;border-radius:28px 28px 0 0;background:#fff;color:var(--ink)}
-@media (min-width:640px){dialog{margin:auto;border-radius:28px}}
-dialog::backdrop{background:rgba(10,20,15,.5);backdrop-filter:blur(3px)}
-dialog[open]{animation:up .35s cubic-bezier(.2,.8,.2,1)}
-.sheet{padding:18px 22px 24px;display:flex;flex-direction:column;gap:12px}
-.sheet .grab{width:44px;height:5px;border-radius:3px;background:#DDD3BC;align-self:center}
+.a-hero{text-align:center;padding:64px 0 0}
+.a-hero h1{font-size:clamp(46px,9vw,88px);letter-spacing:-.045em;line-height:1;margin-top:10px}
+.a-hero h1 span{color:#9A7A2E}
+.a-hero p{color:var(--muted);font-size:20px;max-width:560px;margin:18px auto 0}
+.a-hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.a-photo{margin:48px auto 0;max-width:1000px;border-radius:28px;overflow:hidden;aspect-ratio:2.2;position:relative}
+.a-photo img{width:100%;height:100%;object-fit:cover}
+.a-photo figcaption{position:absolute;left:16px;bottom:14px;font-size:13px;color:#fff;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px}
+@media (max-width:640px){.a-photo{aspect-ratio:1.3}}
+.campaign{padding-top:72px;display:grid;gap:28px;grid-template-columns:1fr;align-items:end}
+@media (min-width:860px){.campaign{grid-template-columns:1.1fr .9fr}}
+.campaign h2{font-size:clamp(30px,5vw,44px)}
+.campaign p.lead{margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{border-radius:18px;padding:16px;background:var(--bg-2)}
+.stat b{display:block;font-size:34px;letter-spacing:-.03em;line-height:1.05;font-weight:600}
+.stat span{font-size:13px;color:var(--muted)}
+.bar{height:6px;border-radius:3px;background:var(--bg-3);overflow:hidden;display:flex;margin-top:14px}
+.bar .p{background:var(--gold);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar .h{background:#EADBB5;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.raised{font-size:14px;color:var(--muted);margin-top:8px}
+.wall-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:72px}
+.wall-head h2{font-size:clamp(28px,5vw,40px)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;min-height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--bg-2);font-size:14px;color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:14px}
+.star{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 6px 14px;border-radius:18px;text-align:center;border:0;background:var(--bg-2);color:var(--ink);transition:transform .25s ease,box-shadow .25s ease,background .2s}
+.star:hover{background:#fff;box-shadow:var(--shadow);transform:translateY(-2px)}
+.star svg{width:34px;height:34px;margin-bottom:6px}
+.star b{font-size:16px;font-weight:600}
+.star .meta{font-size:12px;color:var(--muted)}
+.star .pill{margin-top:8px;font-size:12px;font-weight:500;padding:4px 12px;border-radius:999px;background:var(--ink);color:#fff}
+.star.reserved,.star.paid{cursor:default;background:#fff;border:1px solid var(--line)}
+.star.reserved:hover,.star.paid:hover{transform:none;box-shadow:none}
+.star.reserved{color:var(--faint)}
+.star.reserved .pill{background:var(--bg-2);color:var(--muted)}
+.star.paid .pill{background:var(--gold-soft);color:#7A5F1F}
+.why{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:16px 18px;border-radius:16px;background:var(--bg-2);font-size:14px;color:var(--muted);max-width:680px}
+.how{margin-top:72px}
+.how h2{font-size:clamp(28px,5vw,40px)}
+.how ol{list-style:none;display:grid;gap:12px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.how li{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:20px;background:var(--bg-2)}
+.how li b.n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.give-grid{display:grid;gap:10px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.give-grid details{border-radius:18px;background:var(--bg-2);padding:18px 20px}
+.give-grid summary{font-weight:600;cursor:pointer}
+.give-grid ul{margin:12px 0 0 18px;color:var(--muted);font-size:15px;display:grid;gap:4px}
+.verse{text-align:center;padding:80px 24px 0;max-width:640px;margin:0 auto}
+.verse p{font-size:clamp(22px,3.4vw,30px);line-height:1.35;letter-spacing:-.02em}
+.verse span{display:block;margin-top:12px;color:var(--muted);font-size:15px}
+dialog#sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;background:#fff;color:var(--ink)}
+@media (min-width:640px){dialog#sheet{margin:auto;border-radius:24px}}
+dialog#sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+dialog#sheet[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.sheet{padding:16px 24px 24px;display:flex;flex-direction:column;gap:14px}
+.sheet .grab{width:36px;height:5px;border-radius:3px;background:var(--bg-3);align-self:center}
 .sheet-head{display:flex;align-items:center;gap:14px}
-.badge-star{width:64px;height:64px;border-radius:20px;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+.badge-star{width:58px;height:58px;border-radius:16px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;flex:none}
+.sheet-head .eyebrow{color:var(--muted)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chips span{padding:6px 12px;border-radius:999px;background:var(--sand);font-size:12px;font-weight:700}
-.chips span.price{background:var(--green);color:var(--cream)}
-label.f{font-size:13px;font-weight:700;color:#3B3B36;display:block}
-label.f input{display:block;width:100%;height:50px;border:1.5px solid #DDD3BC;border-radius:14px;margin-top:4px;padding:0 14px;background:var(--cream);font:inherit;font-size:16px}
-label.c{display:flex;gap:10px;align-items:flex-start;font-size:14px}
-label.c input{width:22px;height:22px;flex:none;accent-color:var(--green);margin-top:1px}
-.err{color:#9B2C1F;font-size:14px;font-weight:700}
-.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--sand)}
-
-/* reservation page */
-.res{max-width:560px;margin:0 auto;padding:20px 16px 0;display:flex;flex-direction:column;gap:14px}
-.res .hello{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:10px}
-.res .hello .circle{width:88px;height:88px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;animation:ring 1.8s ease-out infinite}
-.res .hello .script{font-size:34px;color:var(--green);margin-top:8px}
-.refbox{border-radius:22px;padding:18px;background:var(--green);color:var(--cream);display:flex;flex-direction:column;gap:6px}
+.chips span{padding:6px 12px;border-radius:999px;background:var(--bg-2);font-size:13px}
+.chips span.price{background:var(--ink);color:#fff;font-weight:600}
+label.c{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink)}
+label.c input{width:20px;height:20px;flex:none;accent-color:var(--ink);margin-top:2px}
+.err{color:#C4302B;font-size:14px;font-weight:500}
+.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg-2);color:var(--muted)}
+.res{max-width:560px;margin:0 auto;padding:40px 20px 0;display:flex;flex-direction:column;gap:16px}
+.res .hello{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.res .hello .circle{width:76px;height:76px;border-radius:50%;background:var(--gold-soft);display:flex;align-items:center;justify-content:center}
+.res .hello .script{font-size:32px;font-weight:700;letter-spacing:-.03em;margin-top:10px;line-height:1.1}
+.refbox{border-radius:20px;padding:20px;background:var(--bg-2);display:flex;flex-direction:column;gap:6px}
+.refbox .eyebrow{color:var(--muted)}
 .refbox .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.refbox b.ref{font-size:21px;letter-spacing:.5px;word-break:break-all}
-.refbox .copy{min-height:42px;padding:0 16px;border:0;background:var(--gold);border-radius:999px;font-weight:800}
-.bankbox{border-radius:22px;padding:16px 18px;background:#fff;display:grid;grid-template-columns:120px 1fr;gap:8px;box-shadow:var(--shadow)}
+.refbox b.ref{font-size:22px;letter-spacing:.02em;word-break:break-all;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.refbox .copy{min-height:36px;padding:0 16px;border:0;background:var(--ink);color:#fff;border-radius:999px;font-weight:500}
+.bankbox{border-radius:20px;padding:6px 20px;background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:auto 1fr}
+.bankbox span,.bankbox b{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bankbox b{text-align:right;font-weight:500}
 .bankbox span{color:var(--muted)}
-.locked{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--sand);font-size:14px}
-.locked .mini{width:54px;height:72px;border-radius:10px;background:var(--green);filter:blur(1.5px);flex:none}
-.paidpill{align-self:center;padding:6px 14px;border-radius:999px;background:var(--green);color:var(--cream);font-size:13px;font-weight:800}
-canvas#card{width:100%;height:auto;border-radius:22px;box-shadow:0 20px 40px rgba(31,59,46,.3);background:var(--green)}
+.bankbox span:nth-last-child(2),.bankbox b:last-child{border-bottom:0}
+.locked{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--bg-2);font-size:14px;color:var(--muted)}
+.locked b{color:var(--ink)}
+.locked .mini{width:48px;height:60px;border-radius:10px;background:#1D1D1F;filter:blur(1.5px);flex:none}
+.paidpill{align-self:center;padding:6px 14px;border-radius:999px;background:var(--gold-soft);color:#7A5F1F;font-size:14px;font-weight:600}
+canvas#card{width:100%;height:auto;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.18);background:#1D1D1F}
 .row2{display:flex;gap:10px}
 .row2 > *{flex:1}
-.small{font-size:13px;color:var(--muted);text-align:center}
-.textlink{background:none;border:0;color:var(--orange-text);font-weight:800;font-size:14px;text-decoration:underline;align-self:center;padding:8px}
-[hidden]{display:none!important}
+.small{font-size:14px;color:var(--muted);text-align:center}
+.textlink{background:none;border:0;color:var(--accent);font-weight:500;font-size:15px;align-self:center;padding:8px}
 </style>
 </head>
 <body>
@@ -154,30 +112,33 @@ canvas#card{width:100%;height:auto;border-radius:22px;box-shadow:0 20px 40px rgb
 
 <!-- ============ CAMPAIGN VIEW ============ -->
 <main id="campaign-view">
-  <header class="hero">
-    <img src="assets/orange-farm-sign.jpg" alt="The Orange Farm Children's Home sign">
-    <div class="inner">
-      <div class="eyebrow rv">Revive Charity · Drive on 14 Feb 2027</div>
-      <h1 class="rv">Small acts.<br><span class="script">Big impact.</span></h1>
-      <p class="rv">Our charity drive for Orange Farm Children's Home.</p>
-    </div>
-  </header>
+  <section class="a-hero wrap">
+    <span class="eyebrow rv" style="color:#9A7A2E">Revive Charity · Orange Farm Children's Home</span>
+    <h1 class="rv">#Adopt<span>AStar</span></h1>
+    <p class="rv">R500 gives one child a full school uniform for the new year: shirt, trouser or skirt, socks and school shoes.</p>
+    <div class="ctas rv"><a class="btn primary" href="#wall">Pick a Star</a><a class="btn soft" href="#how">How it works</a></div>
+    <figure class="a-photo rv"><img src="assets/orange-farm-sign.jpg" alt="The Orange Farm Children's Home sign"><figcaption>Charity drive · 14 February 2027</figcaption></figure>
+  </section>
 
   <div class="wrap">
     <section class="campaign rv" aria-labelledby="aas-title">
-      <h2 id="aas-title" class="script title">#AdoptAStar</h2>
-      <p class="lead">Be a <b>Parent</b> to one <b>Star</b>. R500 gives one child a full school uniform for the new year: shirt, trouser or skirt, socks and school shoes. One Parent per Star, from 7 December until 31 January.</p>
-      <div class="stats" aria-live="polite">
-        <div class="stat paid"><b id="n-paid">0</b><span>adopted</span></div>
-        <div class="stat held"><b id="n-held">0</b><span>reserved</span></div>
-        <div class="stat wait"><b id="n-wait">47</b><span>waiting</span></div>
+      <div>
+        <h2 id="aas-title">Be a Parent to one Star.</h2>
+        <p class="lead">Each child at the home is a Star, with a pseudonym to keep them safe. One Parent per Star, from 7 December until 31 January.</p>
       </div>
-      <div class="bar" role="img" id="bar" aria-label="Progress"><div class="p grow" id="bar-p" style="width:0"></div><div class="h grow" id="bar-h" style="width:0"></div></div>
-      <div class="raised" id="raised">R0 of R23,500 raised</div>
+      <div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><b id="n-paid">0</b><span>adopted</span></div>
+          <div class="stat"><b id="n-held">0</b><span>reserved</span></div>
+          <div class="stat"><b id="n-wait">47</b><span>waiting</span></div>
+        </div>
+        <div class="bar" role="img" id="bar" aria-label="Progress"><div class="p" id="bar-p" style="width:0"></div><div class="h" id="bar-h" style="width:0"></div></div>
+        <div class="raised" id="raised">R0 of R23,500 raised</div>
+      </div>
     </section>
 
     <section id="wall-section">
-      <div class="wall-head"><h2 id="wall">Choose your Star</h2></div>
+      <div class="wall-head"><h2 id="wall" style="scroll-margin-top:80px">Choose your Star.</h2></div>
       <div class="filters" role="group" aria-label="Filter Stars">
         <button data-f="available" aria-pressed="true">Available</button>
         <button data-f="all" aria-pressed="false">All</button>
@@ -188,28 +149,26 @@ canvas#card{width:100%;height:auto;border-radius:22px;box-shadow:0 20px 40px rgb
       </div>
       <div class="wall" id="wall-grid"><div class="empty">Loading the Stars…</div></div>
       <div class="why">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="#1F3B2E" stroke-width="2"/></svg>
-        <span><b>Why pseudonyms?</b> For the children's safety we never show their real names or photos. Each Star's sizes go to the charity team, not this page.</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="#6E6E73" stroke-width="1.8"/></svg>
+        <span><b style="color:var(--ink)">Why pseudonyms?</b> For the children's safety we never show their real names or photos. Each Star's sizes go to the charity team, not this page.</span>
       </div>
     </section>
   </div>
 
-  <section class="how rv" aria-labelledby="how-title">
-    <div class="wrap" style="padding:0">
-      <h2 id="how-title">How it works</h2>
+  <div class="wrap"><section class="how rv" id="how" aria-labelledby="how-title" style="scroll-margin-top:80px">
+      <h2 id="how-title">How it works.</h2>
       <ol>
         <li><b class="n">1</b><span>Pick an available Star. They're held for you for 5 days.</span></li>
         <li><b class="n">2</b><span>Pay R500 by EFT using your own reference.</span></li>
         <li><b class="n">3</b><span>We confirm your payment and your Star lights up on the wall.</span></li>
         <li><b class="n">4</b><span>Your Star card unlocks. Download it and share it.</span></li>
       </ol>
-    </div>
-  </section>
+    </section></div>
 
   <div class="wrap">
-    <section style="padding-top:34px" aria-labelledby="give-title">
-      <h2 id="give-title">Other ways to give</h2>
-      <div class="give">
+    <section style="padding-top:72px" aria-labelledby="give-title">
+      <h2 id="give-title" style="font-size:clamp(28px,5vw,40px)">Other ways to give.</h2>
+      <div class="give-grid">
         <details>
           <summary>Full donation list</summary>
           <ul>
@@ -234,7 +193,7 @@ canvas#card{width:100%;height:auto;border-radius:22px;box-shadow:0 20px 40px rgb
   </div>
 
   <div class="verse">
-    <p class="script">"Let us not love with words or speech but with actions and in truth."</p>
+    <p>"Let us not love with words or speech but with actions and in truth."</p>
     <span>1 John 3:18</span>
   </div>
 </main>
@@ -253,8 +212,8 @@ canvas#card{width:100%;height:auto;border-radius:22px;box-shadow:0 20px 40px rgb
     <div class="grab" aria-hidden="true"></div>
     <button type="button" class="x" id="sheet-close" aria-label="Close">✕</button>
     <div class="sheet-head">
-      <div class="badge-star"><svg class="tw" width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#E2B04A"/></svg></div>
-      <div><span class="eyebrow" id="sheet-meta" style="color:var(--orange-text)"></span><br><b id="sheet-title" style="font-size:26px;letter-spacing:-.5px;line-height:1.1"></b></div>
+      <div class="badge-star"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#C9A24D"/></svg></div>
+      <div><span class="eyebrow" id="sheet-meta"></span><br><b id="sheet-title" style="font-size:26px;letter-spacing:-.5px;line-height:1.1"></b></div>
     </div>
     <div class="chips"><span>Shirt</span><span id="chip-bottom">Trouser/skirt</span><span>Socks</span><span>School shoes</span><span class="price">R500</span></div>
     <label class="f">First name<input name="firstName" required maxlength="40" autocomplete="given-name"></label>
@@ -263,7 +222,7 @@ canvas#card{width:100%;height:auto;border-radius:22px;box-shadow:0 20px 40px rgb
     <label class="c"><input type="checkbox" name="anonymous"> Keep my name private (shown as "a friend")</label>
     <label class="c"><input type="checkbox" name="agree" required> I'll pay R500 within 5 days, or my Star goes back on the wall</label>
     <div class="err" id="sheet-err" role="alert"></div>
-    <button class="btn green block" id="reserve-btn" type="submit"></button>
+    <button class="btn primary block" id="reserve-btn" type="submit"></button>
   </form>
 </dialog>
 
@@ -343,11 +302,11 @@ function renderWall() {
   grid.innerHTML = list.map((s, i) => {
     const st = effectiveStatus(s, now);
     const pill = st === 'paid' ? 'Adopted' : st === 'reserved' ? 'Reserved' : 'Adopt me';
-    const fill = st === 'paid' ? '#E2B04A' : st === 'reserved' ? '#EFE6D2' : '#F7DC8F';
+    const fill = st === 'paid' ? '#C9A24D' : st === 'reserved' ? '#EDEDF0' : '#F3E3B8';
     const tw = st === 'paid' ? `class="tw" style="animation-delay:${(i * .37 % 2.6).toFixed(2)}s"` : '';
     const attrs = st === 'available' ? `data-id="${esc(s.id)}" aria-label="Adopt ${esc(s.name)}, ${label(s)}"` : `disabled aria-label="${esc(s.name)}: ${pill}"`;
-    return `<button class="star ${st === 'available' ? 'lift' : st}" ${attrs}>
-      <svg ${tw} viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="${fill}" stroke="#C9A042" stroke-width="1.2"/></svg>
+    return `<button class="star ${st === 'available' ? '' : st}" ${attrs}>
+      <svg ${tw} viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="${fill}" stroke="${st === 'reserved' ? '#C7C7CC' : '#C9A24D'}" stroke-width="1.2"/></svg>
       <b>${esc(s.name)}</b><span class="meta">${label(s)}</span><span class="pill">${pill}</span></button>`;
   }).join('');
   grid.querySelectorAll('button[data-id]').forEach(b => b.addEventListener('click', () => openSheet(b.dataset.id)));
@@ -407,7 +366,7 @@ function showReservation(id) {
     if (star === undefined) return;
     const stillMine = star && star.reservationId === r.id && effectiveStatus(star) === 'reserved';
     if (r.status === 'released' || !stillMine) {
-      body.innerHTML = `<div class="hello"><span class="script">This hold has ended</span><p>${esc(r.starName)} went back on the wall because we didn't receive payment within ${CAMPAIGN.holdDays} days. If you've already paid, please message us on WhatsApp and we'll sort it out.</p></div><a class="btn green block" href="adopt-a-star.html">See available Stars</a>`;
+      body.innerHTML = `<div class="hello"><span class="script">This hold has ended</span><p>${esc(r.starName)} went back on the wall because we didn't receive payment within ${CAMPAIGN.holdDays} days. If you've already paid, please message us on WhatsApp and we'll sort it out.</p></div><a class="btn primary block" href="adopt-a-star.html">See available Stars</a>`;
       return;
     }
     renderPending(body, r, star);
@@ -425,14 +384,14 @@ function renderPending(body, r, star) {
   const link = location.href;
   body.innerHTML = `
     <div class="hello">
-      <div class="circle"><svg width="50" height="50" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="#E2B04A"/></svg></div>
-      <span class="script">${esc(r.starName)} is reserved for you!</span>
-      <span style="color:#4A4A45">Held until <b>${esc(until)}</b>. Pay with this reference:</span>
+      <div class="circle"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="#C9A24D"/></svg></div>
+      <span class="script">${esc(r.starName)} is reserved for you.</span>
+      <span class="muted">Held until <b>${esc(until)}</b>. Pay with this reference:</span>
     </div>
     <div class="refbox">
       <span class="eyebrow">Your reference</span>
       <div class="row"><b class="ref" id="ref">${esc(r.reference)}</b><button class="copy" id="copy">Copy</button></div>
-      <span style="font-size:14px;color:var(--mint)">Amount <b style="color:var(--cream)">R${CAMPAIGN.price}</b></span>
+      <span class="muted" style="font-size:15px">Amount <b style="color:var(--ink)">R${CAMPAIGN.price}</b></span>
     </div>
     <div class="bankbox">
       <span>Bank</span><b>${esc(b.bank)}</b>
@@ -443,14 +402,14 @@ function renderPending(body, r, star) {
     <div class="locked">
       <div class="mini" aria-hidden="true"></div>
       <span><b>Your Star card is waiting</b><br>It unlocks here as soon as we confirm your payment, usually within 1 to 2 days.</span>
-      <svg style="flex:none" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="#1F3B2E"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1F3B2E" stroke-width="2"/></svg>
+      <svg style="flex:none" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="#6E6E73"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#6E6E73" stroke-width="2"/></svg>
     </div>
     <p class="small"><b>Save this page.</b> It's your private link to ${esc(r.starName)}'s card.</p>
-    <button class="btn line block" id="savelink">Copy my private link</button>
+    <button class="btn soft block" id="savelink">Copy my private link</button>
     ${r.claimedPaidAt
-      ? '<p class="small" style="color:var(--green);font-weight:700">Thanks! We\'ve been told you paid and will confirm soon.</p>'
+      ? '<p class="small" style="color:var(--accent);font-weight:600">Thanks! We\'ve been told you paid and will confirm soon.</p>'
       : '<button class="textlink" id="claim">I\'ve paid: let the team know</button>'}
-    <a class="btn gold block" href="${CAMPAIGN.whatsappGroup}" target="_blank" rel="noopener">Join our WhatsApp community</a>`;
+    <a class="btn wa block" href="${CAMPAIGN.whatsappGroup}" target="_blank" rel="noopener">Join our WhatsApp community</a>`;
   const copy = (txt, el, done) => navigator.clipboard?.writeText(txt).then(() => { el.textContent = done; setTimeout(() => el.textContent = el.dataset.t, 1800); });
   const c = document.getElementById('copy'); c.dataset.t = 'Copy';
   c.addEventListener('click', () => copy(r.reference, c, 'Copied'));
@@ -464,8 +423,8 @@ async function renderPaid(body, r) {
   body.innerHTML = `
     <span class="paidpill">Payment received · thank you!</span>
     <canvas id="card" width="1080" height="1350" aria-label="Star card: I'm a proud Parent to ${esc(r.starName)}, #AdoptAStar"></canvas>
-    <button class="btn green block" id="dl">Download my Star card</button>
-    <div class="row2"><button class="btn line" id="share">Share</button><a class="btn line" href="${CAMPAIGN.whatsappGroup}" target="_blank" rel="noopener">WhatsApp group</a></div>
+    <button class="btn primary block" id="dl">Download my Star card</button>
+    <div class="row2"><button class="btn soft" id="share">Share</button><a class="btn soft" href="${CAMPAIGN.whatsappGroup}" target="_blank" rel="noopener">WhatsApp group</a></div>
     <p class="small">Post it to your WhatsApp status or Instagram story with #AdoptAStar to invite others to adopt a Star.</p>`;
   const canvas = document.getElementById('card');
   await drawCard(canvas, r.starName);
@@ -493,11 +452,11 @@ function starPath(ctx, cx, cy, size) {
 }
 
 async function drawCard(canvas, name) {
-  try { await document.fonts.load('80px "Kaushan Script"'); await document.fonts.load('800 40px "DM Sans"'); } catch (_) {}
+  try { await document.fonts.load('700 80px Inter'); await document.fonts.load('400 30px Inter'); } catch (_) {}
   const ctx = canvas.getContext('2d'); const W = canvas.width, H = canvas.height;
-  ctx.fillStyle = '#1F3B2E'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#1D1D1F'; ctx.fillRect(0, 0, W, H);
   // sparkles
-  [[140,220,18,'#E2B04A'],[930,300,24,'#E2B04A'],[120,880,14,'#FBF6EA'],[960,960,12,'#FBF6EA'],[880,640,10,'#E2B04A'],[200,560,10,'#FBF6EA']].forEach(([x,y,s,c]) => {
+  [[140,220,16,'#C9A24D'],[930,300,20,'#C9A24D'],[120,880,10,'#F5F5F7'],[960,960,10,'#F5F5F7'],[880,640,8,'#C9A24D'],[200,560,8,'#F5F5F7']].forEach(([x,y,s,c]) => {
     ctx.fillStyle = c; ctx.beginPath();
     ctx.moveTo(x, y - s); ctx.lineTo(x + s * .3, y - s * .3); ctx.lineTo(x + s, y); ctx.lineTo(x + s * .3, y + s * .3);
     ctx.lineTo(x, y + s); ctx.lineTo(x - s * .3, y + s * .3); ctx.lineTo(x - s, y); ctx.lineTo(x - s * .3, y - s * .3); ctx.fill();
@@ -506,16 +465,16 @@ async function drawCard(canvas, name) {
   await new Promise(res => { const img = new Image(); img.onload = () => {
     ctx.save(); ctx.beginPath(); ctx.arc(W / 2 - 230, 110, 42, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.clip();
     ctx.drawImage(img, W / 2 - 272, 68, 84, 84); ctx.restore(); res(); }; img.onerror = res; img.src = 'logo.png'; });
-  ctx.fillStyle = '#FBF6EA'; ctx.font = '700 30px "DM Sans", sans-serif'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#F5F5F7'; ctx.font = '600 30px Inter, sans-serif'; ctx.textBaseline = 'middle';
   ctx.textAlign = 'left'; ctx.fillText('REVIVE YOUTH MINISTRY', W / 2 - 170, 112);
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#E2B04A'; starPath(ctx, W / 2, 470, 330);
-  ctx.fillStyle = '#D9E2D6'; ctx.font = '500 44px "DM Sans", sans-serif'; ctx.fillText("I'm a proud Parent to", W / 2, 720);
-  let size = 170; ctx.font = `${size}px "Kaushan Script", cursive`;
-  while (ctx.measureText(name).width > W - 160 && size > 80) { size -= 10; ctx.font = `${size}px "Kaushan Script", cursive`; }
-  ctx.fillStyle = '#E2B04A'; ctx.fillText(name, W / 2, 860);
-  ctx.fillStyle = '#FBF6EA'; ctx.font = '800 58px "DM Sans", sans-serif'; ctx.fillText('#AdoptAStar', W / 2, 1010);
-  ctx.fillStyle = '#D9E2D6'; ctx.font = '500 32px "DM Sans", sans-serif';
+  ctx.fillStyle = '#C9A24D'; starPath(ctx, W / 2, 470, 330);
+  ctx.fillStyle = '#A1A1A6'; ctx.font = '500 44px Inter, sans-serif'; ctx.fillText("I'm a proud Parent to", W / 2, 720);
+  let size = 180; ctx.font = `700 ${size}px Inter, sans-serif`;
+  while (ctx.measureText(name).width > W - 160 && size > 80) { size -= 10; ctx.font = `700 ${size}px Inter, sans-serif`; }
+  ctx.fillStyle = '#FFFFFF'; ctx.fillText(name, W / 2, 860);
+  ctx.fillStyle = '#C9A24D'; ctx.font = '600 56px Inter, sans-serif'; ctx.fillText('#AdoptAStar', W / 2, 1010);
+  ctx.fillStyle = '#A1A1A6'; ctx.font = '400 32px Inter, sans-serif';
   ctx.fillText("Orange Farm Children's Home", W / 2, 1180);
   ctx.fillText('Charity drive · 14 Feb 2027 · reviveyouthministry.com', W / 2, 1230);
 }

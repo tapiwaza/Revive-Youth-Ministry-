@@ -7,19 +7,19 @@ https://reviveyouthministry.com, with Firebase Firestore for live data.
 | Page | File |
 |---|---|
 | Home | `index.html` |
-| Events calendar | `events.html` (edit `assets/events-data.js`) |
+| Events calendar (month, list and full-year views, Sunday to Saturday) | `events.html` |
 | Watch (recorded services) | `watch.html` (edit `assets/watch-data.js`) |
 | Initiatives + anonymous Wednesday question box | `initiatives.html` |
 | Charity + #AdoptAStar | `adopt-a-star.html` |
 | Women's page | `womens-day.html` |
 | Connect | `connect.html` |
-| Admin for #AdoptAStar (not linked anywhere) | `admin.html` |
+| Admin: #AdoptAStar payments and events (not linked anywhere) | `admin.html` |
 
 Shared look: `assets/site.css`. Shared header, footer, floating WhatsApp button and
 social links: `assets/site.js` (change a link there once and every page updates).
 
 ## Everyday edits
-- **Add an event:** add an entry to `assets/events-data.js` (examples at the top of the file).
+- **Add an event:** open `admin.html` → **Events** → **Add event**. It shows on the calendar straight away. Meetings default to 8 PM (CAT). Only the fixed events (weekly Friday SSQ, #AdoptAStar dates) live in `assets/events-data.js`.
 - **Add a recorded service:** add a line to `assets/watch-data.js` with the YouTube video ID.
 - **Bank details / price / dates for #AdoptAStar:** `CAMPAIGN` in `stars.js`.
 - **The Stars:** `stars-data.js`. Pseudonyms only. Never add real names, photos, grades or sizes.
@@ -39,7 +39,9 @@ social links: `assets/site.js` (change a link there once and every page updates)
 2. **Admin sign-in:** Authentication → Sign-in method → enable **Google**.
    Authentication → Settings → Authorized domains → make sure `reviveyouthministry.com` is listed.
 3. **Admins:** Firestore → Start collection `admins` → add a document whose ID is the admin's
-   Google email address (no fields needed). Repeat for each admin.
+   Google email address, starting with `reviveyouthministriesza@gmail.com` (no fields needed).
+   Repeat for each admin. Also add your site domains under Authentication → Settings →
+   Authorized domains (reviveyouthministry.com and the Netlify domain).
 4. Open `https://reviveyouthministry.com/admin.html`, sign in, and tap **Set up the Stars** once.
 
 The Firebase web config in `backend.js` is public by design; security comes from the rules.
