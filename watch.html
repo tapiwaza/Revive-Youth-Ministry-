@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watch · Revive Youth Ministry</title>
+<meta name="description" content="Recorded services and talks from Revive Youth Ministry.">
+<meta property="og:title" content="Watch · Revive Youth Ministry">
+<meta property="og:description" content="Recorded services and talks from Revive Youth Ministry.">
+<meta property="og:image" content="https://reviveyouthministry.com/logo.png">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.vids{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.vid{border-radius:20px;overflow:hidden;background:var(--bg-2)}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#1D1D1F}
+.vid .frame button,.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .frame button{background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
+.vid .frame .play{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+.vid .info{padding:14px 16px}
+.vid small{color:var(--muted)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
+.filters button{flex:none;min-height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--bg-2);font-size:14px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="page-hero wrap">
+    <span class="eyebrow rv">Recorded services</span>
+    <h1 class="rv">Watch</h1>
+    <p class="rv">Missed a Friday or a talk? Catch up here.</p>
+  </section>
+  <div class="wrap section">
+    <div class="filters" id="filters" role="group" aria-label="Series"></div>
+    <div class="vids" id="vids"></div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="assets/site.js"></script>
+<script type="module">
+import { VIDEOS } from './assets/watch-data.js';
+import { esc, LINKS, reveal } from './assets/site.js';
+const vids = document.getElementById('vids');
+let series = 'All';
+const all = ['All', ...new Set(VIDEOS.map(v => v.series).filter(Boolean))];
+function render() {
+  const list = VIDEOS.filter(v => series === 'All' || v.series === series);
+  if (!VIDEOS.length) {
+    vids.innerHTML = `<div class="tile" style="padding:32px;grid-column:1/-1;max-width:640px;margin:0 auto;text-align:center"><h2 style="font-size:26px">Recordings are on the way</h2><p class="muted" style="margin:8px 0 16px">We're getting our services ready to watch here. In the meantime, catch our clips on TikTok and Instagram.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn primary" href="${LINKS.tiktok}" target="_blank" rel="noopener">TikTok</a><a class="btn soft" href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram</a></div></div>`;
+    return;
+  }
+  vids.innerHTML = list.map(v => `<article class="vid rv lift"><div class="frame"><button data-y="${esc(v.youtube)}" aria-label="Play ${esc(v.title)}" style="background-image:url('https://i.ytimg.com/vi/${esc(v.youtube)}/hqdefault.jpg')"><span class="play"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="#1E1E1C"/></svg></span></button></div><div class="info"><b>${esc(v.title)}</b><br><small>${esc(v.speaker || '')}${v.date ? ' · ' + esc(v.date) : ''}${v.series ? ' · ' + esc(v.series) : ''}</small></div></article>`).join('');
+  vids.querySelectorAll('button[data-y]').forEach(b => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.y)}?autoplay=1`;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.title = b.getAttribute('aria-label');
+    b.replaceWith(f);
+  }));
+  reveal(vids);
+}
+const fl = document.getElementById('filters');
+if (all.length > 2) {
+  fl.innerHTML = all.map(s => `<button aria-pressed="${s === series}">${esc(s)}</button>`).join('');
+  fl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { series = b.textContent; fl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); }));
+} else fl.hidden = true;
+render();
+</script>
+</body>
+</html>

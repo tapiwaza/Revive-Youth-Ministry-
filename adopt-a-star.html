@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#AdoptAStar · Revive Youth Ministry</title>
+<meta name="description" content="Adopt a Star: give one child at Orange Farm Children's Home a full school uniform for R500.">
+<meta property="og:title" content="#AdoptAStar · Revive Youth Ministry">
+<meta property="og:description" content="R500 gives one child at Orange Farm Children's Home a full school uniform. Pick your Star.">
+<meta property="og:image" content="https://reviveyouthministry.com/assets/orange-farm-sign.jpg">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.a-hero{text-align:center;padding:64px 0 0}
+.a-hero h1{font-size:clamp(46px,9vw,88px);letter-spacing:-.045em;line-height:1;margin-top:10px}
+.a-hero h1 span{color:#9A7A2E}
+.a-hero p{color:var(--muted);font-size:20px;max-width:560px;margin:18px auto 0}
+.a-hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.a-photo{margin:48px auto 0;max-width:1000px;border-radius:28px;overflow:hidden;aspect-ratio:2.2;position:relative}
+.a-photo img{width:100%;height:100%;object-fit:cover}
+.a-photo figcaption{position:absolute;left:16px;bottom:14px;font-size:13px;color:#fff;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px}
+@media (max-width:640px){.a-photo{aspect-ratio:1.3}}
+.campaign{display:grid;gap:36px;grid-template-columns:1fr;align-items:end}
+@media (min-width:860px){.campaign{grid-template-columns:1.1fr .9fr}}
+.campaign p.lead{margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{border-radius:18px;padding:18px 16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.stat b{display:block;font-size:clamp(36px,6vw,54px);letter-spacing:-.04em;line-height:1;font-weight:800;color:#fff}
+.stat:first-child b{color:#E9CF8F}
+.stat span{font-size:13px;color:rgba(251,246,234,.7)}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;display:flex;margin-top:14px}
+.bar .p{background:var(--gold);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar .h{background:rgba(233,207,143,.45);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.raised{font-size:14px;color:rgba(251,246,234,.7);margin-top:10px}
+.wall-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:80px}
+.wall-head h2{font-size:clamp(36px,7vw,64px);letter-spacing:-.045em;font-weight:800}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;min-height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--bg-2);font-size:14px;color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:14px}
+.star{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 6px 14px;border-radius:18px;text-align:center;border:0;background:var(--cream);box-shadow:inset 0 0 0 1px #EFE5CF;color:var(--ink);transition:transform .25s ease,box-shadow .25s ease,background .2s}
+.star:hover{background:#fff;box-shadow:var(--shadow);transform:translateY(-2px)}
+.star svg{width:34px;height:34px;margin-bottom:6px}
+.star b{font-size:16px;font-weight:600}
+.star .meta{font-size:12px;color:var(--muted)}
+.star .pill{margin-top:8px;font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--forest);color:#fff}
+.star:hover svg{animation:spin 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes spin{from{transform:rotate(-72deg) scale(.8)}to{transform:none}}
+.star.soon{cursor:default;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.star.soon:hover{transform:none;box-shadow:inset 0 0 0 1px var(--line);background:#fff}
+.star.soon:hover svg{animation:none}
+.star.soon .pill{background:var(--bg-2);color:var(--muted)}
+.wall > .empty,.wall > .notice{grid-column:1/-1}
+.notice{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:18px;background:var(--gold-soft);color:#5E4A18;font-size:15px}
+.notice b{color:#3D3010}
+.notice .ic{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.star.reserved,.star.paid{cursor:default;background:#fff;border:1px solid var(--line)}
+.star.reserved:hover,.star.paid:hover{transform:none;box-shadow:none}
+.star.reserved{color:var(--faint)}
+.star.reserved .pill{background:var(--bg-2);color:var(--muted)}
+.star.paid .pill{background:var(--gold-soft);color:#7A5F1F}
+.why{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:16px 18px;border-radius:16px;background:var(--bg-2);font-size:14px;color:var(--muted);max-width:680px}
+
+.how h2{font-size:clamp(28px,5vw,40px)}
+.how ol{list-style:none;display:grid;gap:12px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.how li{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:20px;background:var(--bg-2)}
+.how li b.n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.give-grid{display:grid;gap:10px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.give-grid details{border-radius:18px;background:var(--bg-2);padding:18px 20px}
+.give-grid summary{font-weight:600;cursor:pointer}
+.give-grid ul{margin:12px 0 0 18px;color:var(--muted);font-size:15px;display:grid;gap:4px}
+.verse{text-align:center;padding:80px 24px 0;max-width:640px;margin:0 auto}
+.verse p{font-size:clamp(22px,3.4vw,30px);line-height:1.35;letter-spacing:-.02em}
+.verse span{display:block;margin-top:12px;color:var(--muted);font-size:15px}
+dialog#sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;background:#fff;color:var(--ink)}
+@media (min-width:640px){dialog#sheet{margin:auto;border-radius:24px}}
+dialog#sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+dialog#sheet[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.sheet{padding:16px 24px 24px;display:flex;flex-direction:column;gap:14px}
+.sheet .grab{width:36px;height:5px;border-radius:3px;background:var(--bg-3);align-self:center}
+.sheet-head{display:flex;align-items:center;gap:14px}
+.badge-star{width:58px;height:58px;border-radius:16px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;flex:none}
+.sheet-head .eyebrow{color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{padding:6px 12px;border-radius:999px;background:var(--bg-2);font-size:13px}
+.chips span.price{background:var(--ink);color:#fff;font-weight:600}
+label.c{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink)}
+label.c input{width:20px;height:20px;flex:none;accent-color:var(--ink);margin-top:2px}
+.err{color:#C4302B;font-size:14px;font-weight:500}
+.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg-2);color:var(--muted)}
+.res{max-width:560px;margin:0 auto;padding:40px 20px 0;display:flex;flex-direction:column;gap:16px}
+.res .hello{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.res .hello .circle{width:76px;height:76px;border-radius:50%;background:var(--gold-soft);display:flex;align-items:center;justify-content:center}
+.res .hello .script{font-size:32px;font-weight:700;letter-spacing:-.03em;margin-top:10px;line-height:1.1}
+.refbox{border-radius:20px;padding:20px;background:var(--bg-2);display:flex;flex-direction:column;gap:6px}
+.refbox .eyebrow{color:var(--muted)}
+.refbox .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.refbox b.ref{font-size:22px;letter-spacing:.02em;word-break:break-all;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.refbox .copy{min-height:36px;padding:0 16px;border:0;background:var(--ink);color:#fff;border-radius:999px;font-weight:500}
+.bankbox{border-radius:20px;padding:6px 20px;background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:auto 1fr}
+.bankbox span,.bankbox b{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bankbox b{text-align:right;font-weight:500}
+.bankbox span{color:var(--muted)}
+.bankbox span:nth-last-child(2),.bankbox b:last-child{border-bottom:0}
+.locked{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--bg-2);font-size:14px;color:var(--muted)}
+.locked b{color:var(--ink)}
+.locked .mini{width:48px;height:60px;border-radius:10px;background:#1D1D1F;filter:blur(1.5px);flex:none}
+.tl{list-style:none;border-radius:20px;background:#fff;border:1px solid var(--line);padding:18px 20px;display:grid;gap:0}
+.tl h3{font-size:15px;margin-bottom:10px}
+.tl li{display:grid;grid-template-columns:22px 1fr;gap:12px;position:relative;padding-bottom:16px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li.done::before{background:var(--gold)}
+.tl .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;z-index:1}
+.tl li.done .dot{background:var(--gold);border-color:var(--gold)}
+.tl li.now .dot{border-color:var(--gold)}
+.tl b{display:block;font-size:15px;font-weight:600}
+.tl small{font-size:13px;color:var(--muted)}
+.tl li:not(.done) b{color:var(--muted);font-weight:500}
+.paidpill{align-self:center;padding:6px 14px;border-radius:999px;background:var(--gold-soft);color:#7A5F1F;font-size:14px;font-weight:600}
+canvas#card{width:100%;height:auto;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.18);background:#1D1D1F}
+.row2{display:flex;gap:10px}
+.row2 > *{flex:1}
+.small{font-size:14px;color:var(--muted);text-align:center}
+.textlink{background:none;border:0;color:var(--accent);font-weight:500;font-size:15px;align-self:center;padding:8px}
+</style>
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<!-- ============ CAMPAIGN VIEW ============ -->
+<main id="campaign-view">
+  <section class="photo-hero">
+    <img src="assets/orange-farm-sign.jpg" alt="">
+    <div class="wrap">
+      <span class="kicker rv">Revive Charity · Orange Farm Children's Home</span>
+      <h1 class="rv">#Adopt<br>AStar</h1>
+      <p class="rv">R500 gives one child a full school uniform for the new year: shirt, trouser or skirt, socks and school shoes.</p>
+      <div class="ctas rv"><a class="btn goldbtn" href="#wall">Pick a Star</a><a class="btn glass" href="#how">How it works</a></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="marq"></div></div>
+
+  <section class="band" aria-labelledby="aas-title">
+    <div class="wrap campaign">
+      <div class="rv">
+        <span class="kicker">7 December to 31 January</span>
+        <h2 id="aas-title" class="big-title" style="margin-top:10px">Be a Parent<br>to one Star.</h2>
+        <p style="margin-top:14px;max-width:460px;font-size:18px">Each child at the home is a Star, with a pseudonym to keep them safe. One Parent per Star. We hand over the uniforms on 14 February.</p>
+      </div>
+      <div class="rv">
+        <div class="stats" aria-live="polite">
+          <div class="stat"><b id="n-paid">0</b><span>adopted</span></div>
+          <div class="stat"><b id="n-held">0</b><span>reserved</span></div>
+          <div class="stat"><b id="n-wait">47</b><span>waiting</span></div>
+        </div>
+        <div class="bar" role="img" id="bar" aria-label="Progress"><div class="p" id="bar-p" style="width:0"></div><div class="h" id="bar-h" style="width:0"></div></div>
+        <div class="raised" id="raised">R0 of R23,500 raised</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section id="wall-section">
+      <div class="wall-head"><div><span class="kicker">The wall</span><h2 id="wall" style="scroll-margin-top:80px;margin-top:8px">Choose your Star.</h2></div></div>
+      <div class="filters" role="group" aria-label="Filter Stars">
+        <button data-f="available" aria-pressed="true">Available</button>
+        <button data-f="all" aria-pressed="false">All</button>
+        <button data-f="girl" aria-pressed="false">Girls</button>
+        <button data-f="boy" aria-pressed="false">Boys</button>
+        <button data-f="primary" aria-pressed="false">Primary</button>
+        <button data-f="high" aria-pressed="false">High school</button>
+      </div>
+      <div class="wall" id="wall-grid"><div class="empty">Loading the Stars…</div></div>
+      <div class="why">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="#6E6E73" stroke-width="1.8"/></svg>
+        <span><b style="color:var(--ink)">Why pseudonyms?</b> For the children's safety we never show their real names or photos. Each Star's sizes go to the charity team, not this page.</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="band cream" id="how" aria-labelledby="how-title" style="margin-top:80px;scroll-margin-top:60px">
+    <div class="wrap">
+      <span class="kicker">How it works</span>
+      <h2 id="how-title" class="big-title" style="margin-top:10px">Four steps.<br>One Star.</h2>
+      <ol class="nums">
+        <li class="rv"><b class="n">01</b><div><h3>Pick a Star</h3><p>Choose any available Star. They're held just for you for 5 days.</p></div></li>
+        <li class="rv"><b class="n">02</b><div><h3>Pay R500 by EFT</h3><p>Use your own reference, so we know the payment is yours.</p></div></li>
+        <li class="rv"><b class="n">03</b><div><h3>We confirm it</h3><p>Once the money lands, your Star lights up gold on the wall.</p></div></li>
+        <li class="rv"><b class="n">04</b><div><h3>Share your Star card</h3><p>Your card unlocks. Post it and invite a friend to adopt too.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section style="padding-top:72px" aria-labelledby="give-title">
+      <h2 id="give-title" style="font-size:clamp(28px,5vw,40px)">Other ways to give.</h2>
+      <div class="give-grid">
+        <details>
+          <summary>Full donation list</summary>
+          <ul>
+            <li><b>Stationery:</b> pens, pencils, calculators, markers, flip files, rulers, erasers, crayons, scissors (10), 2-quire books 92 pages (15)</li>
+            <li><b>Furniture for the dining halls:</b> chairs (10), table (1)</li>
+            <li><b>Toys and reading books:</b> English, Zulu/Sotho story books</li>
+            <li><b>Toiletries:</b> sanitary pads (Always, Stay Free)</li>
+            <li><b>Groceries:</b> list shared 2 weeks before the drive</li>
+            <li><b>Other:</b> ironing boards (6)</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Cash donation</summary>
+          <ul><li>Use the bank details you'll find after reserving a Star, or ask us on WhatsApp. Reference: your name and surname.</li></ul>
+        </details>
+        <details>
+          <summary>Drop-off points</summary>
+          <ul><li>To be confirmed. Ask in the WhatsApp group.</li></ul>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <div class="verse">
+    <p>"Let us not love with words or speech but with actions and in truth."</p>
+    <span>1 John 3:18</span>
+  </div>
+</main>
+
+<!-- ============ RESERVATION VIEW (?r=...) ============ -->
+<main id="res-view" hidden>
+  <div class="res" id="res-body"><div class="empty">Loading your Star…</div></div>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="assets/site.js"></script>
+
+<!-- reserve sheet -->
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <form class="sheet" id="reserve-form" method="dialog" style="position:relative">
+    <div class="grab" aria-hidden="true"></div>
+    <button type="button" class="x" id="sheet-close" aria-label="Close">✕</button>
+    <div class="sheet-head">
+      <div class="badge-star"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#C9A24D"/></svg></div>
+      <div><span class="eyebrow" id="sheet-meta"></span><br><b id="sheet-title" style="font-size:26px;letter-spacing:-.5px;line-height:1.1"></b></div>
+    </div>
+    <div class="chips"><span>Shirt</span><span id="chip-bottom">Trouser/skirt</span><span>Socks</span><span>School shoes</span><span class="price">R500</span></div>
+    <label class="f">First name<input name="firstName" required maxlength="40" autocomplete="given-name"></label>
+    <label class="f">Surname<input name="surname" required maxlength="60" autocomplete="family-name"></label>
+    <label class="f">WhatsApp number<input name="contact" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="e.g. 082 123 4567" pattern="[+0-9 ()-]{9,20}"></label>
+    <p class="small" style="text-align:left;margin-top:-6px">Only the Revive team sees this, to confirm your payment and send your Star card.</p>
+    <label class="c"><input type="checkbox" name="anonymous"> Keep my name private (shown as "a friend")</label>
+    <label class="c"><input type="checkbox" name="agree" required> I'll pay R500 within 5 days, or my Star goes back on the wall</label>
+    <div class="err" id="sheet-err" role="alert"></div>
+    <button class="btn primary block" id="reserve-btn" type="submit"></button>
+  </form>
+</dialog>
+
+<script type="module">
+import { CAMPAIGN, watchStars, watchStar, effectiveStatus, reserveStar, watchReservation, claimPaid, holdEndsAt } from './stars.js';
+import { STARS } from './stars-data.js';
+import { WA_ICON } from './assets/site.js';
+
+const STAR_PATH = 'M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label = s => `${s.gender === 'girl' ? 'Girl' : 'Boy'} · ${s.phase === 'high' ? 'High school' : 'Primary'}`;
+const rand = n => 'R' + n.toLocaleString('en-ZA').replace(/ /g, ',');
+
+/* scroll reveal */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .12 }) : null;
+document.querySelectorAll('.rv').forEach((el, i) => {
+  el.style.animationDelay = (i % 4) * .08 + 's';
+  io ? io.observe(el) : el.classList.add('in');
+});
+
+const params = new URLSearchParams(location.search);
+const rid = params.get('r');
+
+if (rid) {
+  document.getElementById('campaign-view').hidden = true;
+  document.getElementById('res-view').hidden = false;
+  showReservation(rid);
+} else {
+  startWall();
+}
+
+/* ================= WALL ================= */
+let stars = [];
+let filter = 'available';
+
+function startWall() {
+  watchStars(list => { stars = list; renderWall(); renderStats(); },
+    () => { stars = STARS.map(s => ({ ...s, ready: false })); renderWall(); renderStats(); });
+  const items = ['47 Stars', 'R500 each', 'One Parent per Star', 'Orange Farm Children\'s Home', 'Until 31 January', 'Drive on 14 February'];
+  const run = items.map(t => `<span>${t}</span>`).join('');
+  document.getElementById('marq').innerHTML = run + run;
+
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    filter = b.dataset.f;
+    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderWall();
+  }));
+}
+
+function renderStats() {
+  const now = Date.now();
+  let paid = 0, held = 0;
+  stars.forEach(s => { const st = effectiveStatus(s, now); if (st === 'paid') paid++; else if (st === 'reserved') held++; });
+  const total = stars.length;
+  document.getElementById('n-paid').textContent = paid;
+  document.getElementById('n-held').textContent = held;
+  document.getElementById('n-wait').textContent = total - paid - held;
+  document.getElementById('bar-p').style.width = (paid / total * 100) + '%';
+  document.getElementById('bar-h').style.width = (held / total * 100) + '%';
+  document.getElementById('bar').setAttribute('aria-label', `${paid} of ${total} Stars adopted, ${held} reserved`);
+  document.getElementById('raised').textContent = `${rand(paid * CAMPAIGN.price)} of ${rand(total * CAMPAIGN.price)} raised · ${paid} of ${total} Stars adopted`;
+}
+
+function renderWall() {
+  const now = Date.now();
+  const grid = document.getElementById('wall-grid');
+  if (stars.length && stars.every(s => !s.ready)) {
+    const list = stars.filter(s => filter === 'girl' || filter === 'boy' ? s.gender === filter : filter === 'primary' || filter === 'high' ? s.phase === filter : true);
+    grid.innerHTML = `<div class="notice"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="#C9A24D"/></svg></span><span><b>The wall opens very soon.</b> We're putting the last touches on adoptions. Meet the Stars below, and check back shortly to pick yours.</span></div>` +
+      list.map(s => `<div class="star soon" aria-label="${esc(s.name)}, ${label(s)}: opening soon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="#F3E3B8" stroke="#C9A24D" stroke-width="1.2"/></svg>
+      <b>${esc(s.name)}</b><span class="meta">${label(s)}</span><span class="pill">Soon</span></div>`).join('');
+    return;
+  }
+  const list = stars.filter(s => {
+    const st = effectiveStatus(s, now);
+    if (filter === 'available') return st === 'available';
+    if (filter === 'girl' || filter === 'boy') return s.gender === filter;
+    if (filter === 'primary' || filter === 'high') return s.phase === filter;
+    return true;
+  });
+  if (!list.length) {
+    grid.innerHTML = filter === 'available'
+      ? '<div class="empty">Every Star has a Parent right now. Check back: unpaid holds are released after 5 days. Or see other ways to give below.</div>'
+      : '<div class="empty">No Stars match this filter.</div>';
+    return;
+  }
+  grid.innerHTML = list.map((s, i) => {
+    const st = effectiveStatus(s, now);
+    const pill = st === 'paid' ? 'Adopted' : st === 'reserved' ? 'Reserved' : 'Adopt me';
+    const fill = st === 'paid' ? '#C9A24D' : st === 'reserved' ? '#EDEDF0' : '#F3E3B8';
+    const tw = st === 'paid' ? `class="tw" style="animation-delay:${(i * .37 % 2.6).toFixed(2)}s"` : '';
+    const attrs = st === 'available' ? `data-id="${esc(s.id)}" aria-label="Adopt ${esc(s.name)}, ${label(s)}"` : `disabled aria-label="${esc(s.name)}: ${pill}"`;
+    return `<button class="star ${st === 'available' ? '' : st}" ${attrs}>
+      <svg ${tw} viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="${fill}" stroke="${st === 'reserved' ? '#C7C7CC' : '#C9A24D'}" stroke-width="1.2"/></svg>
+      <b>${esc(s.name)}</b><span class="meta">${label(s)}</span><span class="pill">${pill}</span></button>`;
+  }).join('');
+  grid.querySelectorAll('button[data-id]').forEach(b => b.addEventListener('click', () => openSheet(b.dataset.id)));
+}
+
+/* ================= RESERVE ================= */
+const sheet = document.getElementById('sheet');
+const form = document.getElementById('reserve-form');
+let current = null;
+
+function openSheet(id) {
+  current = stars.find(s => s.id === id);
+  if (!current) return;
+  document.getElementById('sheet-title').textContent = `Adopt ${current.name}?`;
+  document.getElementById('sheet-meta').textContent = label(current).toUpperCase();
+  document.getElementById('chip-bottom').textContent = current.gender === 'girl' ? 'Skirt' : 'Trousers';
+  document.getElementById('reserve-btn').textContent = `Reserve ${current.name}`;
+  document.getElementById('sheet-err').textContent = '';
+  sheet.showModal();
+}
+document.getElementById('sheet-close').addEventListener('click', () => sheet.close());
+sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!current) return;
+  const fd = new FormData(form);
+  const btn = document.getElementById('reserve-btn');
+  const err = document.getElementById('sheet-err');
+  btn.disabled = true; btn.textContent = 'Reserving…'; err.textContent = '';
+  try {
+    const id = await reserveStar({
+      starId: current.id, firstName: fd.get('firstName'), surname: fd.get('surname'),
+      contact: fd.get('contact'), anonymous: fd.get('anonymous') === 'on'
+    });
+    try { localStorage.setItem('revive-star-' + id, '1'); } catch (_) {}
+    location.href = 'adopt-a-star.html?r=' + encodeURIComponent(id);
+  } catch (ex) {
+    console.error(ex);
+    err.textContent = ex.message === 'taken'
+      ? `Someone has just reserved ${current.name}. Please pick another Star.`
+      : ex.message === 'not-ready'
+      ? 'The Stars are still being set up. Please try again in a few minutes.'
+      : 'Something went wrong. Please try again, or ask us on WhatsApp.';
+    btn.disabled = false; btn.textContent = `Reserve ${current.name}`;
+  }
+});
+
+/* ================= RESERVATION PAGE ================= */
+function showReservation(id) {
+  const body = document.getElementById('res-body');
+  let r, star, unwatchStar = null;
+  const render = () => {
+    if (r === undefined) return;
+    if (!r) { body.innerHTML = '<div class="empty">We couldn\'t find this reservation. Check the link, or ask us on WhatsApp.</div>'; return; }
+    if (r.status === 'paid') return renderPaid(body, r);
+    if (star === undefined) return;
+    const stillMine = star && star.reservationId === r.id && effectiveStatus(star) === 'reserved';
+    if (r.status === 'released' || !stillMine) {
+      body.innerHTML = `<div class="hello"><span class="script">This hold has ended</span><p>${esc(r.starName)} went back on the wall because we didn't receive payment within ${CAMPAIGN.holdDays} days. If you've already paid, please message us on WhatsApp and we'll sort it out.</p></div><a class="btn primary block" href="adopt-a-star.html">See available Stars</a>`;
+      return;
+    }
+    renderPending(body, r, star);
+  };
+  watchReservation(id, res => {
+    r = res;
+    if (res && !unwatchStar) unwatchStar = watchStar(res.starId, s => { star = s; render(); });
+    render();
+  });
+}
+
+function timeline(r) {
+  const d = ts => ts?.toDate ? ts.toDate().toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' }) : '';
+  const steps = [
+    ['Reserved', r.createdAt, `${r.starName} is held for you`],
+    ['Payment confirmed', r.status === 'paid' ? (r.paidAt || true) : null, 'Your Star card unlocks'],
+    ['Uniform bought', r.boughtAt, 'Shirt, ' + (STARS.find(s => s.id === r.starId)?.gender === 'girl' ? 'skirt' : 'trousers') + ', socks and school shoes'],
+    ['Delivered', r.deliveredAt, `Handed over at ${CAMPAIGN.home} on ${CAMPAIGN.driveDate}`]
+  ];
+  const next = steps.findIndex(x => !x[1]);
+  return `<ol class="tl" aria-label="Your Star's journey"><h3>${esc(r.starName)}'s journey</h3>${steps.map(([t, at, sub], i) => `<li class="${at ? 'done' : ''} ${i === next ? 'now' : ''}"><span class="dot">${at ? '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</span><span><b>${t}${at && at !== true && d(at) ? ' · ' + d(at) : ''}</b><small>${esc(sub)}</small></span></li>`).join('')}</ol>`;
+}
+
+function renderPending(body, r, star) {
+  const until = star.reservedAt ? holdEndsAt(star.reservedAt).toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
+  const b = CAMPAIGN.bank;
+  const link = location.href;
+  body.innerHTML = `
+    <div class="hello">
+      <div class="circle"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="#C9A24D"/></svg></div>
+      <span class="eyebrow" style="color:var(--muted)">My Star</span>
+      <span class="script" style="margin-top:2px">${esc(r.starName)} is reserved for you.</span>
+      <span class="muted">Held until <b>${esc(until)}</b>. Pay with this reference:</span>
+    </div>
+    <div class="refbox">
+      <span class="eyebrow">Your reference</span>
+      <div class="row"><b class="ref" id="ref">${esc(r.reference)}</b><button class="copy" id="copy">Copy</button></div>
+      <span class="muted" style="font-size:15px">Amount <b style="color:var(--ink)">R${CAMPAIGN.price}</b></span>
+    </div>
+    <div class="bankbox">
+      <span>Bank</span><b>${esc(b.bank)}</b>
+      <span>Account name</span><b>${esc(b.accountName)}</b>
+      <span>Account no.</span><b>${esc(b.accountNumber)}</b>
+      <span>Branch code</span><b>${esc(b.branchCode)}</b>
+    </div>
+    <div class="locked">
+      <div class="mini" aria-hidden="true"></div>
+      <span><b>Your Star card is waiting</b><br>It unlocks here as soon as we confirm your payment, usually within 1 to 2 days.</span>
+      <svg style="flex:none" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="#6E6E73"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#6E6E73" stroke-width="2"/></svg>
+    </div>
+    ${CAMPAIGN.proofWhatsApp ? `<a class="btn wa block" id="proof" target="_blank" rel="noopener" href="https://wa.me/${CAMPAIGN.proofWhatsApp}?text=${encodeURIComponent(`Hi Revive team, here is my proof of payment for #AdoptAStar ⭐\nStar: ${r.starName}\nReference: ${r.reference}\nAmount: R${CAMPAIGN.price}\n(Proof of payment attached)`)}">${WA_ICON(18, '#fff')}I've paid: send proof</a><p class="small" style="margin-top:-6px">Lets the team know you've paid and opens WhatsApp with your reference filled in. Attach your bank's proof of payment and send.</p>` : ''}
+    ${r.claimedPaidAt
+      ? '<p class="small" style="color:var(--accent);font-weight:600">Thanks! We\'ve been told you paid and will confirm soon.</p>'
+      : (CAMPAIGN.proofWhatsApp ? '' : '<button class="textlink" id="claim">I\'ve paid: let the team know</button>')}
+    ${timeline(r)}
+    <p class="small"><b>Save this page.</b> It's your private My Star link: come back any time to see ${esc(r.starName)}'s journey.</p>
+    <button class="btn soft block" id="savelink">Copy my private link</button>
+    <a class="btn wa block" href="${CAMPAIGN.whatsappGroup}" target="_blank" rel="noopener">Join our WhatsApp community</a>`;
+  const copy = (txt, el, done) => navigator.clipboard?.writeText(txt).then(() => { el.textContent = done; setTimeout(() => el.textContent = el.dataset.t, 1800); });
+  const c = document.getElementById('copy'); c.dataset.t = 'Copy';
+  c.addEventListener('click', () => copy(r.reference, c, 'Copied'));
+  const s = document.getElementById('savelink'); s.dataset.t = s.textContent;
+  s.addEventListener('click', () => copy(link, s, 'Link copied'));
+  const pf = document.getElementById('proof');
+  if (pf && !r.claimedPaidAt) pf.addEventListener('click', () => { claimPaid(r.id).catch(() => {}); });
+  const cl = document.getElementById('claim');
+  if (cl) cl.addEventListener('click', async () => { cl.disabled = true; try { await claimPaid(r.id); } catch (e) { cl.disabled = false; } });
+}
+
+async function renderPaid(body, r) {
+  body.innerHTML = `
+    <span class="paidpill">Payment received · thank you!</span>
+    <canvas id="card" width="1080" height="1350" aria-label="Star card: I'm a proud Parent to ${esc(r.starName)}, #AdoptAStar"></canvas>
+    <button class="btn primary block" id="dl">Download my Star card</button>
+    <div class="row2"><button class="btn soft" id="share">Share</button><a class="btn soft" href="${CAMPAIGN.whatsappGroup}" target="_blank" rel="noopener">WhatsApp group</a></div>
+    <p class="small">Post it to your WhatsApp status or Instagram story with #AdoptAStar to invite others to adopt a Star.</p>
+    ${timeline(r)}
+    <p class="small"><b>Bookmark this page.</b> It's your private My Star link, and it updates as ${esc(r.starName)}'s uniform is bought and delivered.</p>`;
+  const canvas = document.getElementById('card');
+  await drawCard(canvas, r.starName);
+  const fileName = `star-card-${r.starName.toLowerCase()}.png`;
+  document.getElementById('dl').addEventListener('click', () => {
+    const a = document.createElement('a'); a.download = fileName; a.href = canvas.toDataURL('image/png'); a.click();
+  });
+  document.getElementById('share').addEventListener('click', () => canvas.toBlob(async blob => {
+    const file = new File([blob], fileName, { type: 'image/png' });
+    const text = `I adopted ${r.starName} ⭐ #AdoptAStar. Adopt a Star for Orange Farm Children's Home: https://reviveyouthministry.com/adopt-a-star.html`;
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], text }); } catch (_) {}
+    } else if (navigator.share) {
+      try { await navigator.share({ text }); } catch (_) {}
+    } else {
+      navigator.clipboard?.writeText(text);
+    }
+  }));
+}
+
+function starPath(ctx, cx, cy, size) {
+  const p = new Path2D(STAR_PATH);
+  ctx.save(); ctx.translate(cx - size / 2, cy - size / 2); ctx.scale(size / 24, size / 24);
+  ctx.fill(p); ctx.restore();
+}
+
+async function drawCard(canvas, name) {
+  try { await document.fonts.load('700 80px Inter'); await document.fonts.load('400 30px Inter'); } catch (_) {}
+  const ctx = canvas.getContext('2d'); const W = canvas.width, H = canvas.height;
+  ctx.fillStyle = '#1D1D1F'; ctx.fillRect(0, 0, W, H);
+  // sparkles
+  [[140,220,16,'#C9A24D'],[930,300,20,'#C9A24D'],[120,880,10,'#F5F5F7'],[960,960,10,'#F5F5F7'],[880,640,8,'#C9A24D'],[200,560,8,'#F5F5F7']].forEach(([x,y,s,c]) => {
+    ctx.fillStyle = c; ctx.beginPath();
+    ctx.moveTo(x, y - s); ctx.lineTo(x + s * .3, y - s * .3); ctx.lineTo(x + s, y); ctx.lineTo(x + s * .3, y + s * .3);
+    ctx.lineTo(x, y + s); ctx.lineTo(x - s * .3, y + s * .3); ctx.lineTo(x - s, y); ctx.lineTo(x - s * .3, y - s * .3); ctx.fill();
+  });
+  // logo
+  await new Promise(res => { const img = new Image(); img.onload = () => {
+    ctx.save(); ctx.beginPath(); ctx.arc(W / 2 - 230, 110, 42, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.clip();
+    ctx.drawImage(img, W / 2 - 272, 68, 84, 84); ctx.restore(); res(); }; img.onerror = res; img.src = 'logo.png'; });
+  ctx.fillStyle = '#F5F5F7'; ctx.font = '600 30px Inter, sans-serif'; ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left'; ctx.fillText('REVIVE YOUTH MINISTRY', W / 2 - 170, 112);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#C9A24D'; starPath(ctx, W / 2, 470, 330);
+  ctx.fillStyle = '#A1A1A6'; ctx.font = '500 44px Inter, sans-serif'; ctx.fillText("I'm a proud Parent to", W / 2, 720);
+  let size = 180; ctx.font = `700 ${size}px Inter, sans-serif`;
+  while (ctx.measureText(name).width > W - 160 && size > 80) { size -= 10; ctx.font = `700 ${size}px Inter, sans-serif`; }
+  ctx.fillStyle = '#FFFFFF'; ctx.fillText(name, W / 2, 860);
+  ctx.fillStyle = '#C9A24D'; ctx.font = '600 56px Inter, sans-serif'; ctx.fillText('#AdoptAStar', W / 2, 1010);
+  ctx.fillStyle = '#A1A1A6'; ctx.font = '400 32px Inter, sans-serif';
+  ctx.fillText("Orange Farm Children's Home", W / 2, 1180);
+  ctx.fillText('Charity drive · 14 Feb 2027 · reviveyouthministry.com', W / 2, 1230);
+}
+</script>
+</body>
+</html>

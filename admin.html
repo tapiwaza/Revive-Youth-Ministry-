@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · #AdoptAStar</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body{background:var(--bg-2);font-size:15px}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.top img{width:36px;height:36px;border-radius:50%}
+.top h1{font-size:22px;letter-spacing:-.02em}
+#who{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
+button,.b{font:inherit;cursor:pointer;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:var(--ink);font-weight:500;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;box-shadow:inset 0 0 0 1px var(--line)}
+button.solid{background:var(--ink);color:#fff;box-shadow:none}
+button.gold{background:var(--gold);color:#fff;box-shadow:none}
+button.warn{color:#C4302B}
+button:disabled{opacity:.5;cursor:wait}
+.seg{display:inline-flex;background:var(--bg-3);border-radius:999px;padding:3px;margin-bottom:18px}
+.seg button{box-shadow:none;background:transparent;min-height:34px;padding:0 18px}
+.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:#fff;border-radius:16px;padding:14px 16px;color:var(--muted);font-size:13px}
+.stat b{font-size:26px;display:block;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+input[type=search]{min-height:36px;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:0 14px;font:inherit;min-width:220px;background:#fff;flex:1;max-width:340px}
+.row{background:#fff;border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-bottom:8px}
+.row .head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.row .ref{font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+.row .meta{color:var(--muted);font-size:13px}
+.tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--bg-2);color:var(--muted);letter-spacing:.02em}
+.tag.paid{background:var(--gold-soft);color:#7A5F1F}
+.tag.claim{background:var(--ink);color:#fff}
+.tag.late{background:#FBE9E7;color:#C4302B}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.note{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:14px;color:var(--muted)}
+.note b{color:var(--ink)}
+.err{color:#C4302B;font-weight:500}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.ev-when{font-size:13px;color:var(--muted)}
+.ev-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ev-head h2{font-size:20px}
+dialog#evd{border:0;border-radius:22px;padding:0;width:min(520px,94vw);max-height:92vh;overflow:auto;margin:auto}
+dialog#evd::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+#evf{padding:22px;display:flex;flex-direction:column;gap:12px}
+#evf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+label.f input,label.f select,label.f textarea{width:100%;min-height:42px;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:8px 12px;font:inherit;background:#fff;color:var(--ink)}
+label.f textarea{min-height:90px;resize:vertical}
+.signin-card{max-width:400px;margin:40px auto 0;background:#fff;border-radius:22px;padding:28px}
+.or{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:13px;margin:16px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+label.c{display:flex;gap:8px;align-items:center;font-size:14px}
+.cal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.cal-top h3{font-size:22px;letter-spacing:-.02em}
+.cal-ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg2{display:inline-flex;background:var(--bg-3);border-radius:999px;padding:3px}
+.seg2 button{box-shadow:none;background:transparent;min-height:30px}
+.seg2 button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#cal-month{background:#fff;border-radius:18px;padding:12px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow{text-align:center;font-size:12px;font-weight:600;color:var(--faint);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.day{min-height:88px;padding:4px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px;font-size:12px;cursor:pointer;border-radius:8px}
+.day:hover{background:var(--bg-2)}
+.day .n{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500}
+.day.out .n{color:#C7C7CC}
+.day.today .n{background:#E3342F;color:#fff;font-weight:700}
+.day .ev{display:flex;align-items:center;gap:4px;width:100%;min-height:0;border:0;box-shadow:none;background:transparent;border-radius:6px;padding:2px 3px;font-size:11.5px;font-weight:400;text-align:left;white-space:nowrap;overflow:hidden}
+.day .ev span{overflow:hidden;text-overflow:ellipsis}
+.day .ev:hover{background:#fff}
+.day .ev i{width:7px;height:7px;border-radius:50%;flex:none}
+.day .add{opacity:0;font-size:11px;color:var(--muted);margin-top:auto}
+.day:hover .add{opacity:1}
+@media (max-width:640px){.day{min-height:64px}.day .ev span{display:none}.day .ev{width:auto;padding:2px}.day .evs{display:flex;flex-wrap:wrap;gap:2px}}
+.year{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.mini{display:block;background:#fff;box-shadow:none;border-radius:16px;padding:12px;text-align:left;min-height:0;font-weight:400}
+.mini h4{font-size:15px;margin-bottom:6px;color:#E3342F}
+.mini .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;font-size:11px;text-align:center}
+.mini .g span{height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;position:relative}
+.mini .g .h{color:var(--faint);font-weight:600;height:16px}
+.mini .g .t{background:#E3342F;color:#fff;font-weight:700}
+.mini .g .d::after{content:"";position:absolute;bottom:1px;width:4px;height:4px;border-radius:50%;background:var(--dc)}
+[hidden]{display:none!important}
+@media (max-width:640px){.row{grid-template-columns:1fr}.actions{justify-content:flex-start}#evf .two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div style="display:flex;gap:10px;align-items:center"><img src="logo.png" alt=""><h1>Revive admin</h1></div>
+    <div id="who"></div>
+  </div>
+
+  <section id="signed-out">
+    <div class="signin-card">
+      <h2 style="font-size:22px">Sign in</h2>
+      <form id="pw-form" style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+        <label class="f"><span>Email</span><input type="email" name="email" autocomplete="username" required></label>
+        <label class="f"><span>Password</span><input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="solid" type="submit" id="pw-btn" style="min-height:44px;justify-content:center">Sign in</button>
+        <button type="button" id="pw-reset" style="box-shadow:none;background:none;color:var(--muted);align-self:center">Forgot password?</button>
+      </form>
+      <div class="or"><span>or</span></div>
+      <button id="signin" style="min-height:44px;justify-content:center;width:100%">Sign in with Google</button>
+      <p class="err" id="auth-err" style="margin-top:12px"></p>
+    </div>
+  </section>
+
+  <section id="not-admin" hidden>
+    <p class="note">This account isn't an admin yet. In the Firebase console, open Firestore, go to the <b>admins</b> collection and add a document whose ID is exactly <b id="me-email"></b>. For an email-and-password account, also give it a field <b>password</b> (boolean) set to <b>true</b>. Then refresh this page.</p>
+  </section>
+
+  <div class="seg" id="seg" role="group" aria-label="Section" hidden>
+    <button data-s="stars" aria-pressed="true">#AdoptAStar</button>
+    <button data-s="events" aria-pressed="false">Events</button>
+  </div>
+
+  <section id="events" hidden>
+    <div class="ev-head"><h2>Events</h2><button class="solid" id="ev-add">Add event</button></div>
+    <p class="note">This is the same calendar visitors see. Tap a day to add an event on it, or tap an event to change or delete it. Meetings default to 8 PM (CAT). The weekly Friday SSQ and the #AdoptAStar dates are built in.</p>
+    <div class="cal-top">
+      <h3 id="cal-label"></h3>
+      <div class="cal-ctrls">
+        <span class="seg2" role="group" aria-label="View"><button data-cv="month" aria-pressed="true">Month</button><button data-cv="year" aria-pressed="false">Year</button></span>
+        <button id="cal-today">Today</button><button id="cal-prev" aria-label="Previous">‹</button><button id="cal-next" aria-label="Next">›</button>
+      </div>
+    </div>
+    <div id="cal-month"><div class="dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="days" id="cal-days"></div></div>
+    <div id="cal-year" class="year" hidden></div>
+    <p class="note" id="cal-msg" hidden style="margin-top:10px"></p>
+    <h3 style="font-size:17px;margin:28px 0 10px">Events added by admins</h3>
+    <div class="tabs"><button data-w="up" aria-pressed="true">Upcoming</button><button data-w="past" aria-pressed="false">Past</button></div>
+    <div id="ev-list"></div>
+  </section>
+
+  <dialog id="evd">
+    <form id="evf" method="dialog">
+      <h2 id="evd-title" style="font-size:20px">Add event</h2>
+      <label class="f"><span>Title</span><input name="title" required maxlength="120" placeholder="e.g. Professional Help: Mental health with Dr. M"></label>
+      <div class="two">
+        <label class="f"><span>Type</span><select name="kind">
+          <option value="help">Professional Help talk</option>
+          <option value="prayer">Prayer meeting</option>
+          <option value="ssq">Sabbath School</option>
+          <option value="charity">Charity</option>
+          <option value="special">Special event</option>
+        </select></label>
+        <label class="f"><span>Repeats</span><select name="repeat">
+          <option value="">Doesn't repeat</option>
+          <option value="1">Every week</option>
+          <option value="2">Every two weeks</option>
+        </select></label>
+      </div>
+      <div class="two">
+        <label class="f"><span id="date-label">Date</span><input type="date" name="date" required></label>
+        <label class="f"><span>Time (CAT)</span><input type="time" name="time" value="20:00"></label>
+      </div>
+      <label class="f" id="until-wrap" hidden><span>Repeat until (optional)</span><input type="date" name="until"></label>
+      <label class="c"><input type="checkbox" name="allDay"> All day (no time)</label>
+      <label class="f"><span>Where</span><input name="where" maxlength="120" value="Google Meet"></label>
+      <div class="two">
+        <label class="f"><span>Link (optional)</span><input name="link" type="url" maxlength="400" placeholder="https://meet.google.com/..."></label>
+        <label class="f"><span>Button text</span><input name="linkLabel" maxlength="60" placeholder="Join on Google Meet"></label>
+      </div>
+      <label class="f"><span>Description</span><textarea name="description" maxlength="1200"></textarea></label>
+      <p class="err" id="ev-err"></p>
+      <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
+        <button type="button" class="warn" id="ev-del" hidden>Delete</button>
+        <span style="display:flex;gap:8px;margin-left:auto"><button type="button" id="ev-cancel">Cancel</button><button type="submit" class="solid" id="ev-save">Save</button></span>
+      </div>
+    </form>
+  </dialog>
+
+  <section id="app" hidden>
+    <div class="note" id="seed-note" hidden><span id="seed-msg">Opening the Star wall for adoptions…</span></div>
+    <div class="stats">
+      <div class="stat"><b id="s-paid">0</b>paid</div>
+      <div class="stat"><b id="s-held">0</b>waiting for payment</div>
+      <div class="stat"><b id="s-claim">0</b>say they've paid</div>
+      <div class="stat"><b id="s-free">0</b>available</div>
+      <div class="stat"><b id="s-money">R0</b>confirmed</div>
+    </div>
+    <div class="tabs" role="group" aria-label="Show">
+      <button data-t="stars" aria-pressed="false">All Stars</button>
+      <button data-t="waiting" aria-pressed="true">Waiting for payment</button>
+      <button data-t="paid" aria-pressed="false">Paid</button>
+      <button data-t="ended" aria-pressed="false">Released / expired</button>
+      <input type="search" id="q" placeholder="Search reference, name or Star" aria-label="Search">
+    </div>
+    <div id="list"></div>
+  </section>
+</div>
+
+<script type="module">
+import { db } from './backend.js';
+import { STARS, CAMPAIGN, effectiveStatus, holdEndsAt } from './stars.js';
+import { KIND_STYLE, niceTime, occurrences, ymd } from './assets/events-data.js';
+import { getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { collection, doc, getDoc, getDocs, onSnapshot, writeBatch, updateDoc, serverTimestamp, query, orderBy, addDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const auth = getAuth(getApp());
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => d ? d.toLocaleString('en-ZA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+const ms = ts => ts?.toMillis ? ts.toMillis() : 0;
+
+const authMsg = e => ({
+  'auth/invalid-credential': 'That email or password is wrong.',
+  'auth/wrong-password': 'That email or password is wrong.',
+  'auth/user-not-found': 'That email or password is wrong.',
+  'auth/too-many-requests': 'Too many tries. Wait a few minutes, or reset the password.',
+  'auth/operation-not-allowed': 'Email and password sign-in is not turned on in Firebase yet.',
+  'auth/unauthorized-domain': 'This web address is not on the Firebase authorized domains list yet.'
+}[e.code] || e.message);
+$('pw-form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = ev.target; $('auth-err').textContent = ''; $('pw-btn').disabled = true;
+  try { await signInWithEmailAndPassword(auth, f.email.value.trim(), f.password.value); }
+  catch (e) { $('auth-err').textContent = authMsg(e); }
+  $('pw-btn').disabled = false;
+});
+$('pw-reset').addEventListener('click', async () => {
+  const email = $('pw-form').email.value.trim();
+  if (!email) { $('auth-err').textContent = 'Type the email first, then tap Forgot password.'; return; }
+  try { await sendPasswordResetEmail(auth, email); $('auth-err').textContent = 'If that account exists, a reset link is on its way.'; }
+  catch (e) { $('auth-err').textContent = authMsg(e); }
+});
+$('signin').addEventListener('click', async () => {
+  $('auth-err').textContent = '';
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { $('auth-err').textContent = authMsg(e); }
+});
+
+let stop = [];
+onAuthStateChanged(auth, async user => {
+  stop.forEach(f => f()); stop = [];
+  $('who').innerHTML = user ? `<span style="margin-right:8px">${esc(user.email)}</span><button id="signout">Sign out</button>` : '';
+  if (user) $('signout').addEventListener('click', () => signOut(auth));
+  $('signed-out').hidden = !!user;
+  $('not-admin').hidden = true; $('app').hidden = true; $('events').hidden = true; $('seg').hidden = true;
+  if (!user) return;
+  const ok = (await getDoc(doc(db, 'admins', user.email)).catch(() => null))?.exists();
+  if (!ok) { $('me-email').textContent = user.email; $('not-admin').hidden = false; return; }
+  $('seg').hidden = false;
+  showSection('stars');
+  start();
+  startEvents();
+});
+
+let stars = {}, reservations = [], contacts = {}, tab = 'waiting';
+
+function start() {
+  stop.push(onSnapshot(collection(db, 'stars'), snap => {
+    stars = {}; snap.forEach(d => stars[d.id] = d.data());
+    const missing = STARS.filter(s => !stars[s.id]);
+    $('seed-note').hidden = !missing.length;
+    if (missing.length) autoSetup();
+    render();
+  }));
+  stop.push(onSnapshot(query(collection(db, 'reservations'), orderBy('createdAt', 'desc')), async snap => {
+    reservations = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const need = reservations.filter(r => !contacts[r.id]);
+    await Promise.all(need.map(async r => {
+      const c = await getDoc(doc(db, 'reservation_contacts', r.id)).catch(() => null);
+      contacts[r.id] = c?.exists() ? c.data() : {};
+    }));
+    render();
+  }));
+}
+
+/* First admin sign-in opens the wall: creates a record for each built-in Star that doesn't have one yet. */
+let seeding = false;
+async function autoSetup() {
+  if (seeding) return; seeding = true;
+  try {
+    const existing = new Set((await getDocs(collection(db, 'stars'))).docs.map(d => d.id));
+    const missing = STARS.filter(s => !existing.has(s.id));
+    if (missing.length) {
+      const batch = writeBatch(db);
+      missing.forEach(s => batch.set(doc(db, 'stars', s.id), { status: 'available' }));
+      await batch.commit();
+    }
+  } catch (e) {
+    $('seed-msg').innerHTML = 'Couldn\'t open the Star wall: ' + esc(e.message) + '. Check that the latest rules are published, then refresh.';
+  }
+  seeding = false;
+}
+
+document.querySelectorAll('#app .tabs button').forEach(b => b.addEventListener('click', () => {
+  tab = b.dataset.t;
+  document.querySelectorAll('#app .tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  render();
+}));
+$('q').addEventListener('input', render);
+
+function stateOf(r) {
+  if (r.status === 'paid') return 'paid';
+  if (r.status === 'released') return 'ended';
+  const s = stars[r.starId];
+  if (!s || s.reservationId !== r.id || effectiveStatus(s) !== 'reserved') return 'ended';
+  return 'waiting';
+}
+
+function render() {
+  const now = Date.now();
+  const all = STARS.map(s => effectiveStatus(stars[s.id] || { status: 'available' }, now));
+  const paid = all.filter(x => x === 'paid').length;
+  $('s-paid').textContent = paid;
+  $('s-held').textContent = all.filter(x => x === 'reserved').length;
+  $('s-free').textContent = all.filter(x => x === 'available').length;
+  $('s-money').textContent = 'R' + (paid * CAMPAIGN.price).toLocaleString('en-ZA');
+  $('s-claim').textContent = reservations.filter(r => stateOf(r) === 'waiting' && r.claimedPaidAt).length;
+
+  const q = $('q').value.trim().toLowerCase();
+  if (tab === 'stars') return renderStars(q, now);
+  const list = reservations.filter(r => stateOf(r) === tab).filter(r => {
+    if (!q) return true;
+    const c = contacts[r.id] || {};
+    return [r.reference, r.firstName, c.surname, r.starName, c.contact].join(' ').toLowerCase().includes(q);
+  });
+  if (tab === 'waiting') list.sort((a, b) => (b.claimedPaidAt ? 1 : 0) - (a.claimedPaidAt ? 1 : 0));
+
+  $('list').innerHTML = list.length ? list.map(r => {
+    const c = contacts[r.id] || {};
+    const s = stars[r.starId] || {};
+    const until = s.reservedAt && s.reservationId === r.id ? holdEndsAt(s.reservedAt) : null;
+    const left = until ? Math.ceil((until - now) / 86400000) : null;
+    const digits = (c.contact || '').replace(/[^\d+]/g, '');
+    const wa = digits.length >= 9 ? 'https://wa.me/' + digits.replace(/^\+/, '').replace(/^0/, '27') : null;
+    const msg = encodeURIComponent(`Hi ${r.firstName}, thank you for adopting ${r.starName} ⭐ #AdoptAStar. A reminder to pay R${CAMPAIGN.price} with reference ${r.reference}. Your link: https://reviveyouthministry.com/adopt-a-star.html?r=${r.id}`);
+    return `<div class="row">
+      <div>
+        <div class="head"><span class="ref">${esc(r.reference)}</span>
+          ${r.status === 'paid' ? `<span class="tag paid">${r.deliveredAt ? 'DELIVERED' : r.boughtAt ? 'UNIFORM BOUGHT' : 'PAID'}</span>` : ''}
+          ${r.claimedPaidAt && r.status !== 'paid' ? '<span class="tag claim">SAYS PAID ' + esc(fmt(r.claimedPaidAt.toDate())) + '</span>' : ''}
+          ${tab === 'waiting' && left !== null && left <= 2 ? `<span class="tag late">${left <= 0 ? 'ENDS TODAY' : left + ' DAY' + (left > 1 ? 'S' : '') + ' LEFT'}</span>` : ''}
+          ${r.anonymous ? '<span class="tag">PRIVATE NAME</span>' : ''}</div>
+        <div><b>${esc(r.starName)}</b> · ${esc(r.firstName)} ${esc(c.surname)} · ${esc(c.contact)}</div>
+        <div class="meta">Reserved ${esc(fmt(r.createdAt?.toDate?.()))}${until && tab === 'waiting' ? ' · held until ' + esc(fmt(until)) : ''}${r.paidAt ? ' · paid ' + esc(fmt(r.paidAt.toDate())) : ''}</div>
+      </div>
+      <div class="actions">
+        ${tab === 'waiting' ? `<button class="solid" data-a="paid" data-id="${r.id}">Mark paid</button><button data-a="extend" data-id="${r.id}">+5 days</button><button class="warn" data-a="release" data-id="${r.id}">Release</button>` : ''}
+        ${tab === 'ended' && r.status !== 'released' && effectiveStatus(s) === 'available' ? `<button class="solid" data-a="paid" data-id="${r.id}">Mark paid anyway</button>` : ''}
+        ${tab === 'paid' && !r.boughtAt ? `<button class="solid" data-a="bought" data-id="${r.id}">Uniform bought</button>` : ''}
+        ${tab === 'paid' && r.boughtAt && !r.deliveredAt ? `<button class="solid" data-a="delivered" data-id="${r.id}">Delivered</button>` : ''}
+        ${tab === 'paid' && (r.boughtAt || r.deliveredAt) ? `<button data-a="stageback" data-id="${r.id}">Undo last step</button>` : ''}
+        ${tab === 'paid' && !r.boughtAt ? `<button class="warn" data-a="unpay" data-id="${r.id}">Undo paid</button>` : ''}
+        ${wa && tab !== 'paid' ? `<a class="b" href="${wa}?text=${msg}" target="_blank" rel="noopener">Remind on WhatsApp</a>` : ''}
+        ${wa && tab === 'paid' ? `<a class="b" href="${wa}?text=${encodeURIComponent(`Thank you ${r.firstName}! Payment for ${r.starName} received ⭐ Your Star card is ready: https://reviveyouthministry.com/adopt-a-star.html?r=${r.id}`)}" target="_blank" rel="noopener">Send card link</a>` : ''}
+      </div></div>`;
+  }).join('') : '<p class="note">Nothing here.</p>';
+
+  $('list').querySelectorAll('button[data-a]').forEach(b => b.addEventListener('click', () => act(b.dataset.a, b.dataset.id, b)));
+}
+
+function renderStars(q, now) {
+  const order = { reserved: 0, paid: 1, available: 2 };
+  const rows = STARS.map(s => {
+    const live = stars[s.id] || { status: 'available' };
+    const st = effectiveStatus(live, now);
+    const r = st !== 'available' ? reservations.find(x => x.id === live.reservationId) : null;
+    return { s, st, r, c: r ? (contacts[r.id] || {}) : {} };
+  }).filter(({ s, r, c }) => !q || [s.name, s.gender, s.phase === 'high' ? 'high school' : 'primary', r?.firstName, c.surname, r?.reference].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => order[a.st] - order[b.st] || a.s.name.localeCompare(b.s.name));
+  $('list').innerHTML = `<p class="note" style="margin-bottom:10px">${rows.length} Stars. Tap <b>Waiting for payment</b> to confirm payments.</p>` + rows.map(({ s, st, r, c }) => `<div class="row"><div>
+      <div class="head"><b>${esc(s.name)}</b>
+        <span class="tag ${st === 'paid' ? 'paid' : st === 'reserved' ? 'claim' : ''}">${st === 'paid' ? (r?.deliveredAt ? 'DELIVERED' : r?.boughtAt ? 'UNIFORM BOUGHT' : 'ADOPTED') : st === 'reserved' ? 'RESERVED' : 'AVAILABLE'}</span></div>
+      <div class="meta">${s.gender === 'girl' ? 'Girl' : 'Boy'} · ${s.phase === 'high' ? 'High school' : 'Primary'}${r ? ' · ' + esc(r.firstName) + ' ' + esc(c.surname || '') + ' · ' + esc(r.reference) : ''}</div>
+    </div></div>`).join('');
+}
+
+async function act(action, id, btn) {
+  const r = reservations.find(x => x.id === id); if (!r) return;
+  const starRef = doc(db, 'stars', r.starId), resRef = doc(db, 'reservations', id);
+  const s = stars[r.starId] || {};
+  if (action === 'release' && !confirm(`Release ${r.starName} back to the wall?`)) return;
+  if (action === 'unpay' && !confirm(`Undo the payment for ${r.reference}?`)) return;
+  if (action === 'paid' && s.reservationId !== r.id && effectiveStatus(s) !== 'available') {
+    alert(`${r.starName} has already been reserved by someone else. Sort this out with both Parents before marking paid.`); return;
+  }
+  btn.disabled = true;
+  try {
+    const batch = writeBatch(db);
+    if (action === 'paid') {
+      batch.update(resRef, { status: 'paid', paidAt: serverTimestamp() });
+      batch.set(starRef, { status: 'paid', reservationId: id, reservedAt: s.reservedAt || serverTimestamp() }, { merge: true });
+    } else if (action === 'extend') {
+      batch.update(starRef, { reservedAt: serverTimestamp() });
+    } else if (action === 'release') {
+      batch.update(resRef, { status: 'released' });
+      batch.update(starRef, { status: 'available' });
+    } else if (action === 'bought') {
+      batch.update(resRef, { boughtAt: serverTimestamp() });
+    } else if (action === 'delivered') {
+      batch.update(resRef, { deliveredAt: serverTimestamp() });
+    } else if (action === 'stageback') {
+      batch.update(resRef, r.deliveredAt ? { deliveredAt: null } : { boughtAt: null });
+    } else if (action === 'unpay') {
+      batch.update(resRef, { status: 'reserved' });
+      batch.update(starRef, { status: 'reserved', reservedAt: serverTimestamp() });
+    }
+    await batch.commit();
+  } catch (e) { alert('That didn\'t work: ' + e.message); btn.disabled = false; }
+}
+
+/* ---------- Sections ---------- */
+function showSection(name) {
+  $('app').hidden = name !== 'stars';
+  $('events').hidden = name !== 'events';
+  document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === name)));
+}
+document.querySelectorAll('#seg button').forEach(b => b.addEventListener('click', () => showSection(b.dataset.s)));
+
+/* ---------- Events ---------- */
+let events = [], when = 'up', editing = null;
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const dayFmt = s => new Date(s + 'T12:00:00').toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const DAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
+const startOf = e => e.date || e.repeat?.from || '';
+const lastOf = e => e.date || e.repeat?.until || '9999-12-31';
+
+function startEvents() {
+  stop.push(onSnapshot(collection(db, 'events'), snap => {
+    events = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderEvents(); renderCal();
+  }, err => { $('ev-list').innerHTML = `<p class="note err">Couldn't load events: ${esc(err.message)}</p>`; }));
+}
+
+document.querySelectorAll('#events .tabs button').forEach(b => b.addEventListener('click', () => {
+  when = b.dataset.w;
+  document.querySelectorAll('#events .tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  renderEvents();
+}));
+
+function renderEvents() {
+  const t = todayStr();
+  const list = events.filter(e => when === 'up' ? lastOf(e) >= t : lastOf(e) < t)
+    .sort((a, b) => when === 'up' ? startOf(a).localeCompare(startOf(b)) : startOf(b).localeCompare(startOf(a)));
+  $('ev-list').innerHTML = list.length ? list.map(e => {
+    const k = KIND_STYLE[e.kind] || KIND_STYLE.special;
+    const time = e.allDay ? 'All day' : niceTime(e.time || '20:00');
+    const whenTxt = e.repeat
+      ? `${e.repeat.every === 2 ? 'Every second' : 'Every'} ${DAYS[e.repeat.weekday].replace(/s$/, '')} from ${dayFmt(e.repeat.from)}${e.repeat.until ? ' until ' + dayFmt(e.repeat.until) : ''}`
+      : dayFmt(e.date);
+    return `<div class="row"><div>
+        <div class="head"><span class="dot" style="background:${k.dot}"></span><b>${esc(e.title)}</b><span class="tag">${esc(k.label)}</span></div>
+        <div class="ev-when">${esc(whenTxt)} · ${esc(time)}${e.where ? ' · ' + esc(e.where) : ''}</div>
+      </div><div class="actions"><button data-e="${esc(e.id)}">Edit</button></div></div>`;
+  }).join('') : `<p class="note">${when === 'up' ? 'None yet. The calendar above already shows the built-in Friday SSQ and #AdoptAStar dates. Tap a day or “Add event” to add a Professional Help talk or prayer meeting.' : 'No past events.'}</p>`;
+  $('ev-list').querySelectorAll('button[data-e]').forEach(b => b.addEventListener('click', () => openEvent(events.find(x => x.id === b.dataset.e))));
+}
+
+const f = $('evf');
+function syncForm() {
+  const rep = !!f.repeat.value;
+  $('until-wrap').hidden = !rep;
+  $('date-label').textContent = rep ? 'First date' : 'Date';
+  f.time.disabled = f.allDay.checked;
+}
+f.repeat.addEventListener('change', syncForm);
+f.allDay.addEventListener('change', syncForm);
+
+function openEvent(e, presetDate) {
+  editing = e || null;
+  f.reset();
+  $('ev-err').textContent = '';
+  $('evd-title').textContent = e ? 'Edit event' : 'Add event';
+  $('ev-del').hidden = !e;
+  f.title.value = e?.title || '';
+  f.kind.value = e?.kind || 'help';
+  f.repeat.value = e?.repeat ? String(e.repeat.every || 1) : '';
+  f.date.value = e ? startOf(e) : (presetDate || '');
+  f.until.value = e?.repeat?.until || '';
+  f.time.value = e?.time || '20:00';
+  f.allDay.checked = !!e?.allDay;
+  f.where.value = e ? (e.where || '') : 'Google Meet';
+  f.link.value = e?.link || '';
+  f.linkLabel.value = e?.linkLabel || '';
+  f.description.value = e?.description || '';
+  syncForm();
+  $('evd').showModal();
+}
+$('ev-add').addEventListener('click', () => openEvent(null));
+
+/* ---------- Admin calendar (same data as the public calendar) ---------- */
+const calToday = new Date(); calToday.setHours(0, 0, 0, 0);
+let calView = 'month', calCursor = new Date(calToday.getFullYear(), calToday.getMonth(), 1), calShown = [];
+const liveForCal = () => events.filter(e => e.title && (e.date || e.repeat)).map(e => ({ ...e, id: 'e-' + e.id }));
+function calMsg(t) { $('cal-msg').hidden = !t; $('cal-msg').textContent = t || ''; }
+function renderCal() {
+  $('cal-month').hidden = calView !== 'month';
+  $('cal-year').hidden = calView !== 'year';
+  if (calView === 'year') return renderCalYear();
+  $('cal-label').textContent = calCursor.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' });
+  const first = new Date(calCursor);
+  const start = new Date(first); start.setDate(1 - first.getDay());
+  const last = new Date(first.getFullYear(), first.getMonth() + 1, 0);
+  const end = new Date(last); end.setDate(last.getDate() + (6 - last.getDay()));
+  calShown = occurrences(start, end, liveForCal());
+  const byDay = {};
+  calShown.forEach((e, i) => (byDay[ymd(e.on)] ||= []).push([e, i]));
+  let html = '';
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+    const key = ymd(d), evs = byDay[key] || [];
+    html += `<div class="day ${d.getMonth() !== first.getMonth() ? 'out' : ''} ${key === ymd(calToday) ? 'today' : ''}" data-day="${key}"><span class="n">${d.getDate()}</span><div class="evs">${evs.map(([e, i]) => `<button class="ev" data-ci="${i}" title="${esc(e.title)}"><i style="background:${(KIND_STYLE[e.kind] || KIND_STYLE.special).dot}"></i><span>${esc(e.title)}</span></button>`).join('')}</div><span class="add">+ Add</span></div>`;
+  }
+  $('cal-days').innerHTML = html;
+  $('cal-days').querySelectorAll('[data-day]').forEach(el => el.addEventListener('click', () => { calMsg(''); openEvent(null, el.dataset.day); }));
+  $('cal-days').querySelectorAll('[data-ci]').forEach(b => b.addEventListener('click', ev => {
+    ev.stopPropagation();
+    const e = calShown[+b.dataset.ci];
+    if (String(e.id).startsWith('e-')) { calMsg(''); openEvent(events.find(x => 'e-' + x.id === e.id)); }
+    else calMsg(`“${e.title}” is built into the website, so it can't be changed here. Ask your developer to change it in assets/events-data.js.`);
+  }));
+}
+function renderCalYear() {
+  const y = calCursor.getFullYear();
+  $('cal-label').textContent = String(y);
+  const all = occurrences(new Date(y, 0, 1), new Date(y, 11, 31), liveForCal());
+  const dots = {};
+  all.forEach(e => { const k = ymd(e.on); if (!dots[k] || e.kind !== 'ssq') dots[k] = (KIND_STYLE[e.kind] || KIND_STYLE.special).dot; });
+  let html = '';
+  for (let m = 0; m < 12; m++) {
+    const f = new Date(y, m, 1), n = new Date(y, m + 1, 0).getDate();
+    let g = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(h => `<span class="h">${h}</span>`).join('') + '<span></span>'.repeat(f.getDay());
+    for (let d = 1; d <= n; d++) {
+      const k = ymd(new Date(y, m, d));
+      g += `<span class="${k === ymd(calToday) ? 't' : ''} ${dots[k] ? 'd' : ''}" ${dots[k] ? `style="--dc:${dots[k]}"` : ''}>${d}</span>`;
+    }
+    html += `<button class="mini" data-m="${m}"><h4>${f.toLocaleDateString('en-ZA', { month: 'long' })}</h4><div class="g">${g}</div></button>`;
+  }
+  $('cal-year').innerHTML = html;
+  $('cal-year').querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { calCursor = new Date(y, +b.dataset.m, 1); setCalView('month'); }));
+}
+function setCalView(v) {
+  calView = v;
+  document.querySelectorAll('[data-cv]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.cv === v)));
+  renderCal();
+}
+document.querySelectorAll('[data-cv]').forEach(b => b.addEventListener('click', () => setCalView(b.dataset.cv)));
+$('cal-prev').addEventListener('click', () => { calView === 'year' ? calCursor.setFullYear(calCursor.getFullYear() - 1) : calCursor.setMonth(calCursor.getMonth() - 1); renderCal(); });
+$('cal-next').addEventListener('click', () => { calView === 'year' ? calCursor.setFullYear(calCursor.getFullYear() + 1) : calCursor.setMonth(calCursor.getMonth() + 1); renderCal(); });
+$('cal-today').addEventListener('click', () => { calCursor = new Date(calToday.getFullYear(), calToday.getMonth(), 1); setCalView('month'); });
+$('ev-cancel').addEventListener('click', () => $('evd').close());
+
+f.addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const date = f.date.value;
+  if (!f.title.value.trim() || !date) { $('ev-err').textContent = 'Add a title and a date.'; return; }
+  const link = f.link.value.trim();
+  if (link && !/^https:\/\//.test(link)) { $('ev-err').textContent = 'Links must start with https://'; return; }
+  const every = Number(f.repeat.value || 0);
+  const data = {
+    title: f.title.value.trim(),
+    kind: f.kind.value,
+    allDay: f.allDay.checked,
+    time: f.allDay.checked ? '' : (f.time.value || '20:00'),
+    where: f.where.value.trim(),
+    link,
+    linkLabel: f.linkLabel.value.trim() || (link ? 'Join' : ''),
+    description: f.description.value.trim(),
+    updatedAt: serverTimestamp()
+  };
+  if (every) {
+    data.repeat = { weekday: new Date(date + 'T12:00:00').getDay(), every, from: date };
+    if (f.until.value) data.repeat.until = f.until.value;
+    data.date = null;
+  } else {
+    data.date = date;
+    data.repeat = null;
+  }
+  $('ev-save').disabled = true;
+  try {
+    if (editing) await setDoc(doc(db, 'events', editing.id), data);
+    else await addDoc(collection(db, 'events'), { ...data, createdAt: serverTimestamp() });
+    $('evd').close();
+  } catch (e) { $('ev-err').textContent = 'Couldn\'t save: ' + e.message; }
+  $('ev-save').disabled = false;
+});
+
+$('ev-del').addEventListener('click', async () => {
+  if (!editing || !confirm(`Delete “${editing.title}”?`)) return;
+  try { await deleteDoc(doc(db, 'events', editing.id)); $('evd').close(); }
+  catch (e) { $('ev-err').textContent = 'Couldn\'t delete: ' + e.message; }
+});
+</script>
+</body>
+</html>

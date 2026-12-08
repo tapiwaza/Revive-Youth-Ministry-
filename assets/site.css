@@ -1,0 +1,195 @@
+/* ============================================================
+   Revive Youth Ministry: shared look for every page.
+   Calm and minimal, with the warmth of the posters:
+   white + warm cream, deep forest bands, gold stars, a touch of clay.
+   ============================================================ */
+:root{
+  --bg:#FFFFFF; --bg-2:#F6F2EA; --bg-3:#ECE5D8; --line:#E7E0D2;
+  --ink:#1D1D1F; --muted:#6B6A66; --faint:#8C8A84;
+  --accent:#3F5E48;          /* forest from the logo: links + small highlights */
+  --accent-soft:#EAF0EA;
+  --forest:#1F3B2E; --forest-2:#2A4A3A; --cream:#FBF6EA;
+  --clay:#B4652F; --clay-soft:#F6E6D8;
+  --gold:#C9A24D;            /* stars only */
+  --gold-soft:#F6EEDC;
+  --rose:#A35D6A; --rose-soft:#F8EEF0;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;letter-spacing:inherit}
+:focus-visible{outline:3px solid #0071E3;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--accent)}
+.muted{color:var(--muted)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;font-weight:700}
+h2.title{font-size:clamp(28px,5vw,40px)}
+.section{padding-top:72px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.section-head a,.more{font-size:15px;font-weight:500;color:var(--accent);text-decoration:none}
+.section-head a:hover,.more:hover{text-decoration:underline}
+.lead{color:var(--muted);max-width:620px;font-size:19px}
+.accent{color:var(--accent)}
+
+/* ---------- motion: quiet fades only ---------- */
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rv{opacity:0}
+.rv.in{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+.tw{animation:tw 3s ease-in-out infinite}
+.lift{transition:transform .3s ease,box-shadow .3s ease}
+.lift:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.04),0 14px 34px rgba(0,0,0,.09)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap;transition:background .2s ease,opacity .2s ease}
+.btn svg{flex:none}
+.btn.primary,.btn.green,.btn.gold{background:var(--ink);color:#fff}
+.btn.primary:hover,.btn.green:hover,.btn.gold:hover{background:#000}
+.btn.soft,.btn.cream{background:var(--bg-2);color:var(--ink)}
+.btn.soft:hover,.btn.cream:hover{background:var(--bg-3)}
+.btn.line,.btn.line-light{background:transparent;border:1px solid #C7C7CC;color:var(--ink)}
+.btn.line:hover,.btn.line-light:hover{border-color:var(--ink)}
+.btn.wa{background:#25D366;color:#fff}
+.btn.wa:hover{background:#1EBE5B}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5;cursor:wait}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+.site-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;height:60px}
+.site-header .logo img{width:40px;height:40px;border-radius:50%}
+.site-nav{display:flex;gap:4px;align-items:center}
+.site-nav a{text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;color:#424245}
+.site-nav a:hover{color:var(--ink)}
+.site-nav a[aria-current="page"]{color:var(--ink);font-weight:600;background:var(--bg-2)}
+.site-header .actions{display:flex;gap:8px;align-items:center}
+.site-header .give{min-height:36px;padding:0 16px;font-size:14px}
+.menu-btn{display:none;width:40px;height:40px;border-radius:50%;border:0;background:transparent;align-items:center;justify-content:center}
+@media (max-width:900px){
+  .site-nav{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);padding:8px 20px 20px;border-bottom:1px solid var(--line)}
+  .site-nav.open{display:flex;animation:up .25s ease both}
+  .site-nav a{padding:14px 4px;font-size:20px;font-weight:600;border-radius:0;border-bottom:1px solid var(--bg-3);background:none!important}
+  .menu-btn{display:inline-flex}
+}
+
+/* ---------- floating WhatsApp ---------- */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:50;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .2s ease}
+.wa-float:hover{transform:scale(1.06)}
+
+/* ---------- footer ---------- */
+.site-footer{margin-top:96px;background:var(--bg-2);color:var(--muted);padding:40px 0 100px;font-size:13px;border-top:1px solid var(--line)}
+.site-footer .wrap{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.site-footer b{color:var(--ink);font-weight:600}
+.site-footer a{color:#424245;text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+.site-footer ul{list-style:none;display:grid;gap:8px;margin-top:10px}
+.site-footer .brand{display:flex;gap:10px;align-items:center}
+.site-footer .brand img{width:36px;height:36px;border-radius:50%;background:#fff}
+
+/* ---------- shared blocks ---------- */
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
+.tile{background:var(--bg-2);border-radius:var(--radius)}
+.page-hero{padding:64px 0 8px;text-align:center}
+.page-hero h1{font-size:clamp(40px,8vw,72px);margin-top:8px}
+.page-hero p{color:var(--muted);margin:14px auto 0;max-width:560px;font-size:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--bg-2);font-size:13px;font-weight:500}
+.empty{padding:22px;border-radius:18px;background:var(--bg-2);color:var(--muted)}
+
+/* WhatsApp hub card */
+.wa-hub{border-radius:var(--radius);background:var(--bg-2);padding:28px;display:flex;flex-direction:column;gap:12px}
+.wa-hub .icon{width:52px;height:52px;border-radius:14px;background:#25D366;display:flex;align-items:center;justify-content:center;flex:none}
+.wa-hub p{color:var(--muted)}
+
+/* social tiles */
+.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.social-tile{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:var(--radius);text-decoration:none;background:var(--bg-2)}
+.social-tile .preview{aspect-ratio:1.4;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#fff;margin-bottom:6px}
+.social-tile b{font-size:17px;font-weight:600}
+.social-tile small{font-size:13px;color:var(--muted)}
+.social-tile .follow{margin-top:8px;text-align:center;padding:10px;border-radius:999px;font-size:14px;font-weight:500;background:var(--ink);color:#fff}
+@media (max-width:420px){.social-grid{gap:8px}.social-tile{padding:12px}}
+
+/* modal sheet */
+dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:92vh;border-radius:24px 24px 0 0;background:#fff;color:var(--ink);overflow:auto}
+@media (min-width:640px){dialog.sheet{margin:auto;border-radius:24px}}
+dialog.sheet::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+dialog.sheet[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.sheet-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg-2);color:var(--muted);font-size:15px;z-index:2}
+
+/* forms */
+label.f{font-size:13px;font-weight:500;color:var(--muted);display:block}
+label.f input,label.f textarea,label.f select{display:block;width:100%;min-height:48px;border:1px solid #D2D2D7;border-radius:12px;margin-top:6px;padding:12px 14px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+label.f textarea{min-height:110px;resize:vertical}
+label.f input:focus,label.f textarea:focus,label.f select:focus{outline:none;border-color:#0071E3;box-shadow:0 0 0 4px rgba(0,113,227,.15)}
+
+/* ============================================================
+   Life: full-bleed photo heroes, forest bands, marquee, big numbers
+   ============================================================ */
+.photo-hero{position:relative;min-height:min(78vh,680px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--forest)}
+.photo-hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:slowzoom 18s ease-out both}
+.photo-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,24,.15) 0%,rgba(20,30,24,.35) 45%,rgba(20,30,24,.86) 100%)}
+.photo-hero .wrap{position:relative;z-index:1;padding-bottom:56px;padding-top:120px;width:100%}
+.photo-hero h1{font-size:clamp(52px,11vw,124px);letter-spacing:-.05em;line-height:.92;font-weight:800}
+.photo-hero p{font-size:clamp(18px,2.4vw,22px);max-width:560px;margin-top:16px;color:rgba(255,255,255,.88)}
+.photo-hero .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F3E3B8;margin-bottom:14px}
+.photo-hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+@keyframes slowzoom{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light:hover{background:var(--cream)}
+.btn.glass{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.glass:hover{background:rgba(255,255,255,.26)}
+.btn.goldbtn{background:var(--gold);color:#1D1D1F}
+.btn.goldbtn:hover{background:#D7B25F}
+
+.band{background:var(--forest);color:var(--cream);padding:72px 0;position:relative;overflow:hidden}
+.band .muted,.band p{color:rgba(251,246,234,.72)}
+.band h2{color:#fff}
+.band.cream{background:var(--bg-2);color:var(--ink)}
+.band.cream p{color:var(--muted)}
+.band.cream h2{color:var(--ink)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+.band .kicker{color:#E9CF8F}
+.big-title{font-size:clamp(36px,7vw,72px);letter-spacing:-.045em;line-height:.98;font-weight:800}
+
+.marquee{overflow:hidden;white-space:nowrap;background:var(--gold);color:#1D1D1F;padding:14px 0;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.marquee .track{display:inline-flex;gap:36px;padding-left:36px;animation:marq 38s linear infinite}
+.marquee .track span{display:inline-flex;align-items:center;gap:36px}
+.marquee .track span::after{content:"\2726";font-size:13px;opacity:.7}
+.marquee.dark{background:var(--forest);color:#F3E3B8}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+.nums{list-style:none;display:grid;gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.nums li{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.nums li b.n{font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--clay);line-height:1}
+.nums li h3{font-size:22px;letter-spacing:-.02em}
+.nums li p{color:var(--muted);margin-top:4px}
+.band .nums{border-color:rgba(255,255,255,.14)}
+.band .nums li{border-color:rgba(255,255,255,.14)}
+.band .nums li b.n{color:#E9CF8F}
+@media (min-width:860px){.nums li{grid-template-columns:140px 1fr}.nums li b.n{font-size:60px}}
+
+/* event cards (vivid but soft) */
+.ev-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.ev-card{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;text-decoration:none;background:#fff;color:var(--ink);box-shadow:var(--shadow);border:0;text-align:left;padding:0;transition:transform .3s ease,box-shadow .3s ease}
+.ev-card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 18px 40px rgba(0,0,0,.12)}
+.ev-card .art{height:150px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
+.ev-card .art::after{content:"";position:absolute;right:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+.ev-card .art .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.2);padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.ev-card .art .dnum{font-size:56px;font-weight:800;letter-spacing:-.05em;line-height:.9}
+.ev-card .art .dnum small{display:block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:4px}
+.ev-card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
+.ev-card .body b{font-size:18px;letter-spacing:-.02em;line-height:1.2}
+.ev-card .body span{font-size:14px;color:var(--muted)}
+.band .ev-card{background:var(--forest-2);color:#fff;box-shadow:none}
+.band .ev-card .body span{color:rgba(251,246,234,.7)}
+.art.k-ssq{background:linear-gradient(135deg,#2E4D3B,#4E6B4A)}
+.art.k-help{background:linear-gradient(135deg,#34506F,#5B7BA3)}
+.art.k-prayer{background:linear-gradient(135deg,#5A4C80,#8676AF)}
+.art.k-charity{background:linear-gradient(135deg,#A8813A,#D4AF5E)}
+.art.k-special{background:linear-gradient(135deg,#9C4E22,#C77A45)}
