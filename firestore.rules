@@ -7,11 +7,21 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Admins: create a document at admins/{their Google email} in the console (no fields needed).
+    // Admins: create a document at admins/{email} in the console.
+    // Google accounts: no fields needed.
+    // Email + password accounts (created by you in Authentication > Users): add the field
+    //   password: true (boolean) to their admins document, and turn off public sign-up.
+    function adminDoc() {
+      return /databases/$(database)/documents/admins/$(request.auth.token.email);
+    }
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email_verified == true
-        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+        && request.auth.token.email is string
+        && exists(adminDoc())
+        && (
+          (request.auth.token.firebase.sign_in_provider == 'google.com' && request.auth.token.email_verified == true)
+          || (request.auth.token.firebase.sign_in_provider == 'password' && get(adminDoc()).data.get('password', false) == true)
+        );
     }
 
     // ---------- existing features ----------

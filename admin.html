@@ -52,6 +52,9 @@ dialog#evd::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
 label.f span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
 label.f input,label.f select,label.f textarea{width:100%;min-height:42px;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:8px 12px;font:inherit;background:#fff;color:var(--ink)}
 label.f textarea{min-height:90px;resize:vertical}
+.signin-card{max-width:400px;margin:40px auto 0;background:#fff;border-radius:22px;padding:28px}
+.or{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:13px;margin:16px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 label.c{display:flex;gap:8px;align-items:center;font-size:14px}
 [hidden]{display:none!important}
 @media (max-width:640px){.row{grid-template-columns:1fr}.actions{justify-content:flex-start}#evf .two{grid-template-columns:1fr}}
@@ -65,13 +68,22 @@ label.c{display:flex;gap:8px;align-items:center;font-size:14px}
   </div>
 
   <section id="signed-out">
-    <p class="note">Sign in with the Revive Google account (<b>reviveyouthministriesza@gmail.com</b>) or another account that has been added as an admin.</p>
-    <button class="solid" id="signin">Sign in with Google</button>
-    <p class="err" id="auth-err" style="margin-top:10px"></p>
+    <div class="signin-card">
+      <h2 style="font-size:22px">Sign in</h2>
+      <form id="pw-form" style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+        <label class="f"><span>Email</span><input type="email" name="email" autocomplete="username" required></label>
+        <label class="f"><span>Password</span><input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="solid" type="submit" id="pw-btn" style="min-height:44px;justify-content:center">Sign in</button>
+        <button type="button" id="pw-reset" style="box-shadow:none;background:none;color:var(--muted);align-self:center">Forgot password?</button>
+      </form>
+      <div class="or"><span>or</span></div>
+      <button id="signin" style="min-height:44px;justify-content:center;width:100%">Sign in with Google</button>
+      <p class="err" id="auth-err" style="margin-top:12px"></p>
+    </div>
   </section>
 
   <section id="not-admin" hidden>
-    <p class="note">This account isn't an admin yet. In the Firebase console, open Firestore, create a collection called <b>admins</b> and add a document whose ID is exactly <b id="me-email"></b> (no fields needed). Then refresh this page.</p>
+    <p class="note">This account isn't an admin yet. In the Firebase console, open Firestore, go to the <b>admins</b> collection and add a document whose ID is exactly <b id="me-email"></b>. For an email-and-password account, also give it a field <b>password</b> (boolean) set to <b>true</b>. Then refresh this page.</p>
   </section>
 
   <div class="seg" id="seg" role="group" aria-label="Section" hidden>
@@ -125,10 +137,7 @@ label.c{display:flex;gap:8px;align-items:center;font-size:14px}
   </dialog>
 
   <section id="app" hidden>
-    <div class="note" id="seed-note" hidden>
-      <b id="seed-count"></b> Stars aren't set up yet, so they can't be reserved.
-      <button class="gold" id="seed" style="margin-left:8px">Set up the Stars</button>
-    </div>
+    <div class="note" id="seed-note" hidden><span id="seed-msg">Opening the Star wall for adoptions…</span></div>
     <div class="stats">
       <div class="stat"><b id="s-paid">0</b>paid</div>
       <div class="stat"><b id="s-held">0</b>waiting for payment</div>
@@ -151,7 +160,7 @@ import { db } from './backend.js';
 import { STARS, CAMPAIGN, effectiveStatus, holdEndsAt } from './stars.js';
 import { KIND_STYLE, niceTime } from './assets/events-data.js';
 import { getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { collection, doc, getDoc, getDocs, onSnapshot, writeBatch, updateDoc, serverTimestamp, query, orderBy, addDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const auth = getAuth(getApp());
@@ -160,10 +169,31 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const fmt = d => d ? d.toLocaleString('en-ZA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
 const ms = ts => ts?.toMillis ? ts.toMillis() : 0;
 
+const authMsg = e => ({
+  'auth/invalid-credential': 'That email or password is wrong.',
+  'auth/wrong-password': 'That email or password is wrong.',
+  'auth/user-not-found': 'That email or password is wrong.',
+  'auth/too-many-requests': 'Too many tries. Wait a few minutes, or reset the password.',
+  'auth/operation-not-allowed': 'Email and password sign-in is not turned on in Firebase yet.',
+  'auth/unauthorized-domain': 'This web address is not on the Firebase authorized domains list yet.'
+}[e.code] || e.message);
+$('pw-form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = ev.target; $('auth-err').textContent = ''; $('pw-btn').disabled = true;
+  try { await signInWithEmailAndPassword(auth, f.email.value.trim(), f.password.value); }
+  catch (e) { $('auth-err').textContent = authMsg(e); }
+  $('pw-btn').disabled = false;
+});
+$('pw-reset').addEventListener('click', async () => {
+  const email = $('pw-form').email.value.trim();
+  if (!email) { $('auth-err').textContent = 'Type the email first, then tap Forgot password.'; return; }
+  try { await sendPasswordResetEmail(auth, email); $('auth-err').textContent = 'If that account exists, a reset link is on its way.'; }
+  catch (e) { $('auth-err').textContent = authMsg(e); }
+});
 $('signin').addEventListener('click', async () => {
   $('auth-err').textContent = '';
   try { await signInWithPopup(auth, new GoogleAuthProvider()); }
-  catch (e) { $('auth-err').textContent = 'Sign-in failed: ' + e.message; }
+  catch (e) { $('auth-err').textContent = authMsg(e); }
 });
 
 let stop = [];
@@ -189,7 +219,7 @@ function start() {
     stars = {}; snap.forEach(d => stars[d.id] = d.data());
     const missing = STARS.filter(s => !stars[s.id]);
     $('seed-note').hidden = !missing.length;
-    $('seed-count').textContent = missing.length;
+    if (missing.length) autoSetup();
     render();
   }));
   stop.push(onSnapshot(query(collection(db, 'reservations'), orderBy('createdAt', 'desc')), async snap => {
@@ -203,13 +233,23 @@ function start() {
   }));
 }
 
-$('seed').addEventListener('click', async () => {
-  const btn = $('seed'); btn.disabled = true;
-  const batch = writeBatch(db);
-  STARS.filter(s => !stars[s.id]).forEach(s => batch.set(doc(db, 'stars', s.id), { status: 'available' }));
-  try { await batch.commit(); } catch (e) { alert('Setup failed: ' + e.message); }
-  btn.disabled = false;
-});
+/* First admin sign-in opens the wall: creates a record for each built-in Star that doesn't have one yet. */
+let seeding = false;
+async function autoSetup() {
+  if (seeding) return; seeding = true;
+  try {
+    const existing = new Set((await getDocs(collection(db, 'stars'))).docs.map(d => d.id));
+    const missing = STARS.filter(s => !existing.has(s.id));
+    if (missing.length) {
+      const batch = writeBatch(db);
+      missing.forEach(s => batch.set(doc(db, 'stars', s.id), { status: 'available' }));
+      await batch.commit();
+    }
+  } catch (e) {
+    $('seed-msg').innerHTML = 'Couldn\'t open the Star wall: ' + esc(e.message) + '. Check that the latest rules are published, then refresh.';
+  }
+  seeding = false;
+}
 
 document.querySelectorAll('#app .tabs button').forEach(b => b.addEventListener('click', () => {
   tab = b.dataset.t;
